@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="305" viewBox="0 0 300 305">
+  <defs>
+    <style>
+      /* ハードウェアラボ用の信号パルスを異なる周期で走らせる */
+      @keyframes pulsePinkLab {
+        0% { stroke-dashoffset: 410; opacity: 0; }
+        10% { opacity: 0.95; }
+        85% { opacity: 0.95; }
+        100% { stroke-dashoffset: -80; opacity: 0; }
+      }
+      @keyframes pulseCyanLab {
+        0% { stroke-dashoffset: 380; opacity: 0; }
+        12% { opacity: 0.9; }
+        84% { opacity: 0.9; }
+        100% { stroke-dashoffset: -75; opacity: 0; }
+      }
+      @keyframes pulseMintLab {
+        0% { stroke-dashoffset: 360; opacity: 0; }
+        14% { opacity: 0.88; }
+        84% { opacity: 0.88; }
+        100% { stroke-dashoffset: -70; opacity: 0; }
+      }
+      /* ピンヘッダとビアの控えめなインジケータ点滅 */
+      @keyframes labBeacon {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.95; }
+      }
+      .lab-pulse-pink {
+        stroke-dasharray: 32 378;
+        animation: pulsePinkLab 4.0s linear infinite;
+      }
+      .lab-pulse-cyan {
+        stroke-dasharray: 28 352;
+        animation: pulseCyanLab 5.4s linear infinite;
+        animation-delay: -2.1s;
+      }
+      .lab-pulse-mint {
+        stroke-dasharray: 26 334;
+        animation: pulseMintLab 6.2s linear infinite;
+        animation-delay: -3.6s;
+      }
+      .lab-beacon-a {
+        animation: labBeacon 2.9s ease-in-out infinite;
+      }
+      .lab-beacon-b {
+        animation: labBeacon 3.7s ease-in-out infinite;
+        animation-delay: -1.4s;
+      }
+    </style>
+
+    <!-- ネオン光の滲み用ガウスブラー（境界クリップ防止のため余白を確保） -->
+    <filter id="pcb-glow-lab" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 背景に溶け込む基板レジスト風ドットグリッド -->
+    <pattern id="pcb-grid-lab" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.7" fill="#ff007f" fill-opacity="0.28"/>
+    </pattern>
+
+    <!-- 水平・垂直線分でも消えないよう userSpaceOnUse で外周フェードグラデーションを定義する -->
+    <linearGradient id="lab-fade-pink" gradientUnits="userSpaceOnUse" x1="8" y1="24" x2="292" y2="278">
+      <stop offset="0%" stop-color="#ff007f" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#ff007f" stop-opacity="0.52"/>
+      <stop offset="82%" stop-color="#ff007f" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#ff007f" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="lab-fade-cyan" gradientUnits="userSpaceOnUse" x1="286" y1="20" x2="18" y2="278">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#00f2fe" stop-opacity="0.48"/>
+      <stop offset="84%" stop-color="#00f2fe" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#00f2fe" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="lab-fade-mint" gradientUnits="userSpaceOnUse" x1="16" y1="70" x2="292" y2="245">
+      <stop offset="0%" stop-color="#00ffb2" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#00ffb2" stop-opacity="0.45"/>
+      <stop offset="82%" stop-color="#00ffb2" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00ffb2" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="grid-vignette-lab" cx="56%" cy="50%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="grid-mask-lab">
+      <rect x="0" y="0" width="300" height="305" fill="url(#grid-vignette-lab)"/>
+    </mask>
+  </defs>
+
+  <!-- 透過背景上に馴染む微細なPCBグリッド -->
+  <rect x="0" y="0" width="300" height="305" fill="url(#pcb-grid-lab)" opacity="0.45" mask="url(#grid-mask-lab)"/>
+
+  <!-- ベース配線層：サーペンタイン等長配線とコントローラ周辺のバス配線 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 左上〜コントローラIC〜ピンヘッダへ向かう主ネオンピンクトレース -->
+    <path d="M 12 32 L 54 32 L 82 60 L 132 60 L 148 76 L 148 112" stroke="url(#lab-fade-pink)" stroke-width="1.6"/>
+    <path d="M 190 174 L 222 206 L 222 246 L 254 278 L 290 278" stroke="url(#lab-fade-pink)" stroke-width="1.6"/>
+
+    <!-- 右上のサーペンタイン（蛇行等長配線）パターンからコントローラICへ接続 -->
+    <path d="M 288 26 L 266 26 L 254 38 L 236 38 L 236 52 L 258 52 L 258 66 L 228 66 L 228 80 L 252 80 L 252 94 L 214 94 L 198 110" stroke="url(#lab-fade-cyan)" stroke-width="1.5"/>
+
+    <!-- 平行サーペンタインの副信号線 -->
+    <path d="M 286 38 L 270 38 L 262 46 L 262 58 L 234 58 L 234 72 L 260 72 L 260 88 L 218 88 L 204 102" stroke="#7928ca" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <!-- コントローラIC〜下部1x6ピンヘッダ・左余白へのミント配線 -->
+    <path d="M 138 164 L 106 196 L 56 196 L 28 224 L 10 224" stroke="url(#lab-fade-mint)" stroke-width="1.5"/>
+    <path d="M 164 176 L 164 214 L 148 230 L 82 230" stroke="url(#lab-fade-mint)" stroke-width="1.4"/>
+
+    <!-- 左側からの補助バス配線（設備アイコン付近の余白に寄り添う） -->
+    <path d="M 16 112 L 62 112 L 86 136 L 130 136" stroke="url(#lab-fade-cyan)" stroke-width="1.4"/>
+    <path d="M 22 124 L 56 124 L 78 146 L 130 146" stroke="#7928ca" stroke-opacity="0.46" stroke-width="1.2"/>
+
+    <!-- 右下ピンヘッダ〜右側フェードアウト枝配線 -->
+    <path d="M 176 176 L 176 238 L 210 272 L 244 272" stroke="url(#lab-fade-cyan)" stroke-width="1.3"/>
+    <path d="M 204 140 L 256 140 L 276 160 L 292 160" stroke="#7928ca" stroke-opacity="0.42" stroke-width="1.2"/>
+  </g>
+
+  <!-- 光パルスオーバーレイ層 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#pcb-glow-lab)">
+    <path class="lab-pulse-pink" d="M 12 32 L 54 32 L 82 60 L 132 60 L 148 76 L 148 112 M 190 174 L 222 206 L 222 246 L 254 278 L 290 278" stroke="#ff007f" stroke-width="2.0"/>
+    <path class="lab-pulse-cyan" d="M 288 26 L 266 26 L 254 38 L 236 38 L 236 52 L 258 52 L 258 66 L 228 66 L 228 80 L 252 80 L 252 94 L 214 94 L 198 110" stroke="#00f2fe" stroke-width="1.9"/>
+    <path class="lab-pulse-mint" d="M 138 164 L 106 196 L 56 196 L 28 224 L 10 224" stroke="#00ffb2" stroke-width="1.8"/>
+  </g>
+
+  <!-- コントローラ IC フットプリント（中央右寄り） -->
+  <g transform="translate(132, 110)">
+    <!-- 上下各4本・左右各4本のピンパッド -->
+    <g fill="#ff007f" fill-opacity="0.7">
+      <rect x="12" y="-5" width="3.4" height="5.5" rx="0.8"/>
+      <rect x="24" y="-5" width="3.4" height="5.5" rx="0.8"/>
+      <rect x="36" y="-5" width="3.4" height="5.5" rx="0.8"/>
+      <rect x="48" y="-5" width="3.4" height="5.5" rx="0.8"/>
+
+      <rect x="12" y="65.5" width="3.4" height="5.5" rx="0.8"/>
+      <rect x="24" y="65.5" width="3.4" height="5.5" rx="0.8"/>
+      <rect x="36" y="65.5" width="3.4" height="5.5" rx="0.8"/>
+      <rect x="48" y="65.5" width="3.4" height="5.5" rx="0.8"/>
+    </g>
+    <g fill="#00f2fe" fill-opacity="0.72">
+      <rect x="-5" y="13" width="5.5" height="3.4" rx="0.8"/>
+      <rect x="-5" y="25" width="5.5" height="3.4" rx="0.8"/>
+      <rect x="-5" y="37" width="5.5" height="3.4" rx="0.8"/>
+      <rect x="-5" y="49" width="5.5" height="3.4" rx="0.8"/>
+
+      <rect x="65.5" y="13" width="5.5" height="3.4" rx="0.8"/>
+      <rect x="65.5" y="25" width="5.5" height="3.4" rx="0.8"/>
+      <rect x="65.5" y="37" width="5.5" height="3.4" rx="0.8"/>
+      <rect x="65.5" y="49" width="5.5" height="3.4" rx="0.8"/>
+    </g>
+
+    <!-- 面取りパッケージ本体（半透明ダーク塗り＋ネオンピンク枠） -->
+    <polygon points="0,7 7,0 59,0 66,7 66,59 59,66 7,66 0,59" fill="#0d0221" fill-opacity="0.45" stroke="#ff007f" stroke-opacity="0.78" stroke-width="1.2"/>
+    <rect x="8" y="8" width="50" height="50" rx="2" fill="none" stroke="#7928ca" stroke-opacity="0.45" stroke-width="0.8" stroke-dasharray="3,2"/>
+    <circle cx="12" cy="12" r="1.7" fill="#00f2fe" opacity="0.85"/>
+    <text x="33" y="31" text-anchor="middle" font-family="monospace" font-size="6.8" font-weight="bold" fill="#ff007f" opacity="0.95">LAB_PCB</text>
+    <text x="33" y="41" text-anchor="middle" font-family="monospace" font-size="6.4" fill="#00f2fe" opacity="0.85">// 04</text>
+  </g>
+
+  <!-- 1x6 ピンヘッダ配列（J1: 1番ピンだけ角型パッドにして基板らしさを出す） -->
+  <g transform="translate(76, 250)">
+    <rect x="-4" y="-6" width="84" height="16" rx="2" fill="#0d0221" fill-opacity="0.35" stroke="#7928ca" stroke-opacity="0.55" stroke-width="0.9"/>
+    <text x="-4" y="-9" font-family="monospace" font-size="6" fill="#00ffb2" opacity="0.8">J1 // IO_HDR</text>
+
+    <!-- Pin 1（角型ランド） -->
+    <rect x="1" y="-2" width="8" height="8" rx="1" fill="#0d0221" fill-opacity="0.6" stroke="#ff007f" stroke-width="1.3"/>
+    <circle cx="5" cy="2" r="1.6" fill="#ff007f" class="lab-beacon-a"/>
+
+    <!-- Pin 2..6（丸型ランド） -->
+    <circle cx="19" cy="2" r="4" fill="#0d0221" fill-opacity="0.6" stroke="#00f2fe" stroke-width="1.2"/>
+    <circle cx="19" cy="2" r="1.5" fill="#00f2fe" opacity="0.75"/>
+
+    <circle cx="33" cy="2" r="4" fill="#0d0221" fill-opacity="0.6" stroke="#00ffb2" stroke-width="1.2"/>
+    <circle cx="33" cy="2" r="1.5" fill="#00ffb2" class="lab-beacon-b"/>
+
+    <circle cx="47" cy="2" r="4" fill="#0d0221" fill-opacity="0.6" stroke="#7928ca" stroke-width="1.2"/>
+    <circle cx="47" cy="2" r="1.5" fill="#7928ca" opacity="0.75"/>
+
+    <circle cx="61" cy="2" r="4" fill="#0d0221" fill-opacity="0.6" stroke="#00f2fe" stroke-width="1.2"/>
+    <circle cx="61" cy="2" r="1.5" fill="#00f2fe" opacity="0.75"/>
+
+    <circle cx="75" cy="2" r="4" fill="#0d0221" fill-opacity="0.6" stroke="#ff007f" stroke-width="1.2"/>
+    <circle cx="75" cy="2" r="1.5" fill="#ff007f" class="lab-beacon-a"/>
+  </g>
+
+  <!-- SMD抵抗・コンデンサパッド群 -->
+  <g stroke-width="0.9">
+    <rect x="44" y="64" width="14" height="7" rx="1" fill="#0d0221" fill-opacity="0.35" stroke="#ff007f" stroke-opacity="0.5"/>
+    <rect x="44" y="64" width="4" height="7" fill="#ff007f" fill-opacity="0.55"/>
+    <rect x="54" y="64" width="4" height="7" fill="#ff007f" fill-opacity="0.55"/>
+
+    <rect x="256" y="188" width="7" height="14" rx="1" fill="#0d0221" fill-opacity="0.35" stroke="#00f2fe" stroke-opacity="0.5"/>
+    <rect x="256" y="188" width="7" height="4" fill="#00f2fe" fill-opacity="0.55"/>
+    <rect x="256" y="198" width="7" height="4" fill="#00f2fe" fill-opacity="0.55"/>
+  </g>
+
+  <!-- スルーホールビアとテストポイント -->
+  <g>
+    <circle cx="82" cy="60" r="3.6" fill="#0d0221" fill-opacity="0.5" stroke="#ff007f" stroke-opacity="0.75" stroke-width="1.1"/>
+    <circle cx="82" cy="60" r="1.3" fill="#ff007f" class="lab-beacon-a"/>
+
+    <circle cx="214" cy="94" r="3.4" fill="#0d0221" fill-opacity="0.5" stroke="#00f2fe" stroke-opacity="0.75" stroke-width="1.1"/>
+    <circle cx="214" cy="94" r="1.2" fill="#00f2fe" class="lab-beacon-b"/>
+
+    <circle cx="106" cy="196" r="3.6" fill="#0d0221" fill-opacity="0.5" stroke="#00ffb2" stroke-opacity="0.75" stroke-width="1.1"/>
+    <circle cx="106" cy="196" r="1.3" fill="#00ffb2" class="lab-beacon-a"/>
+
+    <circle cx="222" cy="206" r="3.4" fill="#0d0221" fill-opacity="0.5" stroke="#ff007f" stroke-opacity="0.72" stroke-width="1.1"/>
+    <circle cx="222" cy="206" r="1.2" fill="#ff007f" class="lab-beacon-b"/>
+
+    <circle cx="256" cy="140" r="3.2" fill="#0d0221" fill-opacity="0.5" stroke="#7928ca" stroke-opacity="0.75" stroke-width="1.0"/>
+    <circle cx="256" cy="140" r="1.1" fill="#00f2fe" opacity="0.75"/>
+  </g>
+</svg>

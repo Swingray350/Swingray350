@@ -27,6 +27,8 @@
 <br/>
 
 <!-- セクション1：SYSTEM INFO -->
+<!-- 右側余白全体にPCBサーキットパターンを配置して空間を引き締める -->
+<img align="right" src="./assets/decor/circuit-system-info.svg" width="300" alt="Circuit Board Pattern - System Info" />
 <img src="./assets/headings/01-system-info.svg" alt="01 // SYSTEM_INFO" />
 
 <br/>
@@ -43,17 +45,20 @@
 <br/>
 <img src="./assets/badges/status-online.svg" alt="Status" /> <img src="./assets/badges/base-japan.svg" alt="Base" />
 
-<br/>
+<!-- 右フロートの回り込みを解除して次セクションの区切り線崩れを防ぐ -->
+<br clear="right" />
 <div align="center"><img src="https://capsule-render.vercel.app/api?type=rect&color=7928ca&height=1" width="100%" /></div>
 <br/>
 
 <!-- セクション2：CORE STACK -->
+<!-- セクション見出し右横の余白に水平サーキットトレースを配置する -->
+<img align="right" src="./assets/decor/circuit-trace-header.svg" width="420" alt="Circuit Trace" />
 <img src="./assets/headings/02-core-stack.svg" alt="02 // CORE_STACK" />
 
-<br/>
+<br clear="right" />
 
 <!-- 右側余白に椿のネオンサインを配置し、左側のスタック一覧の余白を活かす -->
-<img align="right" src="./assets/Tsubaki-neon.svg" width="360" alt="Tsubaki Neon Sign" />
+<img align="right" src="./assets/Tsubaki-neon.svg" width="450" alt="Tsubaki Neon Sign" />
 <img src="./assets/headings/electronics.svg" alt="[ ELECTRONICS ]" />
 <br/>
 <img src="./assets/badges/stack-esp32.svg" alt="ESP32" />
@@ -84,7 +89,10 @@
 <br/>
 
 <!-- セクション3：TELEMETRY DATA -->
+<!-- セクション見出し右横の余白に水平サーキットトレースを配置する -->
+<img align="right" src="./assets/decor/circuit-trace-header.svg" width="420" alt="Circuit Trace" />
 <img src="./assets/headings/03-telemetry-data.svg" alt="03 // TELEMETRY_DATA" />
+<br clear="right" />
 
 <div align="center">
 
@@ -101,6 +109,8 @@
 <br/>
 
 <!-- セクション4：HARDWARE LAB -->
+<!-- 右側余白全体にハードウェアラボ向けPCBサーキットパターンを配置する -->
+<img align="right" src="./assets/decor/circuit-hardware-lab.svg" width="300" alt="Circuit Board Pattern - Hardware Lab" />
 <img src="./assets/headings/04-hardware-lab-missions.svg" alt="04 // HARDWARE_LAB &amp; MISSIONS" />
 
 <br/>
@@ -117,7 +127,8 @@
 <br/>
 <img src="./assets/cards/active-missions.svg" alt="Active Missions: Motorized Pen Holder, Neon Sign, Smart Desk Light" />
 
-<br/>
+<!-- 右フロートの回り込みを解除して下部のStreak/Contributions横並び崩れを防ぐ -->
+<br clear="right" />
 
 <div align="center">
 

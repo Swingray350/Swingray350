@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="36" viewBox="0 0 420 36">
+  <defs>
+    <style>
+      /* 水平バスライン上を左から右へデータパルスが駆け抜ける */
+      @keyframes headerPulseCyan {
+        0% { stroke-dashoffset: 440; opacity: 0; }
+        10% { opacity: 0.95; }
+        85% { opacity: 0.95; }
+        100% { stroke-dashoffset: -60; opacity: 0; }
+      }
+      @keyframes headerPulseMint {
+        0% { stroke-dashoffset: 400; opacity: 0; }
+        12% { opacity: 0.9; }
+        84% { opacity: 0.9; }
+        100% { stroke-dashoffset: -60; opacity: 0; }
+      }
+      .hdr-pulse-cyan {
+        stroke-dasharray: 36 404;
+        animation: headerPulseCyan 3.8s linear infinite;
+      }
+      .hdr-pulse-mint {
+        stroke-dasharray: 28 372;
+        animation: headerPulseMint 5.2s linear infinite;
+        animation-delay: -1.9s;
+      }
+    </style>
+
+    <!-- 水平トレース用のグローフィルター -->
+    <filter id="hdr-pcb-glow" x="-15%" y="-40%" width="130%" height="180%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 左端から自然にフェードインする水平グラデーション（userSpaceOnUse で水平線欠落を防止） -->
+    <linearGradient id="hdr-fade-purple" gradientUnits="userSpaceOnUse" x1="8" y1="18" x2="412" y2="18">
+      <stop offset="0%" stop-color="#7928ca" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#7928ca" stop-opacity="0.58"/>
+      <stop offset="88%" stop-color="#7928ca" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#00f2fe" stop-opacity="0.72"/>
+    </linearGradient>
+
+    <linearGradient id="hdr-fade-cyan" gradientUnits="userSpaceOnUse" x1="28" y1="12" x2="412" y2="12">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#00f2fe" stop-opacity="0.48"/>
+      <stop offset="90%" stop-color="#00f2fe" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#00f2fe" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <linearGradient id="hdr-fade-mint" gradientUnits="userSpaceOnUse" x1="64" y1="26" x2="390" y2="26">
+      <stop offset="0%" stop-color="#00ffb2" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#00ffb2" stop-opacity="0.42"/>
+      <stop offset="88%" stop-color="#00ffb2" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#00ffb2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ベース配線層：45度ステップを含む3本の平行PCBバスと分岐枝 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 10 18 L 116 18 L 124 10 L 236 10 L 244 18 L 352 18 L 360 12 L 402 12" stroke="url(#hdr-fade-cyan)" stroke-width="1.5"/>
+    <path d="M 24 24 L 122 24 L 130 16 L 230 16 L 238 24 L 346 24 L 354 18 L 392 18" stroke="url(#hdr-fade-purple)" stroke-width="1.3"/>
+    <path d="M 72 29 L 178 29 L 184 23 L 288 23 L 296 29 L 378 29" stroke="url(#hdr-fade-mint)" stroke-width="1.15"/>
+    <!-- 短い分岐枝 -->
+    <path d="M 152 10 L 160 4 L 184 4" stroke="#7928ca" stroke-opacity="0.45" stroke-width="1.0"/>
+    <path d="M 278 18 L 286 10 L 312 10" stroke="#00f2fe" stroke-opacity="0.42" stroke-width="1.0"/>
+  </g>
+
+  <!-- 光パルスオーバーレイ層 -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#hdr-pcb-glow)">
+    <path class="hdr-pulse-cyan" d="M 10 18 L 116 18 L 124 10 L 236 10 L 244 18 L 352 18 L 360 12 L 402 12" stroke="#00f2fe" stroke-width="1.9"/>
+    <path class="hdr-pulse-mint" d="M 24 24 L 122 24 L 130 16 L 230 16 L 238 24 L 346 24 L 354 18 L 392 18" stroke="#00ffb2" stroke-width="1.6"/>
+  </g>
+
+  <!-- 途中のビアホール（二重円）と分岐先パッド -->
+  <g>
+    <circle cx="184" cy="4" r="2.5" fill="#0d0221" fill-opacity="0.55" stroke="#7928ca" stroke-opacity="0.75" stroke-width="1.0"/>
+    <circle cx="184" cy="4" r="0.9" fill="#00f2fe" opacity="0.8"/>
+
+    <circle cx="236" cy="10" r="2.8" fill="#0d0221" fill-opacity="0.55" stroke="#00f2fe" stroke-opacity="0.75" stroke-width="1.0"/>
+    <circle cx="236" cy="10" r="1.0" fill="#00f2fe" opacity="0.85"/>
+
+    <circle cx="312" cy="10" r="2.5" fill="#0d0221" fill-opacity="0.55" stroke="#00ffb2" stroke-opacity="0.75" stroke-width="1.0"/>
+    <circle cx="312" cy="10" r="0.9" fill="#00ffb2" opacity="0.85"/>
+
+    <circle cx="288" cy="23" r="2.7" fill="#0d0221" fill-opacity="0.55" stroke="#00ffb2" stroke-opacity="0.72" stroke-width="1.0"/>
+    <circle cx="288" cy="23" r="0.9" fill="#00ffb2" opacity="0.8"/>
+  </g>
+
+  <!-- 右端端子パッドと極小シルク印字 -->
+  <rect x="401" y="9" width="6" height="6" rx="1" fill="#0d0221" fill-opacity="0.6" stroke="#00f2fe" stroke-width="1.1"/>
+  <rect x="391" y="15.5" width="5" height="5" rx="1" fill="#0d0221" fill-opacity="0.6" stroke="#7928ca" stroke-width="1.0"/>
+  <text x="407" y="29" text-anchor="end" font-family="monospace" font-size="6.5" font-weight="bold" fill="#00f2fe" opacity="0.72">TRACE // BUS</text>
+</svg>

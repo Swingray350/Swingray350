@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="315" viewBox="0 0 300 315">
+  <defs>
+    <style>
+      /* 信号パケットが基板バス上を一定周期で流れるように制御する */
+      @keyframes pulseCyanSys {
+        0% { stroke-dashoffset: 420; opacity: 0; }
+        10% { opacity: 0.95; }
+        85% { opacity: 0.95; }
+        100% { stroke-dashoffset: -80; opacity: 0; }
+      }
+      @keyframes pulseMintSys {
+        0% { stroke-dashoffset: 380; opacity: 0; }
+        12% { opacity: 0.9; }
+        84% { opacity: 0.9; }
+        100% { stroke-dashoffset: -70; opacity: 0; }
+      }
+      @keyframes pulseVioletSys {
+        0% { stroke-dashoffset: 360; opacity: 0; }
+        15% { opacity: 0.85; }
+        85% { opacity: 0.85; }
+        100% { stroke-dashoffset: -70; opacity: 0; }
+      }
+      /* ビアとテストパッドがデータ送受信のように穏やかに明滅する */
+      @keyframes nodePulse {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.95; }
+      }
+      .trace-pulse-cyan {
+        stroke-dasharray: 34 386;
+        animation: pulseCyanSys 4.4s linear infinite;
+      }
+      .trace-pulse-mint {
+        stroke-dasharray: 28 352;
+        animation: pulseMintSys 5.8s linear infinite;
+        animation-delay: -1.7s;
+      }
+      .trace-pulse-violet {
+        stroke-dasharray: 26 334;
+        animation: pulseVioletSys 6.6s linear infinite;
+        animation-delay: -3.1s;
+      }
+      .via-pulse-a {
+        animation: nodePulse 3.2s ease-in-out infinite;
+      }
+      .via-pulse-b {
+        animation: nodePulse 4.1s ease-in-out infinite;
+        animation-delay: -1.8s;
+      }
+    </style>
+
+    <!-- ネオン光の滲みを境界でクリップしないよう広めのフィルタ領域を確保する -->
+    <filter id="pcb-glow-sys" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.0" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- 背景レジストの雰囲気を出す微細なドットグリッド -->
+    <pattern id="pcb-grid-sys" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="0.7" fill="#7928ca" fill-opacity="0.35"/>
+    </pattern>
+
+    <!-- 水平・垂直を含む全トレースで正常描画されるよう userSpaceOnUse で外周フェードを定義する -->
+    <linearGradient id="fade-diag-cyan" gradientUnits="userSpaceOnUse" x1="6" y1="20" x2="292" y2="295">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#00f2fe" stop-opacity="0.52"/>
+      <stop offset="82%" stop-color="#00f2fe" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#00f2fe" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fade-diag-mint" gradientUnits="userSpaceOnUse" x1="285" y1="18" x2="24" y2="285">
+      <stop offset="0%" stop-color="#00ffb2" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#00ffb2" stop-opacity="0.45"/>
+      <stop offset="84%" stop-color="#00ffb2" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00ffb2" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fade-diag-purple" gradientUnits="userSpaceOnUse" x1="12" y1="60" x2="290" y2="260">
+      <stop offset="0%" stop-color="#7928ca" stop-opacity="0"/>
+      <stop offset="15%" stop-color="#7928ca" stop-opacity="0.5"/>
+      <stop offset="85%" stop-color="#ff007f" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff007f" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fade-right-top" gradientUnits="userSpaceOnUse" x1="110" y1="20" x2="295" y2="80">
+      <stop offset="0%" stop-color="#7928ca" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#00f2fe" stop-opacity="0.42"/>
+      <stop offset="80%" stop-color="#7928ca" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#7928ca" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 四角い貼り付け感を消すためグリッド自体も外周に向けて透明へ溶かす -->
+    <radialGradient id="grid-vignette-sys" cx="56%" cy="48%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="grid-mask-sys">
+      <rect x="0" y="0" width="300" height="315" fill="url(#grid-vignette-sys)"/>
+    </mask>
+  </defs>
+
+  <!-- 透過背景上にうっすら浮かぶPCBグリッド -->
+  <rect x="0" y="0" width="300" height="315" fill="url(#pcb-grid-sys)" opacity="0.45" mask="url(#grid-mask-sys)"/>
+
+  <!-- ベース配線層：45度折れ曲がりを含む平行バス配線と分岐トレース -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 主バス1（左上フェードイン〜QFN〜右下フェードアウト） -->
+    <path d="M 10 34 L 58 34 L 84 60 L 146 60 L 160 74 L 160 112" stroke="url(#fade-diag-cyan)" stroke-width="1.6"/>
+    <path d="M 196 156 L 234 194 L 234 252 L 266 284 L 292 284" stroke="url(#fade-diag-cyan)" stroke-width="1.6"/>
+
+    <!-- 平行バス2（主バス1に寄り添う副信号線） -->
+    <path d="M 18 46 L 52 46 L 78 72 L 138 72 L 148 82 L 148 112" stroke="url(#fade-diag-purple)" stroke-width="1.3"/>
+    <path d="M 208 144 L 246 182 L 246 244 L 274 272 L 294 272" stroke="url(#fade-diag-purple)" stroke-width="1.3"/>
+
+    <!-- 右上〜QFN〜左下へ抜けるクロスバス -->
+    <path d="M 288 26 L 248 26 L 216 58 L 194 58 L 194 112" stroke="url(#fade-diag-mint)" stroke-width="1.5"/>
+    <path d="M 142 158 L 114 186 L 64 186 L 38 212 L 16 212" stroke="url(#fade-diag-mint)" stroke-width="1.5"/>
+
+    <!-- 下段サブバス（システムステータス付近へ向かう補助配線群） -->
+    <path d="M 172 184 L 172 222 L 144 250 L 72 250 L 44 278 L 14 278" stroke="url(#fade-diag-cyan)" stroke-width="1.4"/>
+    <path d="M 184 184 L 184 230 L 154 260 L 82 260 L 58 284 L 24 284" stroke="url(#fade-diag-purple)" stroke-width="1.2"/>
+    <path d="M 208 134 L 254 134 L 274 114 L 292 114" stroke="url(#fade-right-top)" stroke-width="1.3"/>
+    <path d="M 208 122 L 244 122 L 268 98 L 290 98" stroke="url(#fade-right-top)" stroke-width="1.2"/>
+
+    <!-- SMDチップやテストパッドへのショート分岐 -->
+    <path d="M 84 60 L 84 102 L 100 118 L 136 118" stroke="#7928ca" stroke-opacity="0.45" stroke-width="1.2"/>
+    <path d="M 114 186 L 114 220 L 96 238" stroke="#00ffb2" stroke-opacity="0.38" stroke-width="1.2"/>
+    <path d="M 234 194 L 262 194 L 278 210" stroke="#00f2fe" stroke-opacity="0.36" stroke-width="1.2"/>
+  </g>
+
+  <!-- 光パルスオーバーレイ層：主バス上をデータ信号が連続走行する -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#pcb-glow-sys)">
+    <path class="trace-pulse-cyan" d="M 10 34 L 58 34 L 84 60 L 146 60 L 160 74 L 160 112 M 196 156 L 234 194 L 234 252 L 266 284 L 292 284" stroke="#00f2fe" stroke-width="2.0"/>
+    <path class="trace-pulse-mint" d="M 288 26 L 248 26 L 216 58 L 194 58 L 194 112 M 142 158 L 114 186 L 64 186 L 38 212 L 16 212" stroke="#00ffb2" stroke-width="1.9"/>
+    <path class="trace-pulse-violet" d="M 172 184 L 172 222 L 144 250 L 72 250 L 44 278 L 14 278" stroke="#ff007f" stroke-width="1.8"/>
+  </g>
+
+  <!-- 中央右寄りの QFN / MCU 風 IC フットプリント（面取り外形枠＋20ピンパッド） -->
+  <g transform="translate(136, 112)">
+    <!-- 上下各5本のICリードパッド -->
+    <g fill="#00f2fe" fill-opacity="0.68">
+      <rect x="11" y="-5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="20" y="-5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="29" y="-5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="38" y="-5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="47" y="-5" width="3.2" height="5.5" rx="0.8"/>
+
+      <rect x="11" y="61.5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="20" y="61.5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="29" y="61.5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="38" y="61.5" width="3.2" height="5.5" rx="0.8"/>
+      <rect x="47" y="61.5" width="3.2" height="5.5" rx="0.8"/>
+    </g>
+    <!-- 左右各5本のICリードパッド -->
+    <g fill="#7928ca" fill-opacity="0.78">
+      <rect x="-5" y="11" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="-5" y="20" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="-5" y="29" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="-5" y="38" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="-5" y="47" width="5.5" height="3.2" rx="0.8"/>
+
+      <rect x="61.5" y="11" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="61.5" y="20" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="61.5" y="29" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="61.5" y="38" width="5.5" height="3.2" rx="0.8"/>
+      <rect x="61.5" y="47" width="5.5" height="3.2" rx="0.8"/>
+    </g>
+
+    <!-- 面取りICパッケージ本体（透過背景に馴染む半透明塗り） -->
+    <polygon points="0,6 6,0 56,0 62,6 62,56 56,62 6,62 0,56" fill="#0d0221" fill-opacity="0.45" stroke="#00f2fe" stroke-opacity="0.75" stroke-width="1.2"/>
+    <rect x="7" y="7" width="48" height="48" rx="2" fill="none" stroke="#7928ca" stroke-opacity="0.45" stroke-width="0.8" stroke-dasharray="3,2"/>
+    <!-- 1番ピンインデックスマーク -->
+    <circle cx="11" cy="11" r="1.6" fill="#00ffb2" opacity="0.85"/>
+    <!-- 極小シルク印字 -->
+    <text x="31" y="29" text-anchor="middle" font-family="monospace" font-size="6.8" font-weight="bold" fill="#00f2fe" opacity="0.9">SYS_BUS</text>
+    <text x="31" y="39" text-anchor="middle" font-family="monospace" font-size="6.4" fill="#00ffb2" opacity="0.8">// 01</text>
+  </g>
+
+  <!-- SMDチップ部品パッド（抵抗・コンデンサ風の小型フットプリント） -->
+  <g stroke-width="0.9">
+    <!-- 左上SMD -->
+    <rect x="78" y="96" width="12" height="6" rx="1" fill="#0d0221" fill-opacity="0.35" stroke="#7928ca" stroke-opacity="0.5"/>
+    <rect x="78" y="96" width="3.5" height="6" fill="#00f2fe" fill-opacity="0.55"/>
+    <rect x="86.5" y="96" width="3.5" height="6" fill="#00f2fe" fill-opacity="0.55"/>
+
+    <!-- 右下SMD -->
+    <rect x="258" y="206" width="14" height="7" rx="1" fill="#0d0221" fill-opacity="0.35" stroke="#00f2fe" stroke-opacity="0.5"/>
+    <rect x="258" y="206" width="4" height="7" fill="#00ffb2" fill-opacity="0.55"/>
+    <rect x="268" y="206" width="4" height="7" fill="#00ffb2" fill-opacity="0.55"/>
+
+    <!-- 下中央SMD（縦向き） -->
+    <rect x="195" y="230" width="7" height="14" rx="1" fill="#0d0221" fill-opacity="0.35" stroke="#7928ca" stroke-opacity="0.5"/>
+    <rect x="195" y="230" width="7" height="4" fill="#ff007f" fill-opacity="0.55"/>
+    <rect x="195" y="240" width="7" height="4" fill="#ff007f" fill-opacity="0.55"/>
+  </g>
+
+  <!-- 八角形テストパッド -->
+  <g transform="translate(216, 58)">
+    <polygon points="-6,-2.5 -2.5,-6 2.5,-6 6,-2.5 6,2.5 2.5,6 -2.5,6 -6,2.5" fill="#0d0221" fill-opacity="0.45" stroke="#00ffb2" stroke-opacity="0.75" stroke-width="1.1"/>
+    <circle cx="0" cy="0" r="2" fill="#00ffb2" class="via-pulse-a"/>
+  </g>
+  <g transform="translate(96, 238)">
+    <polygon points="-5.5,-2 -2,-5.5 2,-5.5 5.5,-2 5.5,2 2,5.5 -2,5.5 -5.5,2" fill="#0d0221" fill-opacity="0.45" stroke="#00f2fe" stroke-opacity="0.75" stroke-width="1.1"/>
+    <circle cx="0" cy="0" r="1.8" fill="#00f2fe" class="via-pulse-b"/>
+  </g>
+
+  <!-- スルーホールビア（外輪＋中抜きホール） -->
+  <g>
+    <circle cx="58" cy="34" r="3.6" fill="#0d0221" fill-opacity="0.5" stroke="#00f2fe" stroke-opacity="0.7" stroke-width="1.1"/>
+    <circle cx="58" cy="34" r="1.3" fill="#00f2fe" class="via-pulse-a"/>
+
+    <circle cx="114" cy="186" r="3.6" fill="#0d0221" fill-opacity="0.5" stroke="#00ffb2" stroke-opacity="0.7" stroke-width="1.1"/>
+    <circle cx="114" cy="186" r="1.3" fill="#00ffb2" class="via-pulse-b"/>
+
+    <circle cx="234" cy="194" r="3.6" fill="#0d0221" fill-opacity="0.5" stroke="#00f2fe" stroke-opacity="0.7" stroke-width="1.1"/>
+    <circle cx="234" cy="194" r="1.3" fill="#00f2fe" class="via-pulse-a"/>
+
+    <circle cx="144" cy="250" r="3.4" fill="#0d0221" fill-opacity="0.5" stroke="#ff007f" stroke-opacity="0.7" stroke-width="1.1"/>
+    <circle cx="144" cy="250" r="1.2" fill="#ff007f" class="via-pulse-b"/>
+
+    <circle cx="254" cy="134" r="3.2" fill="#0d0221" fill-opacity="0.5" stroke="#7928ca" stroke-opacity="0.75" stroke-width="1.1"/>
+    <circle cx="254" cy="134" r="1.1" fill="#00f2fe" opacity="0.75"/>
+
+    <circle cx="64" cy="186" r="3.2" fill="#0d0221" fill-opacity="0.5" stroke="#00ffb2" stroke-opacity="0.65" stroke-width="1.0"/>
+    <circle cx="64" cy="186" r="1.1" fill="#00ffb2" opacity="0.7"/>
+  </g>
+</svg>
