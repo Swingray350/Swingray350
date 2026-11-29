@@ -31,8 +31,6 @@
 
 <br/>
 
-<!-- 右側余白に椿のネオンサインを配置し、左側のプロフィール情報と高さを揃える -->
-<img align="right" src="./assets/Tsubaki-neon.svg" width="260" alt="Tsubaki Neon Sign" />
 <img src="./assets/headings/identification.svg" alt="[ IDENTIFICATION ]" />
 <br/>
 <img src="./assets/cards/identification.svg" alt="Name: 沙渡 椿 (Tsubaki Sawatari) / ID: @Swingray350 / Class: Hardware Hacker &amp; Maker" />
@@ -45,8 +43,7 @@
 <br/>
 <img src="./assets/badges/status-online.svg" alt="Status" /> <img src="./assets/badges/base-japan.svg" alt="Base" />
 
-<!-- 右フロートの回り込みを解除して次セクションの区切り線崩れを防ぐ -->
-<br clear="right" />
+<br/>
 <div align="center"><img src="https://capsule-render.vercel.app/api?type=rect&color=7928ca&height=1" width="100%" /></div>
 <br/>
 
@@ -55,6 +52,8 @@
 
 <br/>
 
+<!-- 右側余白に椿のネオンサインを配置し、左側のスタック一覧の余白を活かす -->
+<img align="right" src="./assets/Tsubaki-neon.svg" width="360" alt="Tsubaki Neon Sign" />
 <img src="./assets/headings/electronics.svg" alt="[ ELECTRONICS ]" />
 <br/>
 <img src="./assets/badges/stack-esp32.svg" alt="ESP32" />
@@ -79,7 +78,8 @@
 <br/>
 <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=discord,twitter&theme=dark" /></a>
 
-<br/><br/>
+<!-- 右フロートの回り込みを解除して次セクションの区切り線崩れを防ぐ -->
+<br clear="right" /><br/>
 <div align="center"><img src="https://capsule-render.vercel.app/api?type=rect&color=7928ca&height=1" width="100%" /></div>
 <br/>
 
