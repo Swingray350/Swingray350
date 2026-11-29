@@ -54,37 +54,37 @@
 <!-- セクション見出し右横の余白に水平サーキットトレースを配置する -->
 <img align="right" src="./assets/decor/circuit-trace-header.svg" width="420" alt="Circuit Trace" />
 <img src="./assets/headings/02-core-stack.svg" alt="02 // CORE_STACK" />
-
 <br clear="right" />
 
-<!-- 右側余白に椿のネオンサインを配置し、左側のスタック一覧の余白を活かす -->
-<img align="right" src="./assets/Tsubaki-neon.svg" width="450" alt="Tsubaki Neon Sign" />
+<!-- 右側余白に椿のネオンサインを配置し、左側のスタック一覧と幅・高さを揃える -->
+<img align="right" src="./assets/Tsubaki-neon.svg" width="360" alt="Tsubaki Neon Sign" />
 <img src="./assets/headings/electronics.svg" alt="[ ELECTRONICS ]" />
 <br/>
-<img src="./assets/badges/stack-esp32.svg" alt="ESP32" />
-<img src="./assets/badges/stack-arduino.svg" alt="Arduino" />
+<!-- GitHub上での折り返しを防ぐため2バッジを1枚の横並びSVGとして描画する -->
+<img src="./assets/cards/stack-electronics.svg" alt="ESP32 Microcontroller / Arduino Prototyping" />
 
-<br/><br/>
+<br/>
 
 <img src="./assets/headings/fabrication.svg" alt="[ FABRICATION ]" />
 <br/>
-<img src="./assets/badges/stack-3d-printing.svg" alt="3D Printing" />
-<img src="./assets/badges/stack-fusion.svg" alt="Fusion" />
+<!-- GitHub上での折り返しを防ぐため2バッジを1枚の横並びSVGとして描画する -->
+<img src="./assets/cards/stack-fabrication.svg" alt="3D Printing Additive Mfg / Autodesk Fusion 3D CAD" />
 
-<br/><br/>
+<br/>
 
 <img src="./assets/headings/software-tools.svg" alt="[ SOFTWARE &amp; TOOLS ]" />
 <br/>
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=arduino,cpp,c,py,unity,blender,git,github,vscode&theme=dark&perline=9" /></a>
+<!-- 右側ネオンサインとの干渉を避けつつ密度を高めるため5列2段グリッドで表示する -->
+<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=arduino,cpp,c,py,unity,blender,git,github,vscode&theme=dark&perline=5" alt="Arduino, C++, C, Python, Unity, Blender, Git, GitHub, VS Code" /></a>
 
-<br/><br/>
+<br/>
 
 <img src="./assets/headings/communication.svg" alt="[ COMMUNICATION ]" />
 <br/>
-<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=discord,twitter&theme=dark" /></a>
+<a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=discord,twitter&theme=dark" alt="Discord, X (Twitter)" /></a>
 
 <!-- 右フロートの回り込みを解除して次セクションの区切り線崩れを防ぐ -->
-<br clear="right" /><br/>
+<br clear="right" />
 <div align="center"><img src="https://capsule-render.vercel.app/api?type=rect&color=7928ca&height=1" width="100%" /></div>
 <br/>
 
@@ -117,9 +117,8 @@
 
 <img src="./assets/headings/equipment-inventory.svg" alt="[ EQUIPMENT_INVENTORY ]" />
 <br/>
-<img src="./assets/badges/equip-bambu-lab.svg" alt="Bambu Lab" /> <img src="./assets/badges/equip-fusion.svg" alt="Fusion" />
-<br/>
-<img src="./assets/badges/equip-xiao.svg" alt="XIAO" /> <img src="./assets/badges/equip-arduino-nano.svg" alt="Arduino" />
+<!-- GitHub上での折り返しによる縦並びを防ぐため、2x2配置の統合SVGとして描画する -->
+<img src="./assets/cards/equipment-inventory.svg" alt="Equipment Inventory: Bambu Lab X1 Carbon, Autodesk Fusion, Seeed XIAO ESP32S3 / C6, Arduino Nano" />
 
 <br/>
 
