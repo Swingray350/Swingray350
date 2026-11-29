@@ -25,7 +25,7 @@
 </div>
 <!-- セクション1：SYSTEM INFO -->
 <!-- 右側余白全体にPCBサーキットパターンを配置して空間を引き締める -->
-<img align="right" src="./assets/decor/circuit-system-info.svg" width="300" alt="Circuit Board Pattern - System Info" />
+<img align="right" src="./assets/decor/circuit-system-info.svg" width="250" alt="Circuit Board Pattern - System Info" />
 <img src="./assets/headings/01-system-info.svg" alt="01 // SYSTEM_INFO" />
 
 <br/>
@@ -54,6 +54,7 @@
 <img src="./assets/headings/electronics.svg" alt="[ ELECTRONICS ]" />
 <!-- GitHub上での折り返しを防ぐため2バッジを1枚の横並びSVGとして描画する -->
 <img src="./assets/cards/stack-electronics.svg" alt="ESP32 Microcontroller / Arduino Prototyping" />
+<br/>
 <img src="./assets/headings/fabrication.svg" alt="[ FABRICATION ]" />
 <!-- GitHub上での折り返しを防ぐため2バッジを1枚の横並びSVGとして描画する -->
 <img src="./assets/cards/stack-fabrication.svg" alt="3D Printing Additive Mfg / Autodesk Fusion 3D CAD" />
