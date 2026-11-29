@@ -78,9 +78,10 @@
 <img src="./assets/headings/03-telemetry-data.svg" alt="03 // TELEMETRY_DATA" />
 <br clear="right" />
 
-<div align="center">
+<div align="left">
 
 <img height="205em" src="./assets/github-stats.svg" alt="Swingray350's GitHub Stats" />
+&nbsp;&nbsp;
 <img height="205em" src="./assets/langs-spectrum.svg" alt="Most Used Languages" />
 <br/><br/>
 <!-- カスタム生成されたECG波形グラフ -->
@@ -103,18 +104,18 @@
 
 <br/>
 
+<!-- 段落マージンを遮断しつつ、右フロート解除の1行分のみで03側と同じ隙間に揃える -->
+<div>
 <img src="./assets/headings/active-missions.svg" alt="[ ACTIVE_MISSIONS ]" />
 <img src="./assets/cards/active-missions.svg" alt="Active Missions: Motorized Pen Holder, Neon Sign, Smart Desk Light" />
-
-<!-- 右フロートの回り込みを解除して下部のStreak/Contributions横並び崩れを防ぐ -->
+</div>
 <br clear="right" />
-
-<div align="center">
-
+<div align="left">
 <img src="./assets/github-streak.svg" alt="GitHub Streak" />
+&nbsp;&nbsp;
 <img src="./assets/total-contributions.svg" alt="Total Contributions" />
 
-<br/><br/>
+<br/>
 
 <!-- 下部のネオンフレーム -->
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:00ffb2,50:00f6ff,100:00ffb2&height=4" width="100%" />
