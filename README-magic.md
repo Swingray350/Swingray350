@@ -1,32 +1,43 @@
-<!--
-  別案（magic テーマ）用のプロフィール草案ファイル
-  新案用の SVG・画像素材は ./assets/magic/ 配下に配置して参照してください。
-  現行のネオンデザインは README.md に保持されています。
--->
+<!-- 別案（magic テーマ）：裏地なし・手書きカリグラフィの中世書記（写本）スタイル草案。素材は ./assets/magic/ のみを参照する -->
+<div align="center">
 
-# Tsubaki Sawatari (`@Swingray350`) — Magic Theme Draft
+<img src="./assets/magic/banner.svg" alt="Liber Artificis - Tsubaki Sawatari" />
+<br/><br/>
+<a href="https://x.com/swtr350_ino" target="_blank"><img src="./assets/magic/badges/link-x.svg" alt="X" /></a>
+&nbsp;
+<a><img src="./assets/magic/badges/link-discord.svg" alt="Discord" /></a>
+&nbsp;
+<a href="https://note.com/swingray350" target="_blank"><img src="./assets/magic/badges/link-note.svg" alt="note" /></a>
+<br/>
+<img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" />
 
-<!-- ヘッダー / バナー（今後 ./assets/magic/ の素材に差し替え予定） -->
-- **Name**: 沙渡 椿 (Tsubaki Sawatari)
-- **ID**: `@Swingray350`
-- **Role**: Hardware Hacker & Maker
-- **Base**: Japan
+</div>
 
-## Links
-- [X (@swtr350_ino)](https://x.com/swtr350_ino)
-- Discord
-- [note (swingray350)](https://note.com/swingray350)
+<!-- 第I章：術者の頁（右側に椿の写本紋章を配置） -->
+<img align="right" src="./assets/magic/decor/tsubaki-sigil.svg" width="250" alt="Tsubaki Sigil" />
+<img src="./assets/magic/headings/chapter-1.svg" alt="I. Codex of the Self" />
+<br/>
+<img src="./assets/magic/cards/identification.svg" alt="Nomen: Tsubaki Sawatari / Sigillum: @Swingray350 / Ordo: Hardware Hacker &amp; Maker / Locus: Japan" />
+<br clear="right" />
+<div align="center"><img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" /></div>
 
-## Sections Draft
-<!-- 今後このセクション構成をベースに magic テーマのデザインを組み上げていく -->
+<!-- 第II章：習得済みの魔術系統（右側に二重正方形ラメンを配置） -->
+<img align="right" src="./assets/magic/decor/magic-circle.svg" width="230" alt="Lamen Sigil" />
+<img src="./assets/magic/headings/chapter-2.svg" alt="II. Arcane Arts" />
+<br/>
+<img src="./assets/magic/cards/arcane-arts.svg" alt="Lightning Runes: ESP32, Arduino / Transmutation: 3D Printing, Autodesk Fusion / Incantations: C, C++, Python / Illusion Craft: Unity, Blender, Git, VS Code" />
+<br clear="right" />
+<div align="center"><img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" /></div>
 
-### 01 // Profile & Status
+<!-- 第III章：工房と進行中の制作 -->
+<img src="./assets/magic/headings/chapter-3.svg" alt="III. Workshop &amp; Rituals" />
+<br/>
+<img src="./assets/magic/cards/artifacts.svg" alt="Artifacts: Bambu Lab X1 Carbon, Autodesk Fusion, Seeed XIAO ESP32S3 / C6, Arduino Nano" />
+<br/>
+<img src="./assets/magic/cards/quests.svg" alt="Tria opera incepta: Motorized Pen Holder, Neon Sign, Smart Desk Light" />
 
-### 02 // Skills & Stack
-
-### 03 // Telemetry & Stats
-
-### 04 // Hardware Lab & Active Missions
-- Motorized Pen Holder (`XIAO ESP32C6`)
-- Neon Sign (`Filament LEDs & I2S Audio`)
-- Smart Desk Light (`mmWave Presence Sensor`)
+<div align="center">
+<img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" />
+<br/>
+<sub><i>— finem libri huius, donec nova ars inscribatur —</i></sub>
+</div>

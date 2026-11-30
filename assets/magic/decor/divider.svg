@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="24" viewBox="0 0 800 24">
+  <defs>
+    <style>
+      svg {
+        --ink: #e6dcc6;
+        --ink-dim: #a69882;
+        --rubric: #c94a4a;
+      }
+    </style>
+    <!-- 水平線分がブラウザで欠落しないよう userSpaceOnUse で両端フェードを設定する -->
+    <linearGradient id="div-ink-left" gradientUnits="userSpaceOnUse" x1="20" y1="12" x2="380" y2="12">
+      <stop offset="0%" stop-color="#e6dcc6" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#e6dcc6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e6dcc6" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="div-ink-right" gradientUnits="userSpaceOnUse" x1="420" y1="12" x2="780" y2="12">
+      <stop offset="0%" stop-color="#e6dcc6" stop-opacity="0.75"/>
+      <stop offset="70%" stop-color="#e6dcc6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e6dcc6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 両端へ消えていく極細インク線 -->
+  <line x1="20" y1="12" x2="380" y2="12" stroke="url(#div-ink-left)" stroke-width="0.9"/>
+  <line x1="420" y1="12" x2="780" y2="12" stroke="url(#div-ink-right)" stroke-width="0.9"/>
+
+  <!-- 左右の小さな菱形点 -->
+  <polygon points="356,9.5 358.5,12 356,14.5 353.5,12" fill="none" stroke="var(--ink-dim, #a69882)" stroke-width="0.9"/>
+  <polygon points="444,9.5 446.5,12 444,14.5 441.5,12" fill="none" stroke="var(--ink-dim, #a69882)" stroke-width="0.9"/>
+
+  <!-- 中央の朱インク写本クロス（先端に小円付き） -->
+  <g transform="translate(400, 12)" stroke="var(--rubric, #c94a4a)" stroke-width="1.1" fill="none">
+    <line x1="0" y1="-7" x2="0" y2="7"/>
+    <line x1="-7" y1="0" x2="7" y2="0"/>
+    <circle cx="0" cy="-7" r="1.4" fill="var(--rubric, #c94a4a)"/>
+    <circle cx="0" cy="7" r="1.4" fill="var(--rubric, #c94a4a)"/>
+    <circle cx="-7" cy="0" r="1.4" fill="var(--rubric, #c94a4a)"/>
+    <circle cx="7" cy="0" r="1.4" fill="var(--rubric, #c94a4a)"/>
+    <circle cx="0" cy="0" r="1.6" fill="var(--ink, #e6dcc6)" stroke="none"/>
+  </g>
+</svg>

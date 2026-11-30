@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="50" viewBox="0 0 520 50">
+  <defs>
+    <style>
+      svg {
+        --ink: #e6dcc6;
+        --ink-dim: #a69882;
+        --rubric: #c94a4a;
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+    </style>
+    <linearGradient id="ch4-rule" gradientUnits="userSpaceOnUse" x1="4" y1="30" x2="500" y2="30">
+      <stop offset="0%" stop-color="#c94a4a" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#e6dcc6" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e6dcc6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(10, 17)" stroke="var(--rubric, #c94a4a)" stroke-width="1" fill="none">
+    <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+    <circle cx="0" cy="-5" r="1.1" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1.1" fill="var(--rubric, #c94a4a)"/>
+    <circle cx="-5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/>
+  </g>
+  <!-- 将来 magic テーマ専用の統計章を追加する場合の予備見出し -->
+  <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)">IV.</text>
+  <text x="70" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2">Chronicles</text>
+  <line x1="4" y1="30" x2="500" y2="30" stroke="url(#ch4-rule)" stroke-width="0.9"/>
+  <text x="70" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)" letter-spacing="0.4">tabulae observationum</text>
+</svg>

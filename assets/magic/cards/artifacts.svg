@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="120" viewBox="0 0 500 120">
+  <defs>
+    <style>
+      svg {
+        --ink: #e6dcc6;
+        --ink-dim: #a69882;
+        --rubric: #c94a4a;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+    </style>
+  </defs>
+
+  <!-- 完全透過・箱枠なし：手書き書体向けの余裕ある行間で2列×2行の写本目録を配置 -->
+
+  <!-- 左上：Bambu Lab X1 Carbon -->
+  <g transform="translate(8, 12)">
+    <g transform="translate(6, 10)" stroke="var(--rubric, #c94a4a)" stroke-width="1" fill="none">
+      <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+      <circle cx="0" cy="-5" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1" fill="var(--rubric, #c94a4a)"/>
+      <circle cx="-5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/>
+    </g>
+    <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #e6dcc6)">Bambu Lab X1 Carbon</text>
+    <text x="20" y="34" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)">the Forge of Layers</text>
+    <line x1="20" y1="40" x2="226" y2="40" stroke="var(--ink-dim, #a69882)" stroke-width="0.6" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- 右上：Autodesk Fusion -->
+  <g transform="translate(260, 12)">
+    <g transform="translate(6, 10)" stroke="var(--rubric, #c94a4a)" stroke-width="1" fill="none">
+      <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+      <circle cx="0" cy="-5" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1" fill="var(--rubric, #c94a4a)"/>
+      <circle cx="-5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/>
+    </g>
+    <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #e6dcc6)">Autodesk Fusion</text>
+    <text x="20" y="34" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)">the Scrying Lens</text>
+    <line x1="20" y1="40" x2="226" y2="40" stroke="var(--ink-dim, #a69882)" stroke-width="0.6" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- 左下：Seeed XIAO ESP32S3 / C6 -->
+  <g transform="translate(8, 68)">
+    <g transform="translate(6, 10)" stroke="var(--rubric, #c94a4a)" stroke-width="1" fill="none">
+      <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+      <circle cx="0" cy="-5" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1" fill="var(--rubric, #c94a4a)"/>
+      <circle cx="-5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/>
+    </g>
+    <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #e6dcc6)">Seeed XIAO ESP32S3 / C6</text>
+    <text x="20" y="34" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)">the Familiar</text>
+    <line x1="20" y1="40" x2="226" y2="40" stroke="var(--ink-dim, #a69882)" stroke-width="0.6" stroke-opacity="0.45"/>
+  </g>
+
+  <!-- 右下：Arduino Nano -->
+  <g transform="translate(260, 68)">
+    <g transform="translate(6, 10)" stroke="var(--rubric, #c94a4a)" stroke-width="1" fill="none">
+      <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+      <circle cx="0" cy="-5" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1" fill="var(--rubric, #c94a4a)"/>
+      <circle cx="-5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1" fill="var(--rubric, #c94a4a)"/>
+    </g>
+    <text x="20" y="15" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #e6dcc6)">Arduino Nano</text>
+    <text x="20" y="34" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)">the Lesser Golem Core</text>
+    <line x1="20" y1="40" x2="226" y2="40" stroke="var(--ink-dim, #a69882)" stroke-width="0.6" stroke-opacity="0.45"/>
+  </g>
+</svg>

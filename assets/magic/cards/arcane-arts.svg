@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="180" viewBox="0 0 500 180">
+  <defs>
+    <style>
+      svg {
+        --ink: #e6dcc6;
+        --ink-dim: #a69882;
+        --rubric: #c94a4a;
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+    </style>
+  </defs>
+
+  <!-- 朱インクの手書き見出し → 手書き風つなぎ線＆装飾波括弧 → 主インクの手書き一覧 -->
+
+  <!-- 第1行：Lightning Runes -->
+  <text x="12" y="34" class="font-scribe-head" font-size="22" fill="var(--rubric, #c94a4a)">Lightning Runes</text>
+  <path d="M 164,29 Q 178,25 192,29" fill="none" stroke="var(--ink-dim, #a69882)" stroke-width="0.9"/>
+  <path d="M 200,20 C 206,20 204,27 211,29 C 204,31 206,38 200,38" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="222" y="34" class="font-scribe-body" font-size="20" fill="var(--ink, #e6dcc6)">ESP32, Arduino</text>
+
+  <!-- 第2行：Transmutation -->
+  <text x="12" y="74" class="font-scribe-head" font-size="22" fill="var(--rubric, #c94a4a)">Transmutation</text>
+  <path d="M 152,69 Q 172,72 192,69" fill="none" stroke="var(--ink-dim, #a69882)" stroke-width="0.9"/>
+  <path d="M 200,60 C 206,60 204,67 211,69 C 204,71 206,78 200,78" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="222" y="74" class="font-scribe-body" font-size="20" fill="var(--ink, #e6dcc6)">3D Printing, Autodesk Fusion</text>
+
+  <!-- 第3行：Incantations -->
+  <text x="12" y="114" class="font-scribe-head" font-size="22" fill="var(--rubric, #c94a4a)">Incantations</text>
+  <path d="M 136,109 Q 164,105 192,109" fill="none" stroke="var(--ink-dim, #a69882)" stroke-width="0.9"/>
+  <path d="M 200,100 C 206,100 204,107 211,109 C 204,111 206,118 200,118" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="222" y="114" class="font-scribe-body" font-size="20" fill="var(--ink, #e6dcc6)">C, C++, Python</text>
+
+  <!-- 第4行：Illusion Craft -->
+  <text x="12" y="154" class="font-scribe-head" font-size="22" fill="var(--rubric, #c94a4a)">Illusion Craft</text>
+  <path d="M 142,149 Q 167,152 192,149" fill="none" stroke="var(--ink-dim, #a69882)" stroke-width="0.9"/>
+  <path d="M 200,140 C 206,140 204,147 211,149 C 204,151 206,158 200,158" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.1" stroke-linecap="round"/>
+  <text x="222" y="154" class="font-scribe-body" font-size="20" fill="var(--ink, #e6dcc6)">Unity, Blender, Git, VS Code</text>
+</svg>

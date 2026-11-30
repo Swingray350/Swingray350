@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="132" viewBox="0 0 500 132">
+  <defs>
+    <style>
+      svg {
+        --ink: #e6dcc6;
+        --ink-dim: #a69882;
+        --rubric: #c94a4a;
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+    </style>
+  </defs>
+
+  <!-- 完全透過・箱枠なし：朱インクの進行中注釈と、点リーダー付き手書き写本箇条書き -->
+  <text x="492" y="18" text-anchor="end" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--rubric, #c94a4a)">— tria opera incepta —</text>
+
+  <!-- 第I項 -->
+  <text x="12" y="48" class="font-scribe-head" font-size="20" font-weight="bold" fill="var(--rubric, #c94a4a)">I.</text>
+  <text x="44" y="48" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #e6dcc6)">Motorized Pen Holder</text>
+  <line x1="216" y1="44" x2="386" y2="44" stroke="var(--ink-dim, #a69882)" stroke-width="0.9" stroke-dasharray="1.5,4" stroke-opacity="0.7"/>
+  <text x="492" y="48" text-anchor="end" class="font-scribe-body" font-size="17" font-style="italic" fill="var(--ink-dim, #a69882)">XIAO ESP32C6</text>
+
+  <!-- 第II項 -->
+  <text x="12" y="82" class="font-scribe-head" font-size="20" font-weight="bold" fill="var(--rubric, #c94a4a)">II.</text>
+  <text x="44" y="82" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #e6dcc6)">Neon Sign</text>
+  <line x1="130" y1="78" x2="318" y2="78" stroke="var(--ink-dim, #a69882)" stroke-width="0.9" stroke-dasharray="1.5,4" stroke-opacity="0.7"/>
+  <text x="492" y="82" text-anchor="end" class="font-scribe-body" font-size="17" font-style="italic" fill="var(--ink-dim, #a69882)">Filament LEDs &amp; I2S Audio</text>
+
+  <!-- 第III項 -->
+  <text x="12" y="116" class="font-scribe-head" font-size="20" font-weight="bold" fill="var(--rubric, #c94a4a)">III.</text>
+  <text x="44" y="116" class="font-scribe-body" font-size="20" font-weight="bold" fill="var(--ink, #e6dcc6)">Smart Desk Light</text>
+  <line x1="184" y1="112" x2="332" y2="112" stroke="var(--ink-dim, #a69882)" stroke-width="0.9" stroke-dasharray="1.5,4" stroke-opacity="0.7"/>
+  <text x="492" y="116" text-anchor="end" class="font-scribe-body" font-size="17" font-style="italic" fill="var(--ink-dim, #a69882)">mmWave Presence Sensor</text>
+</svg>
