@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
   <defs>
     <style>
-      /* 通常時は落ち着いた古書インク色、発光時だけ高輝度色＋2層ブラーで明暗差と光輪をはっきりさせる */
+      /* 通常時は落ち着いた古書インク色、発光時だけ高輝度の金白・鮮紅に光らせて明暗差をはっきりさせる */
       svg {
         --ink: #a89c86;
         --ink-dim: #7c7160;
@@ -9,24 +9,32 @@
         --ink-glow: #fff5d6;
         --rubric-glow: #ff7070;
       }
+      @media (prefers-color-scheme: light) {
+        svg {
+          --ink-glow: #ffebb0;
+          --rubric-glow: #e64545;
+        }
+      }
       .font-scribe-head {
         font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
       }
     </style>
 
-    <!-- 大型SVG向け強化2層ブラー（外周 9.5×0.90 ＋ 内側 3.2×0.75 ＋ 元図形） -->
+    <!-- 大型SVG向け：クリーム・朱色の芯を保ちつつ琥珀金・朱紅の2段オーラ（外周11.5＋内側3.5）で強く光らせる -->
     <filter id="ink-glow" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="9.5" result="blurWide"/>
-      <feComponentTransfer in="blurWide" result="glowWide">
-        <feFuncA type="linear" slope="0.90"/>
+      <feColorMatrix in="SourceGraphic" type="matrix"
+        values="0.82 0 0 0 0  0 0.50 0 0 0  0 0 0.10 0 0  0 0 0 1 0" result="auraColor"/>
+      <feGaussianBlur in="auraColor" stdDeviation="11.5" result="blurOuterRaw"/>
+      <feComponentTransfer in="blurOuterRaw" result="auraOuter">
+        <feFuncA type="linear" slope="0.95"/>
       </feComponentTransfer>
-      <feGaussianBlur stdDeviation="3.2" in="SourceGraphic" result="blurTight"/>
-      <feComponentTransfer in="blurTight" result="glowTight">
-        <feFuncA type="linear" slope="0.75"/>
+      <feGaussianBlur in="auraColor" stdDeviation="3.5" result="blurInnerRaw"/>
+      <feComponentTransfer in="blurInnerRaw" result="auraInner">
+        <feFuncA type="linear" slope="1.35"/>
       </feComponentTransfer>
       <feMerge>
-        <feMergeNode in="glowWide"/>
-        <feMergeNode in="glowTight"/>
+        <feMergeNode in="auraOuter"/>
+        <feMergeNode in="auraInner"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
@@ -96,7 +104,7 @@
   <circle cx="450" cy="450" r="213.62" fill="none" stroke="var(--ink, #a89c86)" stroke-width="3.2" stroke-opacity="0.88"/>
   <circle cx="450" cy="450" r="202" fill="none" stroke="var(--rubric, #ad4343)" stroke-width="1.6" stroke-opacity="0.85"/>
 
-  <!-- 4. 中央の椿紋章（静止・通常色は抑えめ＋高輝度2層グローの定期発光レイヤー） -->
+  <!-- 4. 中央の椿紋章（静止・通常色は抑えめ＋高輝度2段グローの定期発光レイヤー） -->
   <g transform="translate(450,450) scale(0.43) translate(-450,-441)" fill="none" stroke-linecap="round" stroke-linejoin="round">
     <use href="#sigil-shapes" stroke="var(--ink, #a89c86)" stroke-width="6.5"/>
     <use href="#sigil-shapes" stroke="var(--rubric, #ad4343)" stroke-width="2.4" opacity="0.78"/>
