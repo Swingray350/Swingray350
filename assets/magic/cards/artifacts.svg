@@ -16,14 +16,20 @@
         font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
       }
     </style>
-    <!-- 輪郭を潰さず上品な後光だけを残すため、単層ブラーの透過度を0.55に抑えて元文字を前面に重ねる -->
-    <filter id="ink-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
-      <feComponentTransfer in="blur" result="blurMuted">
-        <feFuncA type="linear" slope="0.55"/>
+    <!-- 輪郭を潰さずしっかりとした光輪を残すためテーマ別の強化2層ブラーを差し込む -->
+    <!-- 強化2層ブラー（外周 4.2×0.90 ＋ 内側 1.5×0.75 ＋ 元文字前面合成） -->
+    <filter id="ink-glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="4.2" result="blurWide"/>
+      <feComponentTransfer in="blurWide" result="glowWide">
+        <feFuncA type="linear" slope="0.90"/>
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="1.5" in="SourceGraphic" result="blurTight"/>
+      <feComponentTransfer in="blurTight" result="glowTight">
+        <feFuncA type="linear" slope="0.75"/>
       </feComponentTransfer>
       <feMerge>
-        <feMergeNode in="blurMuted"/>
+        <feMergeNode in="glowWide"/>
+        <feMergeNode in="glowTight"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>

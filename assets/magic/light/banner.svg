@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160">
+  <defs>
+    <style>
+      /* 通常時は落ち着いた古書インク色、発光時だけ高輝度の金白・鮮紅に光らせて明暗差を際立たせる */
+      svg {
+        --ink: #3a2d21;
+        --ink-dim: #6b5b49;
+        --rubric: #8c2626;
+        --ink-glow: #d4820a;
+        --rubric-glow: #e62626;
+      }
+      .font-scribe-head {
+        font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
+      }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
+    </style>
+    <!-- 輪郭を潰さずしっかりとした光輪を残すためテーマ別の強化2層ブラーを差し込む -->
+    <!-- 強化2層ブラー（外周 4.5×1.05 ＋ 内側 1.6×0.85 ＋ 元文字前面合成） -->
+    <filter id="ink-glow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="4.5" result="blurWide"/>
+      <feComponentTransfer in="blurWide" result="glowWide">
+        <feFuncA type="linear" slope="1.05"/>
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="1.6" in="SourceGraphic" result="blurTight"/>
+      <feComponentTransfer in="blurTight" result="glowTight">
+        <feFuncA type="linear" slope="0.85"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="glowWide"/>
+        <feMergeNode in="glowTight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="banner-rule-ink" gradientUnits="userSpaceOnUse" x1="150" y1="22" x2="650" y2="22">
+      <stop offset="0%" stop-color="#3a2d21" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#3a2d21" stop-opacity="0.75"/>
+      <stop offset="82%" stop-color="#3a2d21" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#3a2d21" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="banner-rule-rubric" gradientUnits="userSpaceOnUse" x1="180" y1="26" x2="620" y2="26">
+      <stop offset="0%" stop-color="#8c2626" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#8c2626" stop-opacity="0.7"/>
+      <stop offset="78%" stop-color="#8c2626" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#8c2626" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <line x1="150" y1="16" x2="650" y2="16" stroke="url(#banner-rule-ink)" stroke-width="1"/>
+  <line x1="180" y1="20" x2="620" y2="20" stroke="url(#banner-rule-rubric)" stroke-width="0.8"/>
+  <line x1="180" y1="140" x2="620" y2="140" stroke="url(#banner-rule-rubric)" stroke-width="0.8"/>
+  <line x1="150" y1="144" x2="650" y2="144" stroke="url(#banner-rule-ink)" stroke-width="1"/>
+
+  <g transform="translate(400, 18)" stroke="var(--rubric, #8c2626)" stroke-width="1" fill="none">
+    <line x1="0" y1="-6" x2="0" y2="6"/><line x1="-6" y1="0" x2="6" y2="0"/>
+    <circle cx="0" cy="-6" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="0" cy="6" r="1.2" fill="var(--rubric, #8c2626)"/>
+    <circle cx="-6" cy="0" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="6" cy="0" r="1.2" fill="var(--rubric, #8c2626)"/>
+  </g>
+  <g transform="translate(400, 142)" stroke="var(--rubric, #8c2626)" stroke-width="1" fill="none">
+    <line x1="0" y1="-6" x2="0" y2="6"/><line x1="-6" y1="0" x2="6" y2="0"/>
+    <circle cx="0" cy="-6" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="0" cy="6" r="1.2" fill="var(--rubric, #8c2626)"/>
+    <circle cx="-6" cy="0" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="6" cy="0" r="1.2" fill="var(--rubric, #8c2626)"/>
+  </g>
+
+  <!-- 左側の二重線ペンタグラム（時計回り 72秒回転） -->
+  <g transform="translate(82, 80)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="72s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="46" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.1" stroke-opacity="0.85"/>
+      <circle cx="0" cy="0" r="41" fill="none" stroke="var(--rubric, #8c2626)" stroke-width="0.8" stroke-opacity="0.8"/>
+      <polygon points="0,-41 24.1,33.17 -38.99,-12.67 38.99,-12.67 -24.1,33.17" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.15" stroke-linejoin="round"/>
+      <polygon points="0,-37 21.75,29.93 -35.19,-11.43 35.19,-11.43 -21.75,29.93" fill="none" stroke="var(--rubric, #8c2626)" stroke-width="0.65" stroke-opacity="0.7" stroke-linejoin="round"/>
+      <g stroke="var(--rubric, #8c2626)" stroke-width="0.8">
+        <line x1="-22" y1="-34" x2="-16" y2="-34"/><line x1="-19" y1="-37" x2="-19" y2="-31"/>
+        <line x1="16" y1="-34" x2="22" y2="-34"/><line x1="19" y1="-37" x2="19" y2="-31"/>
+      </g>
+    </g>
+    <circle cx="0" cy="0" r="13" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.7"/>
+    <text x="0" y="7" text-anchor="middle" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--rubric, #8c2626)">T</text>
+    <text x="0" y="7" text-anchor="middle" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--rubric-glow, #e62626)" filter="url(#ink-glow)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.40;0.50;0.60;1" dur="8.0s" begin="0.4s" repeatCount="indefinite"/>
+      T
+    </text>
+  </g>
+
+  <!-- 右側の二重線ヘキサグラム（反時計回り 72秒回転） -->
+  <g transform="translate(718, 80)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="72s" repeatCount="indefinite"/>
+      <circle cx="0" cy="0" r="46" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.1" stroke-opacity="0.85"/>
+      <circle cx="0" cy="0" r="41" fill="none" stroke="var(--rubric, #8c2626)" stroke-width="0.8" stroke-opacity="0.8"/>
+      <polygon points="0,-41 35.51,20.5 -35.51,20.5" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.15" stroke-linejoin="round"/>
+      <polygon points="0,41 35.51,-20.5 -35.51,-20.5" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.15" stroke-linejoin="round"/>
+      <polygon points="0,-36 31.18,18 -31.18,18" fill="none" stroke="var(--rubric, #8c2626)" stroke-width="0.65" stroke-opacity="0.7" stroke-linejoin="round"/>
+      <polygon points="0,36 31.18,-18 -31.18,-18" fill="none" stroke="var(--rubric, #8c2626)" stroke-width="0.65" stroke-opacity="0.7" stroke-linejoin="round"/>
+      <g stroke="var(--rubric, #8c2626)" stroke-width="0.8">
+        <line x1="-22" y1="34" x2="-16" y2="34"/><line x1="-19" y1="31" x2="-19" y2="37"/>
+        <line x1="16" y1="34" x2="22" y2="34"/><line x1="19" y1="31" x2="19" y2="37"/>
+      </g>
+    </g>
+    <circle cx="0" cy="0" r="13" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.7"/>
+    <text x="0" y="7" text-anchor="middle" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--rubric, #8c2626)">S</text>
+    <text x="0" y="7" text-anchor="middle" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--rubric-glow, #e62626)" filter="url(#ink-glow)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.40;0.50;0.60;1" dur="8.0s" begin="4.4s" repeatCount="indefinite"/>
+      S
+    </text>
+  </g>
+
+  <!-- 中央タイポグラフィ（通常色ベース＋高輝度2段グロー発光レイヤー） -->
+  <text x="400" y="47" text-anchor="middle" class="font-scribe-head" font-size="18" fill="var(--rubric, #8c2626)" letter-spacing="1.5"><tspan>+</tspan> <tspan>L</tspan><tspan>i</tspan><tspan>b</tspan><tspan>e</tspan><tspan>r</tspan> <tspan>A</tspan><tspan>r</tspan><tspan>t</tspan><tspan>i</tspan><tspan>f</tspan><tspan>i</tspan><tspan>c</tspan><tspan>i</tspan><tspan>s</tspan> <tspan>·</tspan> <tspan>C</tspan><tspan>o</tspan><tspan>d</tspan><tspan>e</tspan><tspan>x</tspan> <tspan>C</tspan><tspan>C</tspan><tspan>C</tspan><tspan>L</tspan> <tspan>+</tspan></text>
+  <text x="400" y="96" text-anchor="middle" class="font-scribe-head" font-size="56" font-weight="bold" fill="var(--ink, #3a2d21)" letter-spacing="2"><tspan>T</tspan><tspan>s</tspan><tspan>u</tspan><tspan>b</tspan><tspan>a</tspan><tspan>k</tspan><tspan>i</tspan> <tspan>S</tspan><tspan>a</tspan><tspan>w</tspan><tspan>a</tspan><tspan>t</tspan><tspan>a</tspan><tspan>r</tspan><tspan>i</tspan></text>
+  <text x="400" y="126" text-anchor="middle" class="font-scribe-body" font-size="20" font-style="italic" fill="var(--ink-dim, #6b5b49)" letter-spacing="0.5">Scriptum ab @Swingray350 · Hardware Hacker &amp; Maker</text>
+
+  <text x="400" y="47" text-anchor="middle" class="font-scribe-head" font-size="18" fill="var(--rubric-glow, #e62626)" letter-spacing="1.5" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0300;0.0720;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>+</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0380;0.0800;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>L</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0460;0.0880;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0540;0.0960;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>b</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0620;0.1040;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0700;0.1120;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>r</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0780;0.1200;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>A</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0860;0.1280;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0940;0.1360;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1020;0.1440;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1100;0.1520;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>f</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1180;0.1600;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1260;0.1680;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>c</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1340;0.1760;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1420;0.1840;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>s</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1500;0.1920;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>·</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1580;0.2000;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1660;0.2080;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1740;0.2160;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>d</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1820;0.2240;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1900;0.2320;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>x</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1980;0.2400;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2060;0.2480;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2140;0.2560;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2220;0.2640;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>L</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2300;0.2720;0.3970;0.4620;1" dur="10.0s" begin="1.4s" repeatCount="indefinite"/>+</tspan></text>
+  <text x="400" y="96" text-anchor="middle" class="font-scribe-head" font-size="56" font-weight="bold" fill="var(--ink-glow, #d4820a)" letter-spacing="2" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0313;0.0750;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>T</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0396;0.0833;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>s</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0479;0.0917;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0563;0.1000;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>b</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0646;0.1083;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0729;0.1167;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>k</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0813;0.1250;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>i</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0896;0.1333;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0979;0.1417;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1063;0.1500;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>w</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1146;0.1583;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1229;0.1667;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1313;0.1750;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1396;0.1833;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1479;0.1917;0.3219;0.3896;1" dur="9.6s" begin="0.4s" repeatCount="indefinite"/>i</tspan></text>
+</svg>
