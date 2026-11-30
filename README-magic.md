@@ -13,10 +13,9 @@
 
 </div>
 
-<!-- 第I章・第II章：見出し＋カードを統合し、枠線なしでPC横並び・スマホ自動縦並びに対応させる -->
-<div align="left">
+<!-- 第I章・第II章：見出し＋カードを統合し、PC横並び時は1・2章の境目が画面中央に揃い、スマホ時は自動縦並び・中央揃えになるようにする -->
+<div align="center">
 <img width="410" src="./assets/magic/cards/section-1-self.svg" alt="I. Codex of the Self — Nomen: Tsubaki Sawatari / Sigillum: @Swingray350 / Ordo: Hardware Hacker &amp; Maker / Locus: Japan" />
-&nbsp;
 <img width="410" src="./assets/magic/cards/section-2-arts.svg" alt="II. Arcane Arts — Lightning Runes: ESP32, Arduino / Transmutation: 3D Printing, Autodesk Fusion / Incantations: C, C++, Python / Illusion Craft: Unity, Blender, Git, VS Code" />
 </div>
 <div align="center"><img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" /></div>
@@ -35,13 +34,13 @@
 </div>
 <!-- PC表示時に3段すべてを幅800pxで揃えつつ、スマホ表示時は自然な順序で自動縦並び＆中央揃えにする -->
 <div align="center">
-<img width="428" src="./assets/magic/github-stats.svg" alt="Arcane Ledger" />
-<img width="368" src="./assets/magic/langs-spectrum.svg" alt="Orbis Linguarum" />
+<img width="428" src="./assets/magic/github-stats.svg" alt="GitHub Stats" />
+<img width="368" src="./assets/magic/langs-spectrum.svg" alt="Top Languages" />
 <br/><br/>
-<img width="800" src="./assets/magic/ecg-graph.svg" alt="Astral Chronicle - 60 Days Contributions" />
+<img width="800" src="./assets/magic/ecg-graph.svg" alt="Daily Contributions - Last 60 Days" />
 <br/><br/>
-<img width="486" src="./assets/magic/github-streak.svg" alt="Vigilia Solis · GitHub Streak" />
-<img width="310" src="./assets/magic/total-contributions.svg" alt="Astral Ascent · Total Contributions" />
+<img width="486" src="./assets/magic/github-streak.svg" alt="GitHub Streak" />
+<img width="310" src="./assets/magic/total-contributions.svg" alt="Total Contributions" />
 </div>
 
 <div align="center">

@@ -164,7 +164,7 @@ def build_spectrum_svg(lang_bytes: dict[str, int], theme_key: str) -> str:
 
     common_defs = build_common_defs(theme_key)
     frame_defs, frame_body = build_manuscript_frame(width, height, theme, "langs")
-    title_spans = build_seq_glow_spans("Orbis Linguarum", dur=9.4, begin=1.0)
+    title_spans = build_seq_glow_spans("Top Languages", dur=9.4, begin=1.0)
 
     cx, cy = 108, 130
     m = len(items)
@@ -250,7 +250,7 @@ def build_spectrum_svg(lang_bytes: dict[str, int], theme_key: str) -> str:
   <!-- カード見出し（順次発光） -->
   <text x="22" y="34" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--ink, {theme.ink})" letter-spacing="0.8">{title_spans["base"]}</text>
   <text x="22" y="34" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--ink-glow, {theme.ink_glow})" letter-spacing="0.8" filter="url(#ink-glow)">{title_spans["glow"]}</text>
-  <text x="378" y="32" text-anchor="end" class="font-scribe-body" font-size="14" font-style="italic" fill="var(--ink-dim, {theme.ink_dim})">celestial orrery</text>
+  <text x="378" y="32" text-anchor="end" class="font-scribe-body" font-size="14" font-style="italic" fill="var(--ink-dim, {theme.ink_dim})">Language Share</text>
 
   <!-- 天球基準十字線と軌道円 -->
   <line x1="{cx}" y1="54" x2="{cx}" y2="206" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.5" stroke-opacity="0.35"/>

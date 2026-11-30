@@ -204,7 +204,7 @@ def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
     elif current > 0:
         status_color = theme.pigments[1]
         status_glow = f"var(--ink-glow, {theme.ink_glow})"
-        status_text = "Vigilia Active"
+        status_text = "Active Streak"
     else:
         status_color = f"var(--ink-dim, {theme.ink_dim})"
         status_glow = f"var(--ink-glow, {theme.ink_glow})"
@@ -269,7 +269,7 @@ def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
 
     common_defs = build_common_defs(theme_key)
     frame_defs, frame_body = build_manuscript_frame(width, height, theme, "streak")
-    title_spans = build_seq_glow_spans("Vigilia Solis", dur=9.0, begin=0.5)
+    title_spans = build_seq_glow_spans("GitHub Streak", dur=9.0, begin=0.5)
 
     star_x = round(444.0 - len(status_text) * 7.2 - 12.0, 1)
     suns_base_block = "\n".join(suns_base)

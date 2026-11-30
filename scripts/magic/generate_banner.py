@@ -510,16 +510,6 @@ def _pentagram_points(cx: float, cy: float, r_out: float = 4.6, r_in: float = 1.
     return " ".join(pts)
 
 
-def _diamond_points(cx: float, cy: float, rx: float = 2.0, ry: float = 2.3) -> str:
-    """指定中心に4芒ひし形星（4頂点）の polygon points 文字列を生成する。"""
-    return (
-        f"{cx:.2f},{cy - ry:.2f} "
-        f"{cx + rx:.2f},{cy:.2f} "
-        f"{cx:.2f},{cy + ry:.2f} "
-        f"{cx - rx:.2f},{cy:.2f}"
-    )
-
-
 def _triangle_points(radius: float, start_deg: float) -> str:
     """指定半径と開始角で正三角形の polygon points 文字列を返す。"""
     pts: list[str] = []
@@ -547,8 +537,44 @@ def _build_inter_circle_arcs_path(r_arc: float, r_center: float = 58.0, r_small:
     return " ".join(segments)
 
 
+def _fit_constellation_to_hex(
+    stars: list[tuple[float, float]],
+    alpha_idx: int,
+) -> list[tuple[float, float]]:
+    """星座星図を中央揃えし、正六角形（内接円半径 HEX_INNER_LIMIT）内へ余白付きで拡大配置する。"""
+    xs = [s[0] for s in stars]
+    ys = [s[1] for s in stars]
+    cx = 0.5 * (min(xs) + max(xs))
+    cy = 0.5 * (min(ys) + max(ys))
+    centered = [(x - cx, y - cy) for x, y in stars]
+
+    hex_normals = [math.radians(a) for a in (-90.0, -30.0, 30.0, 90.0, 150.0, 210.0)]
+    max_scale = float("inf")
+    max_r = 0.0
+    for idx, (dx, dy) in enumerate(centered):
+        mark_margin = (5.4 + 2.0) if idx == alpha_idx else (2.2 + 2.0)
+        limit = HEX_INNER_LIMIT - mark_margin
+        r = math.hypot(dx, dy)
+        if r > max_r:
+            max_r = r
+        if r > 1e-6:
+            # 外枠が回転しても六角形辺に接触しないための安全半径制約
+            max_scale = min(max_scale, limit / r)
+        for ang in hex_normals:
+            proj = dx * math.cos(ang) + dy * math.sin(ang)
+            if proj > 1e-6:
+                max_scale = min(max_scale, limit / proj)
+
+    if max_r > 1e-6:
+        max_scale = min(max_scale, 24.0 / max_r)
+    else:
+        max_scale = 1.0
+
+    return [(dx * max_scale, dy * max_scale) for dx, dy in centered]
+
+
 def _build_left_zodiac_sigil(theme_key: str, active_sign: str) -> str:
-    """左側：12小円（12星座記号）＋二重線六芒星＋中央星座星図（α星五芒星・他星ひし形）を構築する。"""
+    """左側：12小円（12星座記号）＋二重線六芒星＋中央星座星図（α星五芒星・他星丸）を構築する。"""
     t = get_theme(theme_key)
     arcs_outer = _build_inter_circle_arcs_path(63.0)
     arcs_inner = _build_inter_circle_arcs_path(53.0)
@@ -594,22 +620,23 @@ def _build_left_zodiac_sigil(theme_key: str, active_sign: str) -> str:
             )
         small_circle_lines.append("      </g>")
 
-    # 中央の星座星図（静止）
-    stars, alpha_idx, edges = ZODIAC_CONSTELLATIONS[active_sign]
+    # 中央の星座星図（静止・六角形内に最大限拡大配置）
+    raw_stars, alpha_idx, edges = ZODIAC_CONSTELLATIONS[active_sign]
+    stars = _fit_constellation_to_hex(raw_stars, alpha_idx)
     edge_elems: list[str] = []
     for i, j in edges:
         x1, y1 = stars[i]
         x2, y2 = stars[j]
         edge_elems.append(
             f'      <line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
-            f'stroke="var(--ink, {t.ink})" stroke-width="0.9" stroke-opacity="0.82"/>'
+            f'stroke="var(--ink, {t.ink})" stroke-width="1.15" stroke-opacity="0.86"/>'
         )
 
     base_star_elems: list[str] = []
     glow_star_elems: list[str] = []
     for idx, (sx, sy) in enumerate(stars):
         if idx == alpha_idx:
-            pts = _pentagram_points(sx, sy, r_out=4.6, r_in=1.9)
+            pts = _pentagram_points(sx, sy, r_out=5.4, r_in=2.2)
             base_star_elems.append(
                 f'      <polygon points="{pts}" fill="var(--rubric, {t.rubric})"/>'
             )
@@ -617,12 +644,11 @@ def _build_left_zodiac_sigil(theme_key: str, active_sign: str) -> str:
                 f'      <polygon points="{pts}" fill="var(--rubric-glow, {t.rubric_glow})"/>'
             )
         else:
-            pts = _diamond_points(sx, sy, rx=2.0, ry=2.3)
             base_star_elems.append(
-                f'      <polygon points="{pts}" fill="var(--ink, {t.ink})"/>'
+                f'      <circle cx="{sx:.2f}" cy="{sy:.2f}" r="2.2" fill="var(--ink, {t.ink})"/>'
             )
             glow_star_elems.append(
-                f'      <polygon points="{pts}" fill="var(--ink-glow, {t.ink_glow})"/>'
+                f'      <circle cx="{sx:.2f}" cy="{sy:.2f}" r="2.2" fill="var(--ink-glow, {t.ink_glow})"/>'
             )
 
     circles_str = "\n".join(small_circle_lines)
@@ -647,7 +673,7 @@ def _build_left_zodiac_sigil(theme_key: str, active_sign: str) -> str:
       <!-- 12個の小円と時計回り12星座記号 -->
 {circles_str}
     </g>
-    <!-- 中央星図（α星＝五芒星、その他＝ひし形、星座線） -->
+    <!-- 中央星図（α星＝五芒星、その他＝丸、星座線） -->
     <g>
 {edges_str}
 {base_stars_str}
@@ -692,6 +718,16 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
     t = get_theme(theme_key)
     unit = "night" if nights_until_full == 1 else "nights"
     ring_text = f"{nights_until_full} more {unit} until the full moon"
+    ring_spans = build_seq_glow_spans(
+        ring_text,
+        dur=10.0,
+        begin=0.8,
+        start_sec=0.30,
+        char_step_sec=0.07,
+        ramp_sec=0.42,
+        hold_sec=1.35,
+        fade_sec=0.65,
+    )
 
     # 6時付近（テキスト下部余白）に対称配置する朱色ドット＋極小ダイヤ
     ornaments: list[str] = []
@@ -708,13 +744,13 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
 
     kind, payload = _build_moon_lit_element(phase, r=32.0)
     if kind == "none":
-        # 新月は塗りつぶさず内二重輪郭と中心の小星で静謐に示す
+        # 新月は塗りつぶさず内二重輪郭と中心の小星で静謐に示し、クリーム色で常時発光させる
         moon_base = (
             f'      <circle cx="0" cy="0" r="29.0" fill="none" stroke="var(--ink-dim, {t.ink_dim})" stroke-width="0.7" stroke-opacity="0.45"/>\n'
-            f'      <polygon points="0.00,-3.80 1.20,-1.20 3.80,0.00 1.20,1.20 0.00,3.80 -1.20,1.20 -3.80,0.00 -1.20,-1.20" fill="var(--rubric, {t.rubric})" opacity="0.88"/>'
+            f'      <polygon points="0.00,-3.80 1.20,-1.20 3.80,0.00 1.20,1.20 0.00,3.80 -1.20,1.20 -3.80,0.00 -1.20,-1.20" fill="var(--ink, {t.ink})" opacity="0.88"/>'
         )
         moon_glow = (
-            f'      <polygon points="0.00,-3.80 1.20,-1.20 3.80,0.00 1.20,1.20 0.00,3.80 -1.20,1.20 -3.80,0.00 -1.20,-1.20" fill="var(--rubric-glow, {t.rubric_glow})"/>'
+            f'      <polygon points="0.00,-3.80 1.20,-1.20 3.80,0.00 1.20,1.20 0.00,3.80 -1.20,1.20 -3.80,0.00 -1.20,-1.20" fill="var(--ink-glow, {t.ink_glow})"/>'
         )
     elif kind == "circle":
         moon_base = (
@@ -722,8 +758,8 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
             f'stroke="var(--ink, {t.ink})" stroke-width="1.2"/>'
         )
         moon_glow = (
-            f'      <circle cx="0" cy="0" r="{payload}" fill="var(--ink-glow, {t.ink_glow})" fill-opacity="0.85" '
-            f'stroke="var(--rubric-glow, {t.rubric_glow})" stroke-width="1.0"/>'
+            f'      <circle cx="0" cy="0" r="{payload}" fill="var(--ink-glow, {t.ink_glow})" fill-opacity="0.92" '
+            f'stroke="var(--ink-glow, {t.ink_glow})" stroke-width="1.0"/>'
         )
     else:
         moon_base = (
@@ -731,8 +767,8 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
             f'stroke="var(--ink, {t.ink})" stroke-width="1.2" stroke-linejoin="round"/>'
         )
         moon_glow = (
-            f'      <path d="{payload}" fill="var(--ink-glow, {t.ink_glow})" fill-opacity="0.85" '
-            f'stroke="var(--rubric-glow, {t.rubric_glow})" stroke-width="0.9" stroke-linejoin="round"/>'
+            f'      <path d="{payload}" fill="var(--ink-glow, {t.ink_glow})" fill-opacity="0.92" '
+            f'stroke="var(--ink-glow, {t.ink_glow})" stroke-width="0.9" stroke-linejoin="round"/>'
         )
 
     # 月輪郭外〜内円 r=50 の間に散らす微細星屑
@@ -755,18 +791,18 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
       <!-- 二重円（外円 r=66、内円 r=50） -->
       <circle cx="0" cy="0" r="66.0" fill="none" stroke="var(--ink, {t.ink})" stroke-width="1.3" stroke-opacity="0.88"/>
       <circle cx="0" cy="0" r="50.0" fill="none" stroke="var(--rubric, {t.rubric})" stroke-width="1.0" stroke-opacity="0.85"/>
-      <!-- 円周上の満月までの残り夜数銘文 -->
-      <text class="font-scribe-ring" font-size="11.2" letter-spacing="2.2" fill="var(--rubric, {t.rubric})" text-anchor="middle"><textPath href="#banner-moon-ring" startOffset="50%">{ring_text}</textPath></text>
+      <!-- 円周上の満月までの残り夜数銘文（通常時ベース＋波状グロー発光） -->
+      <text class="font-scribe-ring" font-size="11.2" letter-spacing="2.2" fill="var(--rubric, {t.rubric})" text-anchor="middle"><textPath href="#banner-moon-ring" startOffset="50%">{ring_spans["base"]}</textPath></text>
+      <text class="font-scribe-ring" font-size="11.2" letter-spacing="2.2" fill="var(--rubric-glow, {t.rubric_glow})" text-anchor="middle" filter="url(#ink-glow)"><textPath href="#banner-moon-ring" startOffset="50%">{ring_spans["glow"]}</textPath></text>
 {ornaments_str}
     </g>
-    <!-- 中央の月相（完全透過背景＋破線輪郭＋輝面シルエット） -->
+    <!-- 中央の月相（完全透過背景＋破線輪郭＋クリーム色常時発光シルエット） -->
     <g>
 {stardust_str}
       <circle cx="0" cy="0" r="32.0" fill="none" stroke="var(--ink-dim, {t.ink_dim})" stroke-width="0.95" stroke-dasharray="2.5 2.5" stroke-opacity="0.58"/>
 {moon_base}
     </g>
-    <g filter="url(#ink-glow)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.40;0.50;0.60;1" dur="8.0s" begin="4.4s" repeatCount="indefinite"/>
+    <g filter="url(#ink-glow)">
 {moon_glow}
     </g>
   </g>"""
@@ -851,16 +887,31 @@ def render_banner_svg(
 
 def run_self_check() -> None:
     """全12星座・全月相のSVG生成・XML・幾何収容・既知満月日の精度をメモリ上で検証する。"""
-    # 1. 全12星座の星座標が中央六角形（内接円 r=29.8）の内側 23.0px に収まること
-    for sign, (stars, alpha_idx, edges) in ZODIAC_CONSTELLATIONS.items():
-        if not (0 <= alpha_idx < len(stars)):
+    # 1. 全12星座の拡大後星座標が中央六角形（内接円 r=29.8）の内側へ余白付きで収まること
+    hex_normals = [math.radians(a) for a in (-90.0, -30.0, 30.0, 90.0, 150.0, 210.0)]
+    for sign, (raw_stars, alpha_idx, edges) in ZODIAC_CONSTELLATIONS.items():
+        if not (0 <= alpha_idx < len(raw_stars)):
             raise AssertionError(f"Invalid alpha_idx for {sign}: {alpha_idx}")
-        for idx, (sx, sy) in enumerate(stars):
+        fitted = _fit_constellation_to_hex(raw_stars, alpha_idx)
+        max_center_r = 0.0
+        for idx, (sx, sy) in enumerate(fitted):
+            mark_r = 5.4 if idx == alpha_idx else 2.2
             dist = math.hypot(sx, sy)
-            if dist > 23.0:
-                raise AssertionError(f"Star {idx} of {sign} exceeds hex inner margin: {dist:.2f} > 23.0")
+            max_center_r = max(max_center_r, dist)
+            if dist + mark_r >= HEX_INNER_LIMIT:
+                raise AssertionError(
+                    f"Star {idx} of {sign} touches hex inner boundary: {dist + mark_r:.2f} >= {HEX_INNER_LIMIT}"
+                )
+            for ang in hex_normals:
+                proj = sx * math.cos(ang) + sy * math.sin(ang)
+                if proj + mark_r >= HEX_INNER_LIMIT:
+                    raise AssertionError(
+                        f"Star {idx} of {sign} exceeds hex edge projection: {proj + mark_r:.2f} >= {HEX_INNER_LIMIT}"
+                    )
+        if max_center_r < 17.5:
+            raise AssertionError(f"Fitted {sign} is unexpectedly small: max_r={max_center_r:.2f}")
         for i, j in edges:
-            if not (0 <= i < len(stars) and 0 <= j < len(stars)):
+            if not (0 <= i < len(raw_stars) and 0 <= j < len(raw_stars)):
                 raise AssertionError(f"Invalid edge {(i, j)} in {sign}")
 
     # 2. 各星座が割り当てられる代表12日付＋月相代表日（計20パターン）を dark/light でXML検証

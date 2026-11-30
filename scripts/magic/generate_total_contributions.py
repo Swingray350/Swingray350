@@ -371,7 +371,7 @@ def build_total_contributions_svg(series_info: dict[str, object], theme_key: str
 
     common_defs = build_common_defs(theme_key)
     frame_defs, frame_body = build_manuscript_frame(width, height, theme, "total")
-    title_spans = build_seq_glow_spans("Astral Ascent", dur=9.0, begin=0.7)
+    title_spans = build_seq_glow_spans("Total Contributions", dur=9.0, begin=0.7)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <defs>
@@ -386,8 +386,8 @@ def build_total_contributions_svg(series_info: dict[str, object], theme_key: str
 {frame_body}
 
   <!-- カード見出し（順次発光） -->
-  <text x="18" y="30" class="font-scribe-head" font-size="20" font-weight="bold" fill="var(--ink, {theme.ink})" letter-spacing="0.6">{title_spans["base"]}</text>
-  <text x="18" y="30" class="font-scribe-head" font-size="20" font-weight="bold" fill="var(--ink-glow, {theme.ink_glow})" letter-spacing="0.6" filter="url(#ink-glow)">{title_spans["glow"]}</text>
+  <text x="18" y="30" class="font-scribe-head" font-size="19" font-weight="bold" fill="var(--ink, {theme.ink})" letter-spacing="0.4">{title_spans["base"]}</text>
+  <text x="18" y="30" class="font-scribe-head" font-size="19" font-weight="bold" fill="var(--ink-glow, {theme.ink_glow})" letter-spacing="0.4" filter="url(#ink-glow)">{title_spans["glow"]}</text>
 
   <!-- 水平グリッド線とY軸目盛り -->
 {grid_block}{past_goal_block}
@@ -403,7 +403,7 @@ def build_total_contributions_svg(series_info: dict[str, object], theme_key: str
   <polygon points="0,-6 1.7,-1.7 6,0 1.7,1.7 0,6 -1.7,1.7 -6,0 -1.7,-1.7" transform="translate(276, 48)" fill="none" stroke="{theme.pigments[1]}" stroke-width="1.2">
     <animate attributeName="opacity" values="0.5;1;0.5" keyTimes="0;0.5;1" dur="2.0s" repeatCount="indefinite"/>
   </polygon>
-  <text x="264" y="43" text-anchor="end" class="font-scribe-body" font-size="12.5" font-weight="bold" fill="{theme.pigments[1]}">Polaris {next_goal} · {remaining} left</text>
+  <text x="264" y="43" text-anchor="end" class="font-scribe-body" font-size="12.5" font-weight="bold" fill="{theme.pigments[1]}">Goal {next_goal} · {remaining} left</text>
 
   <!-- 彗星軌道レイヤー -->
   <g>
@@ -442,7 +442,7 @@ def build_total_contributions_svg(series_info: dict[str, object], theme_key: str
 
   <!-- 下部軸ラベル -->
   <text x="40" y="177" class="font-scribe-num" font-size="11" fill="var(--ink-dim, {theme.ink_dim})">{start_date_label}</text>
-  <text x="160" y="177" text-anchor="middle" class="font-scribe-body" font-size="12" font-style="italic" fill="var(--ink-dim, {theme.ink_dim})">Orbital Path</text>
+  <text x="160" y="177" text-anchor="middle" class="font-scribe-body" font-size="12" font-style="italic" fill="var(--ink-dim, {theme.ink_dim})">Cumulative</text>
   <text x="278" y="177" text-anchor="end" class="font-scribe-body" font-size="12" font-weight="bold" fill="var(--rubric, {theme.rubric})">Now</text>
 </svg>
 """

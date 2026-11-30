@@ -143,39 +143,39 @@
         <path d="M -2.4,-3.2 C -0.7,-1.5 -0.7,1.5 -2.4,3.2 M 2.4,-3.2 C 0.7,-1.5 0.7,1.5 2.4,3.2 M -3.2,0 L 3.2,0" stroke="var(--ink, #a89c86)" stroke-width="0.95"/>
       </g>
     </g>
-    <!-- 中央星図（α星＝五芒星、その他＝ひし形、星座線） -->
+    <!-- 中央星図（α星＝五芒星、その他＝丸、星座線） -->
     <g>
-      <line x1="-4.00" y1="15.00" x2="-12.00" y2="11.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="-12.00" y1="11.00" x2="-3.00" y2="3.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="-3.00" y1="3.00" x2="-11.00" y2="2.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="-11.00" y1="2.00" x2="-4.00" y2="-7.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="-4.00" y1="-7.00" x2="6.00" y2="-2.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="6.00" y1="-2.00" x2="16.00" y2="4.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="16.00" y1="4.00" x2="4.00" y2="9.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="4.00" y1="9.00" x2="-3.00" y2="3.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="6.00" y1="-2.00" x2="4.00" y2="9.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <line x1="-11.00" y1="2.00" x2="-16.00" y2="-4.00" stroke="var(--ink, #a89c86)" stroke-width="0.9" stroke-opacity="0.82"/>
-      <polygon points="-4.00,10.40 -2.88,13.46 0.37,13.58 -2.19,15.59 -1.30,18.72 -4.00,16.90 -6.70,18.72 -5.81,15.59 -8.37,13.58 -5.12,13.46" fill="var(--rubric, #ad4343)"/>
-      <polygon points="-12.00,8.70 -10.00,11.00 -12.00,13.30 -14.00,11.00" fill="var(--ink, #a89c86)"/>
-      <polygon points="-11.00,-0.30 -9.00,2.00 -11.00,4.30 -13.00,2.00" fill="var(--ink, #a89c86)"/>
-      <polygon points="-16.00,-6.30 -14.00,-4.00 -16.00,-1.70 -18.00,-4.00" fill="var(--ink, #a89c86)"/>
-      <polygon points="-4.00,-9.30 -2.00,-7.00 -4.00,-4.70 -6.00,-7.00" fill="var(--ink, #a89c86)"/>
-      <polygon points="6.00,-4.30 8.00,-2.00 6.00,0.30 4.00,-2.00" fill="var(--ink, #a89c86)"/>
-      <polygon points="16.00,1.70 18.00,4.00 16.00,6.30 14.00,4.00" fill="var(--ink, #a89c86)"/>
-      <polygon points="4.00,6.70 6.00,9.00 4.00,11.30 2.00,9.00" fill="var(--ink, #a89c86)"/>
-      <polygon points="-3.00,0.70 -1.00,3.00 -3.00,5.30 -5.00,3.00" fill="var(--ink, #a89c86)"/>
+      <line x1="-5.37" y1="14.76" x2="-16.10" y2="9.39" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="-16.10" y1="9.39" x2="-4.02" y2="-1.34" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="-4.02" y1="-1.34" x2="-14.76" y2="-2.68" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="-14.76" y1="-2.68" x2="-5.37" y2="-14.76" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="-5.37" y1="-14.76" x2="8.05" y2="-8.05" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="8.05" y1="-8.05" x2="21.47" y2="0.00" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="21.47" y1="0.00" x2="5.37" y2="6.71" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="5.37" y1="6.71" x2="-4.02" y2="-1.34" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="8.05" y1="-8.05" x2="5.37" y2="6.71" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <line x1="-14.76" y1="-2.68" x2="-21.47" y2="-10.73" stroke="var(--ink, #a89c86)" stroke-width="1.15" stroke-opacity="0.86"/>
+      <polygon points="-5.37,9.36 -4.07,12.98 -0.23,13.09 -3.27,15.44 -2.19,19.13 -5.37,16.96 -8.54,19.13 -7.46,15.44 -10.50,13.09 -6.66,12.98" fill="var(--rubric, #ad4343)"/>
+      <circle cx="-16.10" cy="9.39" r="2.2" fill="var(--ink, #a89c86)"/>
+      <circle cx="-14.76" cy="-2.68" r="2.2" fill="var(--ink, #a89c86)"/>
+      <circle cx="-21.47" cy="-10.73" r="2.2" fill="var(--ink, #a89c86)"/>
+      <circle cx="-5.37" cy="-14.76" r="2.2" fill="var(--ink, #a89c86)"/>
+      <circle cx="8.05" cy="-8.05" r="2.2" fill="var(--ink, #a89c86)"/>
+      <circle cx="21.47" cy="0.00" r="2.2" fill="var(--ink, #a89c86)"/>
+      <circle cx="5.37" cy="6.71" r="2.2" fill="var(--ink, #a89c86)"/>
+      <circle cx="-4.02" cy="-1.34" r="2.2" fill="var(--ink, #a89c86)"/>
     </g>
     <g filter="url(#ink-glow)" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.40;0.50;0.60;1" dur="8.0s" begin="0.4s" repeatCount="indefinite"/>
-      <polygon points="-4.00,10.40 -2.88,13.46 0.37,13.58 -2.19,15.59 -1.30,18.72 -4.00,16.90 -6.70,18.72 -5.81,15.59 -8.37,13.58 -5.12,13.46" fill="var(--rubric-glow, #ff7070)"/>
-      <polygon points="-12.00,8.70 -10.00,11.00 -12.00,13.30 -14.00,11.00" fill="var(--ink-glow, #fff5d6)"/>
-      <polygon points="-11.00,-0.30 -9.00,2.00 -11.00,4.30 -13.00,2.00" fill="var(--ink-glow, #fff5d6)"/>
-      <polygon points="-16.00,-6.30 -14.00,-4.00 -16.00,-1.70 -18.00,-4.00" fill="var(--ink-glow, #fff5d6)"/>
-      <polygon points="-4.00,-9.30 -2.00,-7.00 -4.00,-4.70 -6.00,-7.00" fill="var(--ink-glow, #fff5d6)"/>
-      <polygon points="6.00,-4.30 8.00,-2.00 6.00,0.30 4.00,-2.00" fill="var(--ink-glow, #fff5d6)"/>
-      <polygon points="16.00,1.70 18.00,4.00 16.00,6.30 14.00,4.00" fill="var(--ink-glow, #fff5d6)"/>
-      <polygon points="4.00,6.70 6.00,9.00 4.00,11.30 2.00,9.00" fill="var(--ink-glow, #fff5d6)"/>
-      <polygon points="-3.00,0.70 -1.00,3.00 -3.00,5.30 -5.00,3.00" fill="var(--ink-glow, #fff5d6)"/>
+      <polygon points="-5.37,9.36 -4.07,12.98 -0.23,13.09 -3.27,15.44 -2.19,19.13 -5.37,16.96 -8.54,19.13 -7.46,15.44 -10.50,13.09 -6.66,12.98" fill="var(--rubric-glow, #ff7070)"/>
+      <circle cx="-16.10" cy="9.39" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
+      <circle cx="-14.76" cy="-2.68" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
+      <circle cx="-21.47" cy="-10.73" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
+      <circle cx="-5.37" cy="-14.76" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
+      <circle cx="8.05" cy="-8.05" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
+      <circle cx="21.47" cy="0.00" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
+      <circle cx="5.37" cy="6.71" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
+      <circle cx="-4.02" cy="-1.34" r="2.2" fill="var(--ink-glow, #fff5d6)"/>
     </g>
   </g>
 
@@ -186,13 +186,14 @@
       <!-- 二重円（外円 r=66、内円 r=50） -->
       <circle cx="0" cy="0" r="66.0" fill="none" stroke="var(--ink, #a89c86)" stroke-width="1.3" stroke-opacity="0.88"/>
       <circle cx="0" cy="0" r="50.0" fill="none" stroke="var(--rubric, #ad4343)" stroke-width="1.0" stroke-opacity="0.85"/>
-      <!-- 円周上の満月までの残り夜数銘文 -->
-      <text class="font-scribe-ring" font-size="11.2" letter-spacing="2.2" fill="var(--rubric, #ad4343)" text-anchor="middle"><textPath href="#banner-moon-ring" startOffset="50%">23 more nights until the full moon</textPath></text>
+      <!-- 円周上の満月までの残り夜数銘文（通常時ベース＋波状グロー発光） -->
+      <text class="font-scribe-ring" font-size="11.2" letter-spacing="2.2" fill="var(--rubric, #ad4343)" text-anchor="middle"><textPath href="#banner-moon-ring" startOffset="50%"><tspan>2</tspan><tspan>3</tspan> <tspan>m</tspan><tspan>o</tspan><tspan>r</tspan><tspan>e</tspan> <tspan>n</tspan><tspan>i</tspan><tspan>g</tspan><tspan>h</tspan><tspan>t</tspan><tspan>s</tspan> <tspan>u</tspan><tspan>n</tspan><tspan>t</tspan><tspan>i</tspan><tspan>l</tspan> <tspan>t</tspan><tspan>h</tspan><tspan>e</tspan> <tspan>f</tspan><tspan>u</tspan><tspan>l</tspan><tspan>l</tspan> <tspan>m</tspan><tspan>o</tspan><tspan>o</tspan><tspan>n</tspan></textPath></text>
+      <text class="font-scribe-ring" font-size="11.2" letter-spacing="2.2" fill="var(--rubric-glow, #ff7070)" text-anchor="middle" filter="url(#ink-glow)"><textPath href="#banner-moon-ring" startOffset="50%"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0300;0.0720;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>2</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0370;0.0790;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>3</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0440;0.0860;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>m</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0510;0.0930;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0580;0.1000;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0650;0.1070;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>e</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0720;0.1140;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>n</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0790;0.1210;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0860;0.1280;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>g</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0930;0.1350;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>h</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1420;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1070;0.1490;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>s</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1140;0.1560;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1210;0.1630;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>n</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1280;0.1700;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1350;0.1770;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1420;0.1840;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>l</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1490;0.1910;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1560;0.1980;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>h</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1630;0.2050;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>e</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1700;0.2120;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>f</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1770;0.2190;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1840;0.2260;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>l</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1910;0.2330;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>l</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1980;0.2400;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>m</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2050;0.2470;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2120;0.2540;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2190;0.2610;0.3960;0.4610;1" dur="10.0s" begin="0.8s" repeatCount="indefinite"/>n</tspan></textPath></text>
       <circle cx="14.03" cy="56.28" r="1.4" fill="var(--rubric, #ad4343)" opacity="0.88"/>
       <circle cx="-14.03" cy="56.28" r="1.4" fill="var(--rubric, #ad4343)" opacity="0.88"/>
       <polygon points="0.00,60.80 2.00,58.00 0.00,55.20 -2.00,58.00" fill="var(--rubric, #ad4343)" opacity="0.90"/>
     </g>
-    <!-- 中央の月相（完全透過背景＋破線輪郭＋輝面シルエット） -->
+    <!-- 中央の月相（完全透過背景＋破線輪郭＋クリーム色常時発光シルエット） -->
     <g>
       <circle cx="-38.0" cy="-18.0" r="1.1" fill="var(--ink-dim, #7c7160)" opacity="0.65"/>
       <circle cx="37.5" cy="-20.0" r="1.2" fill="var(--ink-dim, #7c7160)" opacity="0.65"/>
@@ -202,9 +203,8 @@
       <circle cx="0" cy="0" r="32.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.95" stroke-dasharray="2.5 2.5" stroke-opacity="0.58"/>
       <path d="M 0,-32.0 A 32.0,32.0 0 0,0 0,32.0 A 2.29,32.0 0 0,0 0,-32.0 Z" fill="var(--ink, #a89c86)" fill-opacity="0.72" stroke="var(--ink, #a89c86)" stroke-width="1.2" stroke-linejoin="round"/>
     </g>
-    <g filter="url(#ink-glow)" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.40;0.50;0.60;1" dur="8.0s" begin="4.4s" repeatCount="indefinite"/>
-      <path d="M 0,-32.0 A 32.0,32.0 0 0,0 0,32.0 A 2.29,32.0 0 0,0 0,-32.0 Z" fill="var(--ink-glow, #fff5d6)" fill-opacity="0.85" stroke="var(--rubric-glow, #ff7070)" stroke-width="0.9" stroke-linejoin="round"/>
+    <g filter="url(#ink-glow)">
+      <path d="M 0,-32.0 A 32.0,32.0 0 0,0 0,32.0 A 2.29,32.0 0 0,0 0,-32.0 Z" fill="var(--ink-glow, #fff5d6)" fill-opacity="0.92" stroke="var(--ink-glow, #fff5d6)" stroke-width="0.9" stroke-linejoin="round"/>
     </g>
   </g>
 

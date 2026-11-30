@@ -92,8 +92,14 @@ def build_ecg_svg(recent_days: list[int], theme_key: str) -> str:
     plot_y_bottom, plot_y_top = 152.0, 56.0
     plot_h = plot_y_bottom - plot_y_top
 
-    # 始点・活動日（count > 0）・終点を星座の結び目として昇順抽出する
-    node_indices = sorted({0, 60} | {i for i, c in enumerate(days) if c > 0})
+    # 始点・終点・活動日（count > 0）に加え、0と活動日の境界日（登録日前日など）を0ノードとして含め、
+    # 非活動期間が斜めの直線で横切られるのを防ぐ
+    boundary_zeros = {
+        i
+        for i, c in enumerate(days)
+        if c == 0 and ((i + 1 < len(days) and days[i + 1] > 0) or (i - 1 >= 0 and days[i - 1] > 0))
+    }
+    node_indices = sorted({0, 60} | boundary_zeros | {i for i, c in enumerate(days) if c > 0})
     peak_idx = -1
     peak_val = 0
     for i, c in enumerate(days):
@@ -108,7 +114,7 @@ def build_ecg_svg(recent_days: list[int], theme_key: str) -> str:
     for i in node_indices:
         c = days[i]
         x = plot_x0 + (i / 60.0) * plot_w
-        y = plot_y_bottom - (max(float(c), 0.1) / max_count) * plot_h
+        y = plot_y_bottom if c <= 0 else plot_y_bottom - (float(c) / max_count) * plot_h
         node_points.append(f"{x:.1f},{y:.1f}")
 
         if c <= 0:
@@ -162,7 +168,7 @@ def build_ecg_svg(recent_days: list[int], theme_key: str) -> str:
 
     common_defs = build_common_defs(theme_key)
     frame_defs, frame_body = build_manuscript_frame(width, height, theme, "ecg")
-    title_spans = build_seq_glow_spans("Astral Chronicle", dur=9.2, begin=0.5)
+    title_spans = build_seq_glow_spans("Daily Contributions", dur=9.2, begin=0.5)
 
     dust_block = "\n".join(dust_dots)
     stars_block = "\n".join(star_elements)
@@ -179,7 +185,7 @@ def build_ecg_svg(recent_days: list[int], theme_key: str) -> str:
   <!-- カード見出し（順次発光） -->
   <text x="60" y="34" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--ink, {theme.ink})" letter-spacing="0.8">{title_spans["base"]}</text>
   <text x="60" y="34" class="font-scribe-head" font-size="22" font-weight="bold" fill="var(--ink-glow, {theme.ink_glow})" letter-spacing="0.8" filter="url(#ink-glow)">{title_spans["glow"]}</text>
-  <text x="750" y="32" text-anchor="end" class="font-scribe-body" font-size="14" font-style="italic" fill="var(--ink-dim, {theme.ink_dim})">— LX dies stellarum —</text>
+  <text x="750" y="32" text-anchor="end" class="font-scribe-body" font-size="14" font-style="italic" fill="var(--ink-dim, {theme.ink_dim})">Last 60 Days</text>
 
   <!-- 背景の天球経緯弧線と星屑ドット -->
   <path d="M 62,136 Q 406,64 750,126" fill="none" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.6" stroke-dasharray="3,4" stroke-opacity="0.32"/>

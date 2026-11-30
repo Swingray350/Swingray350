@@ -155,7 +155,7 @@ def build_stats_svg(stats: dict[str, int], theme_key: str) -> str:
 
     common_defs = build_common_defs(theme_key)
     frame_defs, frame_body = build_manuscript_frame(width, height, theme, "stats")
-    title_spans = build_seq_glow_spans("Arcane Ledger", dur=9.0, begin=0.4)
+    title_spans = build_seq_glow_spans("GitHub Stats", dur=9.0, begin=0.4)
 
     # 左側：五芒星・魔力展開陣 (中心 144, 132 / 外半径 54)
     pcx, pcy = 144.0, 132.0
