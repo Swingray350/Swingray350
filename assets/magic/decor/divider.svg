@@ -10,13 +10,14 @@
         --rubric-glow: #ff7070;
       }
     </style>
-    <filter id="ink-glow" x="-45%" y="-45%" width="190%" height="190%">
-      <feGaussianBlur stdDeviation="5.5" result="blurOuter"/>
-      <feGaussianBlur stdDeviation="1.8" in="SourceGraphic" result="blurInner"/>
+    <!-- 輪郭を潰さず上品な後光だけを残すため、単層ブラーの透過度を0.55に抑えて元文字を前面に重ねる -->
+    <filter id="ink-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feComponentTransfer in="blur" result="blurMuted">
+        <feFuncA type="linear" slope="0.55"/>
+      </feComponentTransfer>
       <feMerge>
-        <feMergeNode in="blurOuter"/>
-        <feMergeNode in="blurOuter"/>
-        <feMergeNode in="blurInner"/>
+        <feMergeNode in="blurMuted"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
