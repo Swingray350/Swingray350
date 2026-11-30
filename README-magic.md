@@ -3,7 +3,7 @@
 
 <img src="./assets/magic/banner.svg" alt="Liber Artificis - Tsubaki Sawatari" />
 <br/><br/>
-<a href="https://x.com/swtr350_ino" target="_blank"><img src="./assets/magic/badges/link-x.svg" alt="X" /></a>
+<a href="https://x.com/swtr350_ino" target="_blank"><img src="./assets/magic/badges/link-x.svg" alt="Twitter" /></a>
 &nbsp;
 <a><img src="./assets/magic/badges/link-discord.svg" alt="Discord" /></a>
 &nbsp;

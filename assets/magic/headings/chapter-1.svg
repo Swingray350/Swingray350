@@ -13,6 +13,14 @@
         font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
       }
     </style>
+    <!-- 1文字ずつ順番に点灯し、全文字点灯後にまとめて消灯するグローフィルター -->
+    <filter id="ink-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
     <linearGradient id="ch1-rule" gradientUnits="userSpaceOnUse" x1="4" y1="30" x2="500" y2="30">
       <stop offset="0%" stop-color="#c94a4a" stop-opacity="0.85"/>
       <stop offset="55%" stop-color="#e6dcc6" stop-opacity="0.45"/>
@@ -20,14 +28,27 @@
     </linearGradient>
   </defs>
 
-  <!-- 手書きカリグラフィの長いハネに余裕を持たせた見出し組版 -->
   <g transform="translate(10, 17)" stroke="var(--rubric, #c94a4a)" stroke-width="1" fill="none">
     <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
     <circle cx="0" cy="-5" r="1.1" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1.1" fill="var(--rubric, #c94a4a)"/>
     <circle cx="-5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/>
   </g>
   <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)">I.</text>
-  <text x="54" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2">Codex of the Self</text>
+  <text x="58" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2"><tspan>C</tspan><tspan>o</tspan><tspan>d</tspan><tspan>e</tspan><tspan>x</tspan> <tspan>o</tspan><tspan>f</tspan> <tspan>t</tspan><tspan>h</tspan><tspan>e</tspan> <tspan>S</tspan><tspan>e</tspan><tspan>l</tspan><tspan>f</tspan></text>
   <line x1="4" y1="30" x2="500" y2="30" stroke="url(#ch1-rule)" stroke-width="0.9"/>
-  <text x="54" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)" letter-spacing="0.4">de scriptore huius libri</text>
+  <text x="58" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)" letter-spacing="0.4">de scriptore huius libri</text>
+
+  <!-- 写本クロス・章番号が先頭で光り、タイトルが左から1文字ずつ点灯してまとめて消灯する -->
+  <g filter="url(#ink-glow)">
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0500;0.1000;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>
+      <g transform="translate(10, 17)" stroke="var(--rubric, #c94a4a)" stroke-width="1.2" fill="none">
+        <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        <circle cx="0" cy="-5" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1.2" fill="var(--rubric, #c94a4a)"/>
+        <circle cx="-5" cy="0" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1.2" fill="var(--rubric, #c94a4a)"/>
+      </g>
+      <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)">I.</text>
+    </g>
+    <text x="58" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1326;0.1514;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1640;0.1829;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1954;0.2143;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>d</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2269;0.2457;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2583;0.2771;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>x</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2897;0.3086;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3211;0.3400;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>f</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3526;0.3714;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3840;0.4029;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>h</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4154;0.4343;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>e</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4469;0.4657;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4783;0.4971;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5097;0.5286;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>l</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5411;0.5600;0.7400;0.8600;1" dur="8.6s" begin="0.6s" repeatCount="indefinite"/>f</tspan></text>
+  </g>
 </svg>

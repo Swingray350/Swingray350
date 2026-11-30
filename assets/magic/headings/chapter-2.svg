@@ -13,6 +13,14 @@
         font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
       }
     </style>
+    <!-- 1文字ずつ順番に点灯し、全文字点灯後にまとめて消灯するグローフィルター -->
+    <filter id="ink-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
     <linearGradient id="ch2-rule" gradientUnits="userSpaceOnUse" x1="4" y1="30" x2="500" y2="30">
       <stop offset="0%" stop-color="#c94a4a" stop-opacity="0.85"/>
       <stop offset="55%" stop-color="#e6dcc6" stop-opacity="0.45"/>
@@ -26,7 +34,21 @@
     <circle cx="-5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/>
   </g>
   <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)">II.</text>
-  <text x="64" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2">Arcane Arts</text>
+  <text x="70" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2"><tspan>A</tspan><tspan>r</tspan><tspan>c</tspan><tspan>a</tspan><tspan>n</tspan><tspan>e</tspan> <tspan>A</tspan><tspan>r</tspan><tspan>t</tspan><tspan>s</tspan></text>
   <line x1="4" y1="30" x2="500" y2="30" stroke="url(#ch2-rule)" stroke-width="0.9"/>
-  <text x="64" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)" letter-spacing="0.4">ars mechanica et scriptura</text>
+  <text x="70" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)" letter-spacing="0.4">ars mechanica et scriptura</text>
+
+  <!-- 写本クロス・章番号が先頭で光り、タイトルが左から1文字ずつ点灯してまとめて消灯する -->
+  <g filter="url(#ink-glow)">
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0500;0.1000;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>
+      <g transform="translate(10, 17)" stroke="var(--rubric, #c94a4a)" stroke-width="1.2" fill="none">
+        <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        <circle cx="0" cy="-5" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1.2" fill="var(--rubric, #c94a4a)"/>
+        <circle cx="-5" cy="0" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1.2" fill="var(--rubric, #c94a4a)"/>
+      </g>
+      <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)">II.</text>
+    </g>
+    <text x="70" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1390;0.1640;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>A</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1830;0.2080;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2270;0.2520;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>c</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2710;0.2960;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3150;0.3400;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>n</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3590;0.3840;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>e</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4030;0.4280;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>A</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4470;0.4720;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4910;0.5160;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5350;0.5600;0.7400;0.8600;1" dur="9.2s" begin="2.6s" repeatCount="indefinite"/>s</tspan></text>
+  </g>
 </svg>

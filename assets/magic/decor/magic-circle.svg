@@ -9,16 +9,24 @@
       .font-scribe-head {
         font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
       }
+      .font-scribe-body {
+        font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
+      }
     </style>
+    <!-- 1文字ずつ順番に点灯し、全文字点灯後にまとめて消灯するグローフィルター -->
+    <filter id="ink-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
 
-  <!-- 参考画像右ページを模した二重正方形ラメン（背景完全透過・静的線画と手書き銘文） -->
-
-  <!-- 外側正方形（236x236、主インク＋朱インクの二重線） -->
+  <!-- 外側・内側の二重正方形ラメンは静止し、4辺銘文が時計回りに1文字ずつ発光する -->
   <polygon points="32,32 268,32 268,268 32,268" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.3"/>
   <polygon points="37,37 263,37 263,263 37,263" fill="none" stroke="var(--rubric, #c94a4a)" stroke-width="0.8"/>
 
-  <!-- 内側正方形（144x144、主インク＋朱インクの二重線） -->
   <polygon points="78,78 222,78 222,222 78,222" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.2"/>
   <polygon points="83,83 217,83 217,217 83,217" fill="none" stroke="var(--rubric, #c94a4a)" stroke-width="0.8"/>
 
@@ -26,55 +34,68 @@
   <g stroke-linecap="round">
     <line x1="32" y1="32" x2="78" y2="78" stroke="var(--ink, #e6dcc6)" stroke-width="1.1"/>
     <line x1="37" y1="32" x2="83" y2="78" stroke="var(--rubric, #c94a4a)" stroke-width="0.7" stroke-opacity="0.85"/>
-
     <line x1="268" y1="32" x2="222" y2="78" stroke="var(--ink, #e6dcc6)" stroke-width="1.1"/>
     <line x1="263" y1="32" x2="217" y2="78" stroke="var(--rubric, #c94a4a)" stroke-width="0.7" stroke-opacity="0.85"/>
-
     <line x1="32" y1="268" x2="78" y2="222" stroke="var(--ink, #e6dcc6)" stroke-width="1.1"/>
     <line x1="37" y1="268" x2="83" y2="222" stroke="var(--rubric, #c94a4a)" stroke-width="0.7" stroke-opacity="0.85"/>
-
     <line x1="268" y1="268" x2="222" y2="222" stroke="var(--ink, #e6dcc6)" stroke-width="1.1"/>
     <line x1="263" y1="268" x2="217" y2="222" stroke="var(--rubric, #c94a4a)" stroke-width="0.7" stroke-opacity="0.85"/>
   </g>
 
-  <!-- 四隅の先端に小円のついたX字クロス印章 -->
+  <!-- 四隅のX字クロス印章（ベース＋脈動発光） -->
   <g stroke="var(--rubric, #c94a4a)" stroke-width="0.9" fill="none">
-    <g transform="translate(22, 22)">
-      <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/>
-      <circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/>
-      <circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/>
-    </g>
-    <g transform="translate(278, 22)">
-      <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/>
-      <circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/>
-      <circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/>
-    </g>
-    <g transform="translate(22, 278)">
-      <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/>
-      <circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/>
-      <circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/>
-    </g>
-    <g transform="translate(278, 278)">
-      <line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/>
-      <circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/>
-      <circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/>
+    <g transform="translate(22, 22)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/><circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/></g>
+    <g transform="translate(278, 22)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/><circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/></g>
+    <g transform="translate(22, 278)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/><circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/></g>
+    <g transform="translate(278, 278)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/><circle cx="-6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="-6" cy="6" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="6" cy="-6" r="1.2" fill="var(--rubric, #c94a4a)"/></g>
+  </g>
+  <g stroke="var(--rubric, #c94a4a)" stroke-width="1.1" fill="none" filter="url(#ink-glow)" opacity="0">
+    <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.40;0.50;0.60;1" dur="7.5s" begin="1.5s" repeatCount="indefinite"/>
+    <g transform="translate(22, 22)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/></g>
+    <g transform="translate(278, 22)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/></g>
+    <g transform="translate(22, 278)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/></g>
+    <g transform="translate(278, 278)"><line x1="-6" y1="-6" x2="6" y2="6"/><line x1="-6" y1="6" x2="6" y2="-6"/></g>
+  </g>
+
+  <!-- 4辺のラテン語銘文（ベース＋左から1文字ずつ点灯してまとめて消灯する発光レイヤー） -->
+  <text x="150" y="63" text-anchor="middle" class="font-scribe-head" font-size="16" fill="var(--rubric, #c94a4a)" letter-spacing="1"><tspan>A</tspan><tspan>r</tspan><tspan>s</tspan> <tspan>M</tspan><tspan>e</tspan><tspan>c</tspan><tspan>h</tspan><tspan>a</tspan><tspan>n</tspan><tspan>i</tspan><tspan>c</tspan><tspan>a</tspan></text>
+  <text x="242" y="150" text-anchor="middle" transform="rotate(90, 242, 150)" class="font-scribe-head" font-size="16" fill="var(--ink, #e6dcc6)" letter-spacing="1"><tspan>S</tspan><tspan>i</tspan><tspan>l</tspan><tspan>i</tspan><tspan>c</tspan><tspan>i</tspan><tspan>u</tspan><tspan>m</tspan> <tspan>e</tspan><tspan>t</tspan> <tspan>L</tspan><tspan>u</tspan><tspan>x</tspan></text>
+  <text x="150" y="248" text-anchor="middle" class="font-scribe-head" font-size="16" fill="var(--rubric, #c94a4a)" letter-spacing="1"><tspan>C</tspan><tspan>o</tspan><tspan>d</tspan><tspan>e</tspan><tspan>x</tspan> <tspan>C</tspan><tspan>C</tspan><tspan>C</tspan><tspan>L</tspan></text>
+  <text x="58" y="150" text-anchor="middle" transform="rotate(-90, 58, 150)" class="font-scribe-head" font-size="16" fill="var(--ink, #e6dcc6)" letter-spacing="1"><tspan>I</tspan><tspan>g</tspan><tspan>n</tspan><tspan>i</tspan><tspan>s</tspan> <tspan>e</tspan><tspan>t</tspan> <tspan>F</tspan><tspan>i</tspan><tspan>l</tspan><tspan>u</tspan><tspan>m</tspan></text>
+
+  <text x="150" y="63" text-anchor="middle" class="font-scribe-head" font-size="16" fill="var(--rubric, #c94a4a)" letter-spacing="1" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0960;0.1200;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>A</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1360;0.1600;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1760;0.2000;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>s</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2160;0.2400;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>M</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2560;0.2800;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2960;0.3200;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>c</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3360;0.3600;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>h</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3760;0.4000;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4160;0.4400;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>n</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4560;0.4800;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4960;0.5200;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>c</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5360;0.5600;0.7400;0.8600;1" dur="12.0s" begin="0.0s" repeatCount="indefinite"/>a</tspan></text>
+  <text x="242" y="150" text-anchor="middle" transform="rotate(90, 242, 150)" class="font-scribe-head" font-size="16" fill="var(--ink, #e6dcc6)" letter-spacing="1" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0948;0.1169;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1317;0.1538;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1686;0.1908;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>l</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2055;0.2277;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2425;0.2646;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>c</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2794;0.3015;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3163;0.3385;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3532;0.3754;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>m</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3902;0.4123;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4271;0.4492;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>t</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4640;0.4862;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>L</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5009;0.5231;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5378;0.5600;0.7400;0.8600;1" dur="12.0s" begin="3.0s" repeatCount="indefinite"/>x</tspan></text>
+  <text x="150" y="248" text-anchor="middle" class="font-scribe-head" font-size="16" fill="var(--rubric, #c94a4a)" letter-spacing="1" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1083;0.1333;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1617;0.1867;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2150;0.2400;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>d</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2683;0.2933;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3217;0.3467;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>x</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3750;0.4000;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4283;0.4533;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4817;0.5067;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>C</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5350;0.5600;0.7400;0.8600;1" dur="12.0s" begin="6.0s" repeatCount="indefinite"/>L</tspan></text>
+  <text x="58" y="150" text-anchor="middle" transform="rotate(-90, 58, 150)" class="font-scribe-head" font-size="16" fill="var(--ink, #e6dcc6)" letter-spacing="1" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0960;0.1200;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>I</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1360;0.1600;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>g</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1760;0.2000;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>n</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2160;0.2400;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2560;0.2800;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>s</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2960;0.3200;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3360;0.3600;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>t</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3760;0.4000;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>F</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4160;0.4400;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4560;0.4800;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>l</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4960;0.5200;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5360;0.5600;0.7400;0.8600;1" dur="12.0s" begin="9.0s" repeatCount="indefinite"/>m</tspan></text>
+
+  <!-- 中央二重円＋外縁の極細八芒星飾り（時計回り 55秒） -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="0 150 150" to="360 150 150" dur="55s" repeatCount="indefinite"/>
+    <circle cx="150" cy="150" r="52" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.0"/>
+    <circle cx="150" cy="150" r="44" fill="none" stroke="var(--rubric, #c94a4a)" stroke-width="0.7" stroke-opacity="0.85"/>
+    <g stroke="var(--ink-dim, #a69882)" stroke-width="0.75" fill="none">
+      <polygon points="150,96 153,106 147,106"/>
+      <polygon points="150,204 153,194 147,194"/>
+      <polygon points="96,150 106,147 106,153"/>
+      <polygon points="204,150 194,147 194,153"/>
+      <polygon points="150,96 153,106 147,106" transform="rotate(45 150 150)"/>
+      <polygon points="150,204 153,194 147,194" transform="rotate(45 150 150)"/>
+      <polygon points="96,150 106,147 106,153" transform="rotate(45 150 150)"/>
+      <polygon points="204,150 194,147 194,153" transform="rotate(45 150 150)"/>
     </g>
   </g>
 
-  <!-- 4辺の帯に沿って記した手書きラテン語銘文（Title Case） -->
-  <text x="150" y="63" text-anchor="middle" class="font-scribe-head" font-size="16" fill="var(--rubric, #c94a4a)" letter-spacing="1">Ars Mechanica</text>
-  <text x="242" y="150" text-anchor="middle" transform="rotate(90, 242, 150)" class="font-scribe-head" font-size="16" fill="var(--ink, #e6dcc6)" letter-spacing="1">Silicium et Lux</text>
-  <text x="150" y="248" text-anchor="middle" class="font-scribe-head" font-size="16" fill="var(--rubric, #c94a4a)" letter-spacing="1">Codex CCCL</text>
-  <text x="58" y="150" text-anchor="middle" transform="rotate(-90, 58, 150)" class="font-scribe-head" font-size="16" fill="var(--ink, #e6dcc6)" letter-spacing="1">Ignis et Filum</text>
-
-  <!-- 中央の二重円と朱インク手書き銘 -->
-  <circle cx="150" cy="150" r="52" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.0"/>
-  <circle cx="150" cy="150" r="44" fill="none" stroke="var(--rubric, #c94a4a)" stroke-width="0.7" stroke-opacity="0.85"/>
-  <text x="150" y="158" text-anchor="middle" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)" letter-spacing="0.5">Tsubaki</text>
-
-  <!-- 中央銘の上下の極小クロス -->
-  <g stroke="var(--ink-dim, #a69882)" stroke-width="0.8">
-    <line x1="146" y1="126" x2="154" y2="126"/><line x1="150" y1="122" x2="150" y2="130"/>
-    <line x1="146" y1="174" x2="154" y2="174"/><line x1="150" y1="170" x2="150" y2="178"/>
+  <!-- 中央の二重線五芒星（ペンタグラム）：外縁リングと逆向きの反時計回り40秒回転＋定期発光 -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" from="360 150 150" to="0 150 150" dur="40s" repeatCount="indefinite"/>
+    <polygon points="150,112 172.34,180.74 113.86,138.26 186.14,138.26 127.66,180.74" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="150,117 169.4,176.7 118.62,139.8 181.38,139.8 130.6,176.7" fill="none" stroke="var(--rubric, #c94a4a)" stroke-width="0.75" stroke-linejoin="round" stroke-opacity="0.85"/>
+    <circle cx="150" cy="150" r="2" fill="var(--rubric, #c94a4a)"/>
+    <g filter="url(#ink-glow)" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.95;0;0" keyTimes="0;0.40;0.50;0.60;1" dur="7.2s" begin="2.2s" repeatCount="indefinite"/>
+      <polygon points="150,112 172.34,180.74 113.86,138.26 186.14,138.26 127.66,180.74" fill="none" stroke="var(--ink, #e6dcc6)" stroke-width="1.4" stroke-linejoin="round"/>
+      <polygon points="150,117 169.4,176.7 118.62,139.8 181.38,139.8 130.6,176.7" fill="none" stroke="var(--rubric, #c94a4a)" stroke-width="0.95" stroke-linejoin="round"/>
+      <circle cx="150" cy="150" r="2.2" fill="var(--rubric, #c94a4a)"/>
+    </g>
   </g>
 </svg>

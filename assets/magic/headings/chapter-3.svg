@@ -13,6 +13,14 @@
         font-family: 'Gabriola', 'Apple Chancery', 'Segoe Script', 'Lucida Calligraphy', 'Bradley Hand', cursive;
       }
     </style>
+    <!-- 1文字ずつ順番に点灯し、全文字点灯後にまとめて消灯するグローフィルター -->
+    <filter id="ink-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
     <linearGradient id="ch3-rule" gradientUnits="userSpaceOnUse" x1="4" y1="30" x2="500" y2="30">
       <stop offset="0%" stop-color="#c94a4a" stop-opacity="0.85"/>
       <stop offset="55%" stop-color="#e6dcc6" stop-opacity="0.45"/>
@@ -25,9 +33,22 @@
     <circle cx="0" cy="-5" r="1.1" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1.1" fill="var(--rubric, #c94a4a)"/>
     <circle cx="-5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1.1" fill="var(--rubric, #c94a4a)"/>
   </g>
-  <!-- 3章構成に合わせて第III章を Workshop & Rituals とする -->
   <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)">III.</text>
-  <text x="72" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2">Workshop &amp; Rituals</text>
+  <text x="84" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2"><tspan>W</tspan><tspan>o</tspan><tspan>r</tspan><tspan>k</tspan><tspan>s</tspan><tspan>h</tspan><tspan>o</tspan><tspan>p</tspan> <tspan>&amp;</tspan> <tspan>R</tspan><tspan>i</tspan><tspan>t</tspan><tspan>u</tspan><tspan>a</tspan><tspan>l</tspan><tspan>s</tspan></text>
   <line x1="4" y1="30" x2="500" y2="30" stroke="url(#ch3-rule)" stroke-width="0.9"/>
-  <text x="72" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)" letter-spacing="0.4">instrumenta et opera incepta</text>
+  <text x="84" y="44" class="font-scribe-body" font-size="16" font-style="italic" fill="var(--ink-dim, #a69882)" letter-spacing="0.4">instrumenta et opera incepta</text>
+
+  <!-- 写本クロス・章番号が先頭で光り、タイトルが左から1文字ずつ点灯してまとめて消灯する -->
+  <g filter="url(#ink-glow)">
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0500;0.1000;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>
+      <g transform="translate(10, 17)" stroke="var(--rubric, #c94a4a)" stroke-width="1.2" fill="none">
+        <line x1="0" y1="-5" x2="0" y2="5"/><line x1="-5" y1="0" x2="5" y2="0"/>
+        <circle cx="0" cy="-5" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="0" cy="5" r="1.2" fill="var(--rubric, #c94a4a)"/>
+        <circle cx="-5" cy="0" r="1.2" fill="var(--rubric, #c94a4a)"/><circle cx="5" cy="0" r="1.2" fill="var(--rubric, #c94a4a)"/>
+      </g>
+      <text x="24" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--rubric, #c94a4a)">III.</text>
+    </g>
+    <text x="84" y="25" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #e6dcc6)" letter-spacing="1.2"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1310;0.1475;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>W</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1585;0.1750;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1860;0.2025;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2135;0.2300;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>k</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2410;0.2575;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>s</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2685;0.2850;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>h</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.2960;0.3125;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>o</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3235;0.3400;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>p</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3510;0.3675;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>&amp;</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.3785;0.3950;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>R</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4060;0.4225;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4335;0.4500;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4610;0.4775;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.4885;0.5050;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5160;0.5325;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>l</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.5435;0.5600;0.7400;0.8600;1" dur="9.8s" begin="4.8s" repeatCount="indefinite"/>s</tspan></text>
+  </g>
 </svg>
