@@ -110,8 +110,8 @@ svg_content = f"""<svg width="{width}" height="{height}" viewBox="0 0 {width} {h
 </svg>
 """
 
-# スクリプトの位置からリポジトリルートのassets配下へ出力する（実行ディレクトリ依存を防ぐ）
-output_path = Path(__file__).resolve().parent.parent / "assets" / "ecg-graph.svg"
+# スクリプトの位置からリポジトリルートのassets/neon配下へ出力する（実行ディレクトリ依存を防ぐ）
+output_path = Path(__file__).resolve().parent.parent.parent / "assets" / "neon" / "ecg-graph.svg"
 output_path.parent.mkdir(parents=True, exist_ok=True)
 with open(output_path, "w", encoding="utf-8") as f:
     f.write(svg_content)

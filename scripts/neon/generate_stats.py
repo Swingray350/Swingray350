@@ -7,8 +7,8 @@ import requests
 
 # テーマ設定と定数
 USERNAME = "Swingray350"
-# スクリプトの位置からリポジトリルートのassets配下へ出力する（実行ディレクトリ依存を防ぐ）
-OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "github-stats.svg"
+# スクリプトの位置からリポジトリルートのassets/neon配下へ出力する（実行ディレクトリ依存を防ぐ）
+OUTPUT_PATH = Path(__file__).resolve().parent.parent.parent / "assets" / "neon" / "github-stats.svg"
 
 # ランク算出用の加重パラメータ (重み, 中央値)
 RANK_WEIGHTS: dict[str, tuple[float, float]] = {

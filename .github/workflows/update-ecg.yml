@@ -28,32 +28,32 @@ jobs:
       - name: Run ECG Script
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/generate_ecg.py
+        run: python scripts/neon/generate_ecg.py
 
       - name: Run Languages Spectrum Script
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/generate_langs.py
+        run: python scripts/neon/generate_langs.py
 
       - name: Run GitHub Stats Script
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/generate_stats.py
+        run: python scripts/neon/generate_stats.py
 
       - name: Run GitHub Streak Script
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/generate_streak.py
+        run: python scripts/neon/generate_streak.py
 
       - name: Run Total Contributions Script
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/generate_total_contributions.py
+        run: python scripts/neon/generate_total_contributions.py
 
       - name: Commit and Push SVG
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add assets/ecg-graph.svg assets/langs-spectrum.svg assets/github-stats.svg assets/github-streak.svg assets/total-contributions.svg
+          git add assets/neon/ecg-graph.svg assets/neon/langs-spectrum.svg assets/neon/github-stats.svg assets/neon/github-streak.svg assets/neon/total-contributions.svg
           git commit -m "Update profile SVGs" || exit 0
           git push

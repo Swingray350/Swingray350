@@ -8,8 +8,8 @@ import requests
 
 # テーマ設定と定数
 USERNAME = "Swingray350"
-# スクリプトの位置からリポジトリルートのassets配下へ出力する（実行ディレクトリ依存を防ぐ）
-OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "total-contributions.svg"
+# スクリプトの位置からリポジトリルートのassets/neon配下へ出力する（実行ディレクトリ依存を防ぐ）
+OUTPUT_PATH = Path(__file__).resolve().parent.parent.parent / "assets" / "neon" / "total-contributions.svg"
 
 # プロット領域の固定座標（確定デザイン goal-04-checkpoints.svg を厳密に維持）
 PLOT_X_START = 40.0

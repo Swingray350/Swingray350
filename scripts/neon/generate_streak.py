@@ -7,8 +7,8 @@ import requests
 
 # テーマ設定と定数
 USERNAME = "Swingray350"
-# スクリプトの位置からリポジトリルートのassets配下へ出力する（実行ディレクトリ依存を防ぐ）
-OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "github-streak.svg"
+# スクリプトの位置からリポジトリルートのassets/neon配下へ出力する（実行ディレクトリ依存を防ぐ）
+OUTPUT_PATH = Path(__file__).resolve().parent.parent.parent / "assets" / "neon" / "github-streak.svg"
 N_SEGMENTS = 24
 
 

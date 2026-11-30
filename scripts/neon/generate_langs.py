@@ -7,8 +7,8 @@ import requests
 
 # テーマ設定と定数
 USERNAME = "Swingray350"
-# スクリプトの位置からリポジトリルートのassets配下へ出力する（実行ディレクトリ依存を防ぐ）
-OUTPUT_PATH = Path(__file__).resolve().parent.parent / "assets" / "langs-spectrum.svg"
+# スクリプトの位置からリポジトリルートのassets/neon配下へ出力する（実行ディレクトリ依存を防ぐ）
+OUTPUT_PATH = Path(__file__).resolve().parent.parent.parent / "assets" / "neon" / "langs-spectrum.svg"
 N_BARS = 90
 MAX_SLICES = 5
 NEON_PALETTE = ["#ff007f", "#00f2fe", "#00ffb2", "#a855f7", "#f9f871", "#ff6b35"]
