@@ -35,6 +35,24 @@
 <img src="./assets/magic/cards/artifacts.svg" alt="Artifacts: Bambu Lab X1 Carbon, Autodesk Fusion, Seeed XIAO ESP32S3 / C6, Arduino Nano" />
 <br/>
 <img src="./assets/magic/cards/quests.svg" alt="Tria opera incepta: Motorized Pen Holder, Neon Sign, Smart Desk Light" />
+<br/>
+<div align="center"><img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" /></div>
+
+<!-- 第IV章：観測記録と魔術統計 -->
+<img src="./assets/magic/headings/chapter-4.svg" alt="IV. Chronicles" />
+<br/><br/>
+
+<div align="left">
+<img height="205em" src="./assets/magic/github-stats.svg" alt="Swingray350's Arcane Ledger" />
+&nbsp;&nbsp;
+<img height="205em" src="./assets/magic/langs-spectrum.svg" alt="Arcane Tongues" />
+<br/><br/>
+<img src="./assets/magic/ecg-graph.svg" width="95%" alt="Arcane Pulse - 60 Days Contributions" />
+<br/><br/>
+<img src="./assets/magic/github-streak.svg" alt="Vigilia · GitHub Streak" />
+&nbsp;&nbsp;
+<img src="./assets/magic/total-contributions.svg" alt="Summa Operum · Total Contributions" />
+</div>
 
 <div align="center">
 <img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" />
