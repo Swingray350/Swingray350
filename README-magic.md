@@ -30,9 +30,9 @@
 <div align="center"><img src="./assets/magic/decor/divider.svg" width="100%" alt="divider" /></div>
 
 <!-- 第IV章：観測記録と魔術統計 -->
+<div align="left">
 <img src="./assets/magic/headings/chapter-4.svg" alt="IV. Chronicles" />
-<br/><br/>
-
+</div>
 <!-- PC表示時に3段すべてを幅800pxで揃えつつ、スマホ表示時は自然な順序で自動縦並び＆中央揃えにする -->
 <div align="center">
 <img width="428" src="./assets/magic/github-stats.svg" alt="Arcane Ledger" />
