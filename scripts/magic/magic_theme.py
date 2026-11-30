@@ -257,10 +257,9 @@ def build_manuscript_frame(
 
 
 def write_dual_theme_svgs(filename: str, render_fn: Callable[[str], str]) -> list[Path]:
-    """dark（@media切替付き標準）と light の2種類のSVGを生成・XML検証して保存する。"""
+    """標準（dark ベース）の魔導書SVGを生成・XML検証して保存する。"""
     targets = [
         ("dark", MAGIC_ASSETS_DIR / filename),
-        ("light", MAGIC_ASSETS_DIR / "light" / filename),
     ]
     written: list[Path] = []
     for theme_key, out_path in targets:

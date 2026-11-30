@@ -25,31 +25,6 @@ jobs:
       - name: Install Dependencies
         run: pip install requests
 
-      - name: Run ECG Script
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/neon/generate_ecg.py
-
-      - name: Run Languages Spectrum Script
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/neon/generate_langs.py
-
-      - name: Run GitHub Stats Script
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/neon/generate_stats.py
-
-      - name: Run GitHub Streak Script
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/neon/generate_streak.py
-
-      - name: Run Total Contributions Script
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-        run: python scripts/neon/generate_total_contributions.py
-
       - name: Run Magic ECG Script
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
@@ -82,6 +57,6 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add assets/neon/ecg-graph.svg assets/neon/langs-spectrum.svg assets/neon/github-stats.svg assets/neon/github-streak.svg assets/neon/total-contributions.svg assets/magic/ecg-graph.svg assets/magic/langs-spectrum.svg assets/magic/github-stats.svg assets/magic/github-streak.svg assets/magic/total-contributions.svg assets/magic/banner.svg assets/magic/light/ecg-graph.svg assets/magic/light/langs-spectrum.svg assets/magic/light/github-stats.svg assets/magic/light/github-streak.svg assets/magic/light/total-contributions.svg assets/magic/light/banner.svg
+          git add assets/magic/ecg-graph.svg assets/magic/langs-spectrum.svg assets/magic/github-stats.svg assets/magic/github-streak.svg assets/magic/total-contributions.svg assets/magic/banner.svg
           git commit -m "Update profile SVGs" || exit 0
           git push
