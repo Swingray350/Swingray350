@@ -88,12 +88,12 @@
   </g>
 
   <!-- 実績値に応じた五角形魔力結界と脈動する光輪 -->
-  <polygon points="144.0,118.4 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="var(--rubric, #ad4343)" fill-opacity="0.18" stroke="var(--rubric, #ad4343)" stroke-width="1.5" stroke-linejoin="round"/>
-  <polygon points="144.0,118.4 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="none" stroke="var(--ink-glow, #fff5d6)" stroke-width="1.4" stroke-linejoin="round" filter="url(#ink-glow)" opacity="0.25">
+  <polygon points="144.0,115.4 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="var(--rubric, #ad4343)" fill-opacity="0.18" stroke="var(--rubric, #ad4343)" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="144.0,115.4 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="none" stroke="var(--ink-glow, #fff5d6)" stroke-width="1.4" stroke-linejoin="round" filter="url(#ink-glow)" opacity="0.25">
     <animate attributeName="opacity" values="0.25;0.95;0.25" keyTimes="0;0.5;1" dur="5.2s" repeatCount="indefinite"/>
   </polygon>
   <g filter="url(#ink-glow)">
-    <polygon points="0,-3.2 3.2,0 0,3.2 -3.2,0" transform="translate(144.0,118.4)" fill="var(--ink-glow, #fff5d6)"/>
+    <polygon points="0,-3.2 3.2,0 0,3.2 -3.2,0" transform="translate(144.0,115.4)" fill="var(--ink-glow, #fff5d6)"/>
     <polygon points="0,-3.2 3.2,0 0,3.2 -3.2,0" transform="translate(153.4,129.0)" fill="var(--ink-glow, #fff5d6)"/>
     <circle cx="149.3" cy="139.3" r="1.6" fill="var(--ink-dim, #7c7160)"/>
     <circle cx="138.7" cy="139.3" r="1.6" fill="var(--ink-dim, #7c7160)"/>
@@ -101,7 +101,7 @@
   </g>
 
   <!-- 5頂点の指標ラベルと数値 -->
-  <text x="144.0" y="61.0" text-anchor="middle" class="font-scribe-body" font-size="14" fill="var(--ink, #a89c86)">Commits <tspan class="font-scribe-num" font-weight="bold" fill="#ad4343">30</tspan></text>
+  <text x="144.0" y="61.0" text-anchor="middle" class="font-scribe-body" font-size="14" fill="var(--ink, #a89c86)">Commits <tspan class="font-scribe-num" font-weight="bold" fill="#ad4343">54</tspan></text>
   <text x="206.0" y="109.0" text-anchor="start" class="font-scribe-body" font-size="14" fill="var(--ink, #a89c86)">PRs <tspan class="font-scribe-num" font-weight="bold" fill="#6e8ca8">1</tspan></text>
   <text x="184.0" y="196.0" text-anchor="start" class="font-scribe-body" font-size="14" fill="var(--ink, #a89c86)">Stars <tspan class="font-scribe-num" font-weight="bold" fill="#c9a86a">0</tspan></text>
   <text x="104.0" y="196.0" text-anchor="end" class="font-scribe-body" font-size="14" fill="var(--ink, #a89c86)">Issues <tspan class="font-scribe-num" font-weight="bold" fill="#6d967c">0</tspan></text>
@@ -122,5 +122,5 @@
   <!-- 中央ランク刻印と進捗％ -->
   <text x="366" y="117" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink, #a89c86)" text-anchor="middle">C</text>
   <text x="366" y="117" class="font-scribe-head" font-size="28" font-weight="bold" fill="var(--ink-glow, #fff5d6)" text-anchor="middle" filter="url(#ink-glow)" opacity="0">C<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.35;0.50;0.65;1" dur="7.0s" begin="0.6s" repeatCount="indefinite"/></text>
-  <text x="366" y="205" class="font-scribe-num" font-size="13.5" font-weight="bold" fill="var(--ink, #a89c86)" text-anchor="middle">Rank Progress · 2.5%</text>
+  <text x="366" y="205" class="font-scribe-num" font-size="13.5" font-weight="bold" fill="var(--ink, #a89c86)" text-anchor="middle">Rank Progress · 3.8%</text>
 </svg>
