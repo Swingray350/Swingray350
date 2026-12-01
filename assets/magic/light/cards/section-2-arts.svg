@@ -9,7 +9,6 @@
         --ink-glow: #ffebb0;
         --rubric-glow: #ff6b6b;
       }
-      }
       .font-scribe-head {
         font-family: 'Blackadder ITC', 'Apple Chancery', 'Gabriola', 'Segoe Script', 'Bradley Hand', cursive;
       }

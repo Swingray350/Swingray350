@@ -9,7 +9,6 @@
         --ink-glow: #ffebb0;
         --rubric-glow: #ff6b6b;
       }
-      }
     </style>
     <!-- クリーム・朱色の芯を保ちつつ深みのある琥珀金・朱紅の2段オーラで包み、ライト背景でもくっきり光らせる -->
     <filter id="ink-glow" x="-50%" y="-80%" width="200%" height="260%">

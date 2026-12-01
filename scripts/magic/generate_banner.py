@@ -1193,8 +1193,8 @@ def run_self_check() -> None:
 
 
 def main() -> None:
-    """コマンドライン引数を解析して月相版・太陽版のバナーSVGを生成または自己検証する。"""
-    parser = argparse.ArgumentParser(description="Generate magic theme banner SVGs with daily zodiac, moon, and sun sigils.")
+    """コマンドライン引数を解析してダークモード用の月相バナーSVGを生成または自己検証する。"""
+    parser = argparse.ArgumentParser(description="Generate dark magic theme banner SVG with daily zodiac and moon sigils.")
     parser.add_argument("--date", type=str, default=None, help="Target JST date in YYYY-MM-DD (default: today JST)")
     parser.add_argument("--check-all", action="store_true", help="Verify all 12 constellations, phases, solar geometry, and full moon accuracy.")
     args = parser.parse_args()
@@ -1204,22 +1204,18 @@ def main() -> None:
         return
 
     target_date = date.fromisoformat(args.date) if args.date else datetime.now(JST).date()
+    # ライト用バナーは既存の assets/magic/banner-light.svg を固定利用するため、ここでは dark 版のみ生成する
     written_moon = write_dual_theme_svgs(
         OUTPUT_FILENAME,
         lambda tk: render_banner_svg(tk, target_date=target_date),
-    )
-    written_sun = write_dual_theme_svgs(
-        OUTPUT_SUN_FILENAME,
-        lambda tk: render_sun_banner_svg(tk, target_date=target_date),
+        include_light=False,
     )
     phase, nights, next_full = compute_lunar_info(target_date)
-    _, alt_deg, daylight_h, days_ev, ev_name = compute_solar_info(target_date)
     sign = get_zodiac_for_date(target_date)
     print(
-        f"Generated banner SVGs for {target_date} (sign={sign}, phase={phase:.4f}, "
-        f"nights_until_full={nights}, next_full={next_full}, alt={alt_deg:.1f}deg, "
-        f"daylight={daylight_h:.2f}h, until_{ev_name}={days_ev}d): "
-        + ", ".join(str(p) for p in (*written_moon, *written_sun))
+        f"Generated banner SVG for {target_date} (sign={sign}, phase={phase:.4f}, "
+        f"nights_until_full={nights}, next_full={next_full}): "
+        + ", ".join(str(p) for p in written_moon)
     )
 
 

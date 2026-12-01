@@ -236,10 +236,11 @@ def build_manuscript_frame(
       <stop offset="100%" stop-color="{theme.rubric}" stop-opacity="0"/>
     </linearGradient>"""
 
-    cross_tl = build_corner_cross(11.0, 10.5, 4.0)
-    cross_tr = build_corner_cross(float(width - 11), 10.5, 4.0)
-    cross_bl = build_corner_cross(11.0, float(height - 10.5), 4.0)
-    cross_br = build_corner_cross(float(width - 11), float(height - 10.5), 4.0)
+    rubric_stroke = f"var(--rubric, {theme.rubric})"
+    cross_tl = build_corner_cross(11.0, 10.5, 4.0, stroke_attr=rubric_stroke)
+    cross_tr = build_corner_cross(float(width - 11), 10.5, 4.0, stroke_attr=rubric_stroke)
+    cross_bl = build_corner_cross(11.0, float(height - 10.5), 4.0, stroke_attr=rubric_stroke)
+    cross_br = build_corner_cross(float(width - 11), float(height - 10.5), 4.0, stroke_attr=rubric_stroke)
 
     body_str = f"""  <!-- 写本の完全透過フレーム（上下二重細罫線・余白縦ガイド・四隅クロス印章） -->
   <line x1="16" y1="8.5" x2="{width - 16}" y2="8.5" stroke="url(#{uid}-rule-ink)" stroke-width="0.9"/>
@@ -256,11 +257,17 @@ def build_manuscript_frame(
     return defs_str, body_str
 
 
-def write_dual_theme_svgs(filename: str, render_fn: Callable[[str], str]) -> list[Path]:
-    """標準（dark ベース）の魔導書SVGを生成・XML検証して保存する。"""
+def write_dual_theme_svgs(
+    filename: str,
+    render_fn: Callable[[str], str],
+    include_light: bool = True,
+) -> list[Path]:
+    """dark 版（および include_light=True 時は light 版）の魔導書SVGを生成・XML検証して保存する。"""
     targets = [
         ("dark", MAGIC_ASSETS_DIR / filename),
     ]
+    if include_light:
+        targets.append(("light", MAGIC_ASSETS_DIR / "light" / filename))
     written: list[Path] = []
     for theme_key, out_path in targets:
         svg_text = render_fn(theme_key)
