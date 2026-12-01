@@ -1,4 +1,4 @@
-name: Generate ECG Graph
+name: Update Profile SVGs
 
 on:
   schedule:
