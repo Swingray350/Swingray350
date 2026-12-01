@@ -1204,7 +1204,7 @@ def main() -> None:
         return
 
     target_date = date.fromisoformat(args.date) if args.date else datetime.now(JST).date()
-    # ライト用バナーは既存の assets/magic/banner-light.svg を固定利用するため、ここでは dark 版のみ生成する
+    # ライト用バナーは既存の assets/magic/light/banner.svg を固定利用するため、ここでは dark 版のみ生成する
     written_moon = write_dual_theme_svgs(
         OUTPUT_FILENAME,
         lambda tk: render_banner_svg(tk, target_date=target_date),

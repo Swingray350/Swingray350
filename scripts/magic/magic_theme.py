@@ -264,7 +264,7 @@ def write_dual_theme_svgs(
 ) -> list[Path]:
     """dark 版（および include_light=True 時は light 版）の魔導書SVGを生成・XML検証して保存する。"""
     targets = [
-        ("dark", MAGIC_ASSETS_DIR / filename),
+        ("dark", MAGIC_ASSETS_DIR / "dark" / filename),
     ]
     if include_light:
         targets.append(("light", MAGIC_ASSETS_DIR / "light" / filename))

@@ -57,6 +57,6 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
-          git add assets/magic/ecg-graph.svg assets/magic/langs-spectrum.svg assets/magic/github-stats.svg assets/magic/github-streak.svg assets/magic/total-contributions.svg assets/magic/banner.svg assets/magic/light/ecg-graph.svg assets/magic/light/langs-spectrum.svg assets/magic/light/github-stats.svg assets/magic/light/github-streak.svg assets/magic/light/total-contributions.svg
+          git add assets/magic/dark/ecg-graph.svg assets/magic/dark/langs-spectrum.svg assets/magic/dark/github-stats.svg assets/magic/dark/github-streak.svg assets/magic/dark/total-contributions.svg assets/magic/dark/banner.svg assets/magic/light/ecg-graph.svg assets/magic/light/langs-spectrum.svg assets/magic/light/github-stats.svg assets/magic/light/github-streak.svg assets/magic/light/total-contributions.svg
           git commit -m "Update profile SVGs" || exit 0
           git push
