@@ -101,9 +101,8 @@
   <g>
     <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.82;0.95;1" calcMode="spline" keySplines="0 0 1 1;0.42 0 0.58 1;0 0 1 1" dur="6.0s" repeatCount="indefinite"/>
 
-    <!-- 淡いベース軌道と光りながら描く軌道 -->
-    <path id="curve-line" d="M 40.0 164.0 C 49.8 160.5, 59.7 159.0, 69.5 153.6 C 79.3 148.1, 89.2 131.5, 99.0 131.5 C 108.8 131.5, 118.7 131.5, 128.5 131.5 C 138.3 131.5, 148.2 131.5, 158.0 131.5 C 167.8 131.5, 177.7 131.5, 187.5 131.5 C 197.3 131.5, 207.2 131.5, 217.0 130.4 C 226.8 129.2, 236.7 124.6, 246.5 124.6 C 256.3 124.6, 266.2 124.6, 276.0 124.6" fill="none" stroke="var(--ink, #3a2d21)" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round"/>
-    <path d="M 40.0 164.0 C 49.8 160.5, 59.7 159.0, 69.5 153.6 C 79.3 148.1, 89.2 131.5, 99.0 131.5 C 108.8 131.5, 118.7 131.5, 128.5 131.5 C 138.3 131.5, 148.2 131.5, 158.0 131.5 C 167.8 131.5, 177.7 131.5, 187.5 131.5 C 197.3 131.5, 207.2 131.5, 217.0 130.4 C 226.8 129.2, 236.7 124.6, 246.5 124.6 C 256.3 124.6, 266.2 124.6, 276.0 124.6" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
+    <!-- 光りながら描く彗星軌道（彗星ヘッドの mpath 参照先を兼ねる） -->
+    <path id="curve-line" d="M 40.0 164.0 C 49.8 160.5, 59.7 159.0, 69.5 153.6 C 79.3 148.1, 89.2 131.5, 99.0 131.5 C 108.8 131.5, 118.7 131.5, 128.5 131.5 C 138.3 131.5, 148.2 131.5, 158.0 131.5 C 167.8 131.5, 177.7 131.5, 187.5 131.5 C 197.3 131.5, 207.2 131.5, 217.0 130.4 C 226.8 129.2, 236.7 124.6, 246.5 124.6 C 256.3 124.6, 266.2 124.6, 276.0 124.6" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
       <animate attributeName="stroke-dashoffset" values="101;101;0;0" keyTimes="0;0.05;0.46;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.25 1;0 0 1 1" dur="6.0s" repeatCount="indefinite"/>
     </path>
 

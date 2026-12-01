@@ -409,9 +409,8 @@ def build_total_contributions_svg(series_info: dict[str, object], theme_key: str
   <g>
     <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.82;0.95;1" calcMode="spline" keySplines="0 0 1 1;0.42 0 0.58 1;0 0 1 1" dur="6.0s" repeatCount="indefinite"/>
 
-    <!-- 淡いベース軌道と光りながら描く軌道 -->
-    <path id="curve-line" d="{curve_d}" fill="none" stroke="var(--ink, {theme.ink})" stroke-width="1.2" stroke-opacity="0.35" stroke-linecap="round"/>
-    <path d="{curve_d}" fill="none" stroke="var(--ink-glow, {theme.ink_glow})" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
+    <!-- 光りながら描く彗星軌道（彗星ヘッドの mpath 参照先を兼ねる） -->
+    <path id="curve-line" d="{curve_d}" fill="none" stroke="var(--ink-glow, {theme.ink_glow})" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
       <animate attributeName="stroke-dashoffset" values="101;101;0;0" keyTimes="0;0.05;0.46;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.25 1;0 0 1 1" dur="6.0s" repeatCount="indefinite"/>
     </path>
 
