@@ -1,7 +1,10 @@
 <!-- 魔導書（magic）テーマプロフィール：裏地なし・手書きカリグラフィの中世写本スタイル -->
 <div align="center">
 
-<img src="./assets/magic/banner.svg" alt="Liber Artificis - Tsubaki Sawatari" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/magic/banner-sun.svg" />
+  <img src="./assets/magic/banner.svg" alt="Liber Artificis - Tsubaki Sawatari" />
+</picture>
 <br/><br/>
 <a href="https://x.com/swtr350_ino" target="_blank"><img src="./assets/magic/badges/link-x.svg" alt="Twitter" /></a>
 &nbsp;

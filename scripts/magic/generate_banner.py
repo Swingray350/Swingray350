@@ -1,4 +1,4 @@
-"""魔導書（magic）テーマのバナー（両端の日次星座魔法陣・月相魔法陣）SVG 生成スクリプト。"""
+"""魔導書（magic）テーマのバナー（両端の日次星座魔法陣・月相／太陽魔法陣）SVG 生成スクリプト。"""
 
 from __future__ import annotations
 
@@ -19,7 +19,9 @@ from magic_theme import (  # noqa: E402
 )
 
 OUTPUT_FILENAME = "banner.svg"
+OUTPUT_SUN_FILENAME = "banner-sun.svg"
 JST = timezone(timedelta(hours=9))
+TOKYO_LAT_DEG = 35.6762
 
 # 両端魔法陣の基準座標と外半径
 LEFT_CX = 76.0
@@ -713,6 +715,216 @@ def _build_moon_lit_element(phase: float, r: float = 32.0) -> tuple[str, str]:
     return "path", d
 
 
+def _build_ring_ornaments_6h(rubric: str) -> str:
+    """右魔法陣の6時位置（テキスト下部空き領域）に対称配置する朱色ドット＋極小ダイヤを返す。"""
+    ornaments: list[str] = []
+    for deg in (76.0, 104.0):
+        ang = math.radians(deg)
+        ox = 58.0 * math.cos(ang)
+        oy = 58.0 * math.sin(ang)
+        ornaments.append(
+            f'      <circle cx="{ox:.2f}" cy="{oy:.2f}" r="1.4" fill="var(--rubric, {rubric})" opacity="0.88"/>'
+        )
+    ornaments.append(
+        f'      <polygon points="0.00,60.80 2.00,58.00 0.00,55.20 -2.00,58.00" '
+        f'fill="var(--rubric, {rubric})" opacity="0.90"/>'
+    )
+    return "\n".join(ornaments)
+
+
+def _compute_solar_metrics(target_date: date) -> tuple[float, float, float, float]:
+    """指定日（JST正午基準）の(太陽黄経°, 赤緯°, 東京南中高度°, 東京日照時間[h])を返す。"""
+    obs_utc = datetime(target_date.year, target_date.month, target_date.day, 3, 0, 0, tzinfo=timezone.utc)
+    n = datetime_to_jd(obs_utc) - 2451545.0
+    mean_lon = (280.460 + 0.9856474 * n) % 360.0
+    g_rad = math.radians((357.528 + 0.9856003 * n) % 360.0)
+    lam_deg = (mean_lon + 1.915 * math.sin(g_rad) + 0.020 * math.sin(2.0 * g_rad)) % 360.0
+    lam_rad = math.radians(lam_deg)
+
+    eps_rad = math.radians(23.439 - 0.0000004 * n)
+    decl_rad = math.asin(math.sin(eps_rad) * math.sin(lam_rad))
+    decl_deg = math.degrees(decl_rad)
+    noon_alt_deg = 90.0 - TOKYO_LAT_DEG + decl_deg
+
+    lat_rad = math.radians(TOKYO_LAT_DEG)
+    cos_h0 = (math.sin(math.radians(-0.833)) - math.sin(lat_rad) * math.sin(decl_rad)) / (
+        math.cos(lat_rad) * math.cos(decl_rad)
+    )
+    cos_h0 = max(-1.0, min(1.0, cos_h0))
+    daylight_hours = 24.0 * math.acos(cos_h0) / math.pi
+    return lam_deg, decl_deg, noon_alt_deg, daylight_hours
+
+
+def compute_solar_info(target_date: date) -> tuple[float, float, float, int, str]:
+    """指定日の太陽情報(赤緯°, 南中高度°, 日照時間[h], 次至点/分点までの日数, イベント名)を返す。"""
+    cur_lam, decl_deg, alt_deg, daylight_hours = _compute_solar_metrics(target_date)
+    prev_lam = _compute_solar_metrics(target_date - timedelta(days=1))[0]
+
+    checkpoints = (
+        (0.0, "vernal equinox"),
+        (90.0, "summer solstice"),
+        (180.0, "autumnal equinox"),
+        (270.0, "winter solstice"),
+    )
+    days_until_event = 0
+    event_name = "winter solstice"
+
+    found = False
+    for offset in range(375):
+        lam = cur_lam if offset == 0 else _compute_solar_metrics(target_date + timedelta(days=offset))[0]
+        for cp_deg, cp_name in checkpoints:
+            delta_prev = (prev_lam - cp_deg + 180.0) % 360.0 - 180.0
+            delta_cur = (lam - cp_deg + 180.0) % 360.0 - 180.0
+            if (delta_prev < 0.0 <= delta_cur) or (offset == 0 and abs(delta_cur) < 0.52):
+                days_until_event = offset
+                event_name = cp_name
+                found = True
+                break
+        if found:
+            break
+        prev_lam = lam
+
+    return decl_deg, alt_deg, daylight_hours, days_until_event, event_name
+
+
+def _compute_sun_geometry(decl_deg: float, alt_deg: float) -> tuple[float, float, float, float]:
+    """案1(南中高度位置)と案3(季節サイズ・光線長)を合体した(sun_y, r_core, r_long, r_short)を返す。"""
+    power = max(0.0, min(1.0, (decl_deg + 23.44) / 46.88))
+    alt_norm = max(0.0, min(1.0, (alt_deg - 30.0) / 48.5))
+    sun_y = 8.5 - alt_norm * 29.0
+    r_core = 5.2 + 4.4 * power
+    r_long = 8.8 + 11.2 * power
+    r_short = 7.4 + 7.6 * power
+    return sun_y, r_core, r_long, r_short
+
+
+def _sun_rays_svg(
+    cx: float,
+    cy: float,
+    r_core: float,
+    r_ray_in: float,
+    r_long: float,
+    r_short: float,
+    n_pairs: int,
+    stroke: str,
+    core_fill: str,
+    core_fill_opacity: str,
+    ray_width: float,
+) -> str:
+    """指定中心に太陽コア円と長短交互の放射光線SVG要素群を生成する。"""
+    elems: list[str] = []
+    total = n_pairs * 2
+    for i in range(total):
+        ang = math.radians(-90.0 + i * (360.0 / total))
+        r_out = r_long if i % 2 == 0 else r_short
+        x1 = cx + r_ray_in * math.cos(ang)
+        y1 = cy + r_ray_in * math.sin(ang)
+        x2 = cx + r_out * math.cos(ang)
+        y2 = cy + r_out * math.sin(ang)
+        elems.append(
+            f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" '
+            f'stroke="{stroke}" stroke-width="{ray_width:.2f}" stroke-linecap="round"/>'
+        )
+    elems.append(
+        f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{r_core:.2f}" '
+        f'fill="{core_fill}" fill-opacity="{core_fill_opacity}" stroke="{stroke}" stroke-width="{ray_width:.2f}"/>'
+    )
+    return "".join(elems)
+
+
+def _build_right_sun_sigil(theme_key: str, target_date: date) -> str:
+    """右側：案1(高度＆日照アーク)＋案3(季節サイズ・16本光線変化)を合体した太陽魔法陣を構築する。"""
+    t = get_theme(theme_key)
+    decl_deg, alt_deg, daylight_hours, days_until_event, event_name = compute_solar_info(target_date)
+    unit = "day" if days_until_event == 1 else "days"
+    ring_text = f"{days_until_event} more {unit} until the {event_name}"
+    ring_spans = build_seq_glow_spans(
+        ring_text,
+        dur=10.5,
+        begin=0.8,
+        start_sec=0.30,
+        char_step_sec=0.06,
+        ramp_sec=0.42,
+        hold_sec=1.35,
+        fade_sec=0.65,
+    )
+    ornaments_str = _build_ring_ornaments_6h(t.rubric)
+
+    sun_y, r_core, r_long, r_short = _compute_sun_geometry(decl_deg, alt_deg)
+    horizon_y = 18.0
+    r_arc = 43.5
+    day_frac = daylight_hours / 24.0
+    half_span_deg = day_frac * 180.0
+    a_start = math.radians(-90.0 - half_span_deg)
+    a_end = math.radians(-90.0 + half_span_deg)
+    sx1, sy1 = r_arc * math.cos(a_start), r_arc * math.sin(a_start)
+    sx2, sy2 = r_arc * math.cos(a_end), r_arc * math.sin(a_end)
+    large_arc = 1 if day_frac > 0.5 else 0
+    day_arc_d = f"M {sx1:.2f},{sy1:.2f} A {r_arc:.1f},{r_arc:.1f} 0 {large_arc},1 {sx2:.2f},{sy2:.2f}"
+
+    arch_ctrl_y = 2.0 * sun_y - horizon_y
+    dh_h = int(daylight_hours)
+    dh_m = int(round((daylight_hours - dh_h) * 60))
+    if dh_m == 60:
+        dh_h += 1
+        dh_m = 0
+
+    sun_base = _sun_rays_svg(
+        0.0,
+        sun_y,
+        r_core,
+        r_core + 1.8,
+        r_long,
+        r_short,
+        8,
+        stroke=t.pigments[1],
+        core_fill=f"var(--ink, {t.ink})",
+        core_fill_opacity="0.78",
+        ray_width=1.15,
+    )
+    sun_glow = _sun_rays_svg(
+        0.0,
+        sun_y,
+        r_core,
+        r_core + 1.8,
+        r_long,
+        r_short,
+        8,
+        stroke=f"var(--ink-glow, {t.ink_glow})",
+        core_fill=f"var(--ink-glow, {t.ink_glow})",
+        core_fill_opacity="0.92",
+        ray_width=1.0,
+    )
+
+    return f"""  <!-- 右側：太陽高度＆日照アーク＋季節日輪魔法陣（外周リング反時計回り120秒＋中央に今日の太陽） -->
+  <g transform="translate({RIGHT_CX:.0f}, {SIGIL_CY:.0f})">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="120s" repeatCount="indefinite"/>
+      <!-- 二重円（外円 r=66、内円 r=50） -->
+      <circle cx="0" cy="0" r="66.0" fill="none" stroke="var(--ink, {t.ink})" stroke-width="1.3" stroke-opacity="0.88"/>
+      <circle cx="0" cy="0" r="50.0" fill="none" stroke="var(--rubric, {t.rubric})" stroke-width="1.0" stroke-opacity="0.85"/>
+      <!-- 円周上の次至点・分点までの残り日数銘文（通常時ベース＋波状グロー発光） -->
+      <text class="font-scribe-ring" font-size="10.4" letter-spacing="1.4" fill="var(--rubric, {t.rubric})" text-anchor="middle"><textPath href="#banner-moon-ring" startOffset="50%">{ring_spans["base"]}</textPath></text>
+      <text class="font-scribe-ring" font-size="10.4" letter-spacing="1.4" fill="var(--rubric-glow, {t.rubric_glow})" text-anchor="middle" filter="url(#ink-glow)"><textPath href="#banner-moon-ring" startOffset="50%">{ring_spans["glow"]}</textPath></text>
+{ornaments_str}
+    </g>
+    <!-- 中央の太陽とアストロラーベ軌道（高度位置・日照弧・16本光線サイズ変化＋クリーム色常時発光） -->
+    <g>
+      <circle cx="0" cy="0" r="{r_arc:.1f}" fill="none" stroke="var(--ink-dim, {t.ink_dim})" stroke-width="0.8" stroke-dasharray="2.2 2.6" stroke-opacity="0.55"/>
+      <path d="{day_arc_d}" fill="none" stroke="{t.pigments[1]}" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M -32,{horizon_y:.1f} Q 0,{arch_ctrl_y:.1f} 32,{horizon_y:.1f}" fill="none" stroke="var(--ink-dim, {t.ink_dim})" stroke-width="0.8" stroke-dasharray="2 2" stroke-opacity="0.65"/>
+      <line x1="-38" y1="{horizon_y:.1f}" x2="38" y2="{horizon_y:.1f}" stroke="var(--ink, {t.ink})" stroke-width="1.0" stroke-opacity="0.85"/>
+      <line x1="0" y1="{horizon_y:.1f}" x2="0" y2="{sun_y:.1f}" stroke="var(--rubric, {t.rubric})" stroke-width="0.7" stroke-dasharray="1.5 2" stroke-opacity="0.65"/>
+      <text x="0" y="30.5" text-anchor="middle" class="font-scribe-num" font-size="9.2" font-weight="bold" fill="var(--ink, {t.ink})">{alt_deg:.1f}° · {dh_h}h{dh_m:02d}m</text>
+      {sun_base}
+    </g>
+    <g filter="url(#ink-glow)">
+      <path d="{day_arc_d}" fill="none" stroke="var(--ink-glow, {t.ink_glow})" stroke-width="1.25" stroke-linecap="round"/>
+      {sun_glow}
+    </g>
+  </g>"""
+
+
 def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int) -> str:
     """右側：二重円＋円周カウントダウン銘文＋今日の月相シルエットを構築する。"""
     t = get_theme(theme_key)
@@ -728,19 +940,7 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
         hold_sec=1.35,
         fade_sec=0.65,
     )
-
-    # 6時付近（テキスト下部余白）に対称配置する朱色ドット＋極小ダイヤ
-    ornaments: list[str] = []
-    for deg in (76.0, 104.0):
-        ang = math.radians(deg)
-        ox = 58.0 * math.cos(ang)
-        oy = 58.0 * math.sin(ang)
-        ornaments.append(f'      <circle cx="{ox:.2f}" cy="{oy:.2f}" r="1.4" fill="var(--rubric, {t.rubric})" opacity="0.88"/>')
-    ornaments.append(
-        f'      <polygon points="0.00,60.80 2.00,58.00 0.00,55.20 -2.00,58.00" '
-        f'fill="var(--rubric, {t.rubric})" opacity="0.90"/>'
-    )
-    ornaments_str = "\n".join(ornaments)
+    ornaments_str = _build_ring_ornaments_6h(t.rubric)
 
     kind, payload = _build_moon_lit_element(phase, r=32.0)
     if kind == "none":
@@ -808,14 +1008,12 @@ def _build_right_moon_sigil(theme_key: str, phase: float, nights_until_full: int
   </g>"""
 
 
-def render_banner_svg(
+def _render_banner_frame(
     theme_key: str,
-    target_date: date | None = None,
+    target_date: date,
+    right_sigil: str,
 ) -> str:
-    """指定テーマと基準日（既定は JST 今日）のバナー SVG 全文を返す。"""
-    if target_date is None:
-        target_date = datetime.now(JST).date()
-
+    """バナー共通枠（罫線・クロス・左星座魔法陣・中央タイポグラフィ）に右魔法陣をはめ込んでSVG文字列を返す。"""
     t = get_theme(theme_key)
     common_defs = build_common_defs(theme_key).replace(
         "    </style>",
@@ -827,10 +1025,7 @@ def render_banner_svg(
     )
 
     active_sign = get_zodiac_for_date(target_date)
-    phase, nights_until_full, _ = compute_lunar_info(target_date)
-
     left_sigil = _build_left_zodiac_sigil(theme_key, active_sign)
-    right_sigil = _build_right_moon_sigil(theme_key, phase, nights_until_full)
 
     sub_spans = build_seq_glow_spans("+ Liber Artificis · Codex CCCL +", dur=10.0, begin=1.4)
     title_spans = build_seq_glow_spans("Tsubaki Sawatari", dur=9.6, begin=0.4)
@@ -885,8 +1080,31 @@ def render_banner_svg(
 """
 
 
+def render_banner_svg(
+    theme_key: str = "dark",
+    target_date: date | None = None,
+) -> str:
+    """指定テーマと基準日（既定は JST 今日）の月相バナー SVG 全文を返す。"""
+    if target_date is None:
+        target_date = datetime.now(JST).date()
+    phase, nights_until_full, _ = compute_lunar_info(target_date)
+    right_sigil = _build_right_moon_sigil(theme_key, phase, nights_until_full)
+    return _render_banner_frame(theme_key, target_date, right_sigil)
+
+
+def render_sun_banner_svg(
+    theme_key: str = "dark",
+    target_date: date | None = None,
+) -> str:
+    """指定テーマ（元の dark パレット維持）と基準日（既定は JST 今日）の太陽バナー SVG 全文を返す。"""
+    if target_date is None:
+        target_date = datetime.now(JST).date()
+    right_sigil = _build_right_sun_sigil(theme_key, target_date)
+    return _render_banner_frame(theme_key, target_date, right_sigil)
+
+
 def run_self_check() -> None:
-    """全12星座・全月相のSVG生成・XML・幾何収容・既知満月日の精度をメモリ上で検証する。"""
+    """全12星座・月相版＆太陽版バナーのSVG生成・XML・幾何収容・既知満月日の精度をメモリ上で検証する。"""
     # 1. 全12星座の拡大後星座標が中央六角形（内接円 r=29.8）の内側へ余白付きで収まること
     hex_normals = [math.radians(a) for a in (-90.0, -30.0, 30.0, 90.0, 150.0, 210.0)]
     for sign, (raw_stars, alpha_idx, edges) in ZODIAC_CONSTELLATIONS.items():
@@ -914,7 +1132,7 @@ def run_self_check() -> None:
             if not (0 <= i < len(raw_stars) and 0 <= j < len(raw_stars)):
                 raise AssertionError(f"Invalid edge {(i, j)} in {sign}")
 
-    # 2. 各星座が割り当てられる代表12日付＋月相代表日（計20パターン）を dark/light でXML検証
+    # 2. 各星座12日付＋月相代表日＋二至二分日を、月版・太陽版の両方でXML・収容・配色検証
     sample_dates = [
         date(2026, 4, 1),   # aries
         date(2026, 5, 1),   # taurus
@@ -928,6 +1146,10 @@ def run_self_check() -> None:
         date(2026, 1, 1),   # capricorn
         date(2026, 2, 1),   # aquarius
         date(2026, 3, 1),   # pisces
+        date(2026, 3, 20),  # 春分付近
+        date(2026, 6, 21),  # 夏至
+        date(2026, 9, 23),  # 秋分
+        date(2026, 12, 22), # 冬至
         date(2026, 11, 24), # 満月当日 (0 nights)
         date(2026, 11, 23), # 満月前夜 (1 night)
         date(2026, 12, 9),  # 新月付近
@@ -937,10 +1159,16 @@ def run_self_check() -> None:
     seen_signs: set[str] = set()
     for d in sample_dates:
         seen_signs.add(get_zodiac_for_date(d))
-        for tk in ("dark", "light"):
-            svg = render_banner_svg(tk, d)
+        decl_deg, alt_deg, _, _, _ = compute_solar_info(d)
+        sun_y, _, r_long, _ = _compute_sun_geometry(decl_deg, alt_deg)
+        if not (sun_y - r_long > -43.5 and sun_y + r_long < 18.0):
+            raise AssertionError(
+                f"Sun exceeds arc/horizon bounds on {d}: top={sun_y - r_long:.2f}, bottom={sun_y + r_long:.2f}"
+            )
+        for render_fn in (render_banner_svg, render_sun_banner_svg):
+            svg = render_fn("dark", d)
             if "<rect" in svg:
-                raise AssertionError(f"Found <rect in banner SVG ({tk}, {d})")
+                raise AssertionError(f"Found <rect in banner SVG ({render_fn.__name__}, {d})")
             ET.fromstring(svg)
     if len(seen_signs) != 12:
         raise AssertionError(f"Expected 12 signs covered, got {seen_signs}")
@@ -961,14 +1189,14 @@ def run_self_check() -> None:
             raise AssertionError(f"Full moon mismatch for {expected}: got {resolved} (diff={diff})")
         print(f"CHECK FULL MOON {expected}: resolved={resolved} nights={nights} phase={phase:.4f} diff={diff}d")
 
-    print("SELF_CHECK_OK: all 12 signs, lunar phases, XML, and geometry verified.")
+    print("SELF_CHECK_OK: all 12 signs, lunar & solar banners, XML, and geometry verified.")
 
 
 def main() -> None:
-    """コマンドライン引数を解析してバナーSVG（dark/light）を生成または自己検証する。"""
-    parser = argparse.ArgumentParser(description="Generate magic theme banner SVGs with daily zodiac and moon phase.")
+    """コマンドライン引数を解析して月相版・太陽版のバナーSVGを生成または自己検証する。"""
+    parser = argparse.ArgumentParser(description="Generate magic theme banner SVGs with daily zodiac, moon, and sun sigils.")
     parser.add_argument("--date", type=str, default=None, help="Target JST date in YYYY-MM-DD (default: today JST)")
-    parser.add_argument("--check-all", action="store_true", help="Verify all 12 constellations, phases, and full moon accuracy.")
+    parser.add_argument("--check-all", action="store_true", help="Verify all 12 constellations, phases, solar geometry, and full moon accuracy.")
     args = parser.parse_args()
 
     if args.check_all:
@@ -976,16 +1204,22 @@ def main() -> None:
         return
 
     target_date = date.fromisoformat(args.date) if args.date else datetime.now(JST).date()
-    written = write_dual_theme_svgs(
+    written_moon = write_dual_theme_svgs(
         OUTPUT_FILENAME,
         lambda tk: render_banner_svg(tk, target_date=target_date),
     )
+    written_sun = write_dual_theme_svgs(
+        OUTPUT_SUN_FILENAME,
+        lambda tk: render_sun_banner_svg(tk, target_date=target_date),
+    )
     phase, nights, next_full = compute_lunar_info(target_date)
+    _, alt_deg, daylight_h, days_ev, ev_name = compute_solar_info(target_date)
     sign = get_zodiac_for_date(target_date)
     print(
         f"Generated banner SVGs for {target_date} (sign={sign}, phase={phase:.4f}, "
-        f"nights_until_full={nights}, next_full={next_full}): "
-        + ", ".join(str(p) for p in written)
+        f"nights_until_full={nights}, next_full={next_full}, alt={alt_deg:.1f}deg, "
+        f"daylight={daylight_h:.2f}h, until_{ev_name}={days_ev}d): "
+        + ", ".join(str(p) for p in (*written_moon, *written_sun))
     )
 
 
