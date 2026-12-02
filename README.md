@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/banner.svg" />
-  <img src="./assets/magic/dark/banner.svg" alt="Liber Artificis - Tsubaki Sawatari" />
+  <img src="./assets/magic/dark/banner.svg" alt="Digital art, unique artifacts &amp; creations - Tsubaki Sawatari" />
 </picture>
 <br/><br/>
 <a href="https://x.com/swtr350_ino" target="_blank"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/badges/link-x.svg" /><img src="./assets/magic/dark/badges/link-x.svg" alt="Twitter" /></picture></a>
@@ -19,7 +19,7 @@
 <!-- 第I章・第II章：見出し＋カードを統合し、PC横並び時は1・2章の境目が画面中央に揃い、スマホ時は自動縦並び・中央揃えになるようにする -->
 <div align="center">
 <picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/cards/section-1-self.svg" /><img width="410" src="./assets/magic/dark/cards/section-1-self.svg" alt="I. Codex of the Self — Nomen: Tsubaki Sawatari / Sigillum: @Swingray350 / Ordo: Hardware Hacker &amp; Maker / Locus: Japan" /></picture>
-<picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/cards/section-2-arts.svg" /><img width="410" src="./assets/magic/dark/cards/section-2-arts.svg" alt="II. Arcane Arts — Lightning Runes: ESP32, Arduino / Transmutation: 3D Printing, Autodesk Fusion / Incantations: C, C++, Python / Illusion Craft: Unity, Blender, Git, VS Code" /></picture>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/cards/section-2-arts.svg" /><img width="410" src="./assets/magic/dark/cards/section-2-arts.svg" alt="II. Arcane Arts — Lightning Runes: ESP32, Arduino / Transmutation: 3D Printing, Autodesk Fusion / Incantations: C, C++, Python / Ritual Tools: Unity, Blender, Git, VS Code" /></picture>
 </div>
 <div align="center"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/decor/divider.svg" /><img src="./assets/magic/dark/decor/divider.svg" width="100%" alt="divider" /></picture></div>
 

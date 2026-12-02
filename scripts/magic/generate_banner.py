@@ -1027,7 +1027,12 @@ def _render_banner_frame(
     active_sign = get_zodiac_for_date(target_date)
     left_sigil = _build_left_zodiac_sigil(theme_key, active_sign)
 
-    sub_spans = build_seq_glow_spans("+ Liber Artificis · Codex CCCL +", dur=10.0, begin=1.4)
+    sub_spans = build_seq_glow_spans(
+        "Digital art, unique artifacts & creations",
+        dur=10.0,
+        begin=1.4,
+        char_step_sec=0.06,
+    )
     title_spans = build_seq_glow_spans("Tsubaki Sawatari", dur=9.6, begin=0.4)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="800" height="160" viewBox="0 0 800 160">
@@ -1070,11 +1075,11 @@ def _render_banner_frame(
 {right_sigil}
 
   <!-- 中央タイポグラフィ（通常色ベース＋高輝度2段グロー発光レイヤー） -->
-  <text x="400" y="47" text-anchor="middle" class="font-scribe-head" font-size="18" fill="var(--rubric, {t.rubric})" letter-spacing="1.5">{sub_spans["base"]}</text>
+  <text x="400" y="47" text-anchor="middle" class="font-scribe-head" font-size="16.5" fill="var(--rubric, {t.rubric})" letter-spacing="0.8">{sub_spans["base"]}</text>
   <text x="400" y="96" text-anchor="middle" class="font-scribe-head" font-size="56" font-weight="bold" fill="var(--ink, {t.ink})" letter-spacing="2">{title_spans["base"]}</text>
   <text x="400" y="126" text-anchor="middle" class="font-scribe-body" font-size="20" font-style="italic" fill="var(--ink-dim, {t.ink_dim})" letter-spacing="0.5">Scriptum ab @Swingray350 · Hardware Hacker &amp; Maker</text>
 
-  <text x="400" y="47" text-anchor="middle" class="font-scribe-head" font-size="18" fill="var(--rubric-glow, {t.rubric_glow})" letter-spacing="1.5" filter="url(#ink-glow)">{sub_spans["glow"]}</text>
+  <text x="400" y="47" text-anchor="middle" class="font-scribe-head" font-size="16.5" fill="var(--rubric-glow, {t.rubric_glow})" letter-spacing="0.8" filter="url(#ink-glow)">{sub_spans["glow"]}</text>
   <text x="400" y="96" text-anchor="middle" class="font-scribe-head" font-size="56" font-weight="bold" fill="var(--ink-glow, {t.ink_glow})" letter-spacing="2" filter="url(#ink-glow)">{title_spans["glow"]}</text>
 </svg>
 """
