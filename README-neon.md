@@ -11,7 +11,7 @@
   <img src="./assets/neon/badges/sns-x.svg" alt="X" />
 </a>
 &nbsp;
-<a>
+<a href="https://discord.com/users/784414969230786621" target="_blank">
   <img src="./assets/neon/badges/sns-discord.svg" alt="Discord" />
 </a>
 &nbsp;

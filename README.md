@@ -8,7 +8,7 @@
 <br/><br/>
 <a href="https://x.com/swtr350_ino" target="_blank"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/badges/link-x.svg" /><img src="./assets/magic/dark/badges/link-x.svg" alt="Twitter" /></picture></a>
 &nbsp;
-<a><picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/badges/link-discord.svg" /><img src="./assets/magic/dark/badges/link-discord.svg" alt="Discord" /></picture></a>
+<a href="https://discord.com/users/784414969230786621" target="_blank"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/badges/link-discord.svg" /><img src="./assets/magic/dark/badges/link-discord.svg" alt="Discord" /></picture></a>
 &nbsp;
 <a href="https://note.com/swingray350" target="_blank"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/magic/light/badges/link-note.svg" /><img src="./assets/magic/dark/badges/link-note.svg" alt="note" /></picture></a>
 <br/>
