@@ -55,14 +55,6 @@
       <stop offset="85%" stop-color="#ad4343" stop-opacity="0.62"/>
       <stop offset="100%" stop-color="#ad4343" stop-opacity="0"/>
     </linearGradient>
-    <!-- 日輪（8本光線の太陽紋章）共通シンボル -->
-    <g id="streak-sun-icon">
-      <circle cx="0" cy="0" r="5"/>
-      <line x1="0" y1="-9" x2="0" y2="-6.5"/><line x1="0" y1="6.5" x2="0" y2="9"/>
-      <line x1="-9" y1="0" x2="-6.5" y2="0"/><line x1="6.5" y1="0" x2="9" y2="0"/>
-      <line x1="-6.4" y1="-6.4" x2="-4.6" y2="-4.6"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/>
-      <line x1="-6.4" y1="6.4" x2="-4.6" y2="4.6"/><line x1="4.6" y1="-4.6" x2="6.4" y2="-6.4"/>
-    </g>
   </defs>
 
   <!-- 写本の完全透過フレーム（上下二重細罫線・余白縦ガイド・四隅クロス印章） -->
@@ -79,7 +71,7 @@
 
   <!-- カード見出しと右側ステータス印章 -->
   <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink, #a89c86)" letter-spacing="0.8"><tspan>G</tspan><tspan>i</tspan><tspan>t</tspan><tspan>H</tspan><tspan>u</tspan><tspan>b</tspan> <tspan>S</tspan><tspan>t</tspan><tspan>r</tspan><tspan>e</tspan><tspan>a</tspan><tspan>k</tspan></text>
-  <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink-glow, #fff5d6)" letter-spacing="0.8" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0333;0.0800;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>G</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0422;0.0889;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0511;0.0978;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0600;0.1067;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>H</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0689;0.1156;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0778;0.1244;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>b</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0867;0.1333;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0956;0.1422;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1044;0.1511;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1133;0.1600;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1222;0.1689;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1311;0.1778;0.3167;0.3889;1" dur="9.0s" begin="0.5s" repeatCount="indefinite"/>k</tspan></text>
+  <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink-glow, #fff5d6)" letter-spacing="0.8" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0429;0.1029;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>G</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0543;0.1143;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0657;0.1257;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0771;0.1371;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>H</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0886;0.1486;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1600;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>b</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1114;0.1714;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1229;0.1829;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1343;0.1943;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1457;0.2057;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1571;0.2171;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1686;0.2286;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>k</tspan></text>
   <polygon points="0,-4 4,0 0,4 -4,0" transform="translate(360.0, 27)" fill="var(--rubric, #ad4343)"/>
   <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" transform="translate(360.0, 27)" fill="var(--rubric-glow, #ff7070)" filter="url(#ink-glow)" opacity="0">
     <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite"/>
@@ -88,38 +80,50 @@
 
   <!-- メイン指標 -->
   <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, #ad4343)">Current: 9 Days</text>
-  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, #ff7070)" filter="url(#ink-glow)" opacity="0">Current: 9 Days<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.35;0.50;0.65;1" dur="7.2s" begin="0.5s" repeatCount="indefinite"/></text>
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, #ff7070)" filter="url(#ink-glow)" opacity="0">Current: 9 Days<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
   <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, #a89c86)" text-anchor="end">Best Record: 9 Days (100%)</text>
 
-  <!-- 12連日輪の暦と波状オーラ発光 -->
+  <!-- 12連月相（三日月→満月）の暦と波状オーラ発光 -->
   <line x1="24" y1="88" x2="446" y2="88" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-opacity="0.35"/>
   <g stroke-linecap="round">
-    <use xlink:href="#streak-sun-icon" x="36" y="88" fill="#c9a86a" stroke="#c9a86a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="72" y="88" fill="#c9a86a" stroke="#c9a86a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="108" y="88" fill="#c9a86a" stroke="#c9a86a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="144" y="88" fill="#c9a86a" stroke="#c9a86a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="180" y="88" fill="#a87956" stroke="#a87956" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="216" y="88" fill="#a87956" stroke="#a87956" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="252" y="88" fill="#a87956" stroke="#a87956" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="288" y="88" fill="#a87956" stroke="#a87956" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="324" y="88" fill="#ad4343" stroke="#ad4343" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="360" y="88" fill="#ad4343" stroke="#ad4343" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="396" y="88" fill="#ad4343" stroke="#ad4343" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="432" y="88" fill="#ad4343" stroke="#ad4343" stroke-width="1.2"/>
+    <circle cx="36" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 36.0,80.0 A 8.0,8.0 0 0,1 36.0,96.0 A 5.12,8.0 0 0,0 36.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="72" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 72.0,80.0 A 8.0,8.0 0 0,1 72.0,96.0 A 3.93,8.0 0 0,0 72.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="108" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 108.0,80.0 A 8.0,8.0 0 0,1 108.0,96.0 A 2.73,8.0 0 0,0 108.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="144" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 144.0,80.0 A 8.0,8.0 0 0,1 144.0,96.0 A 1.54,8.0 0 0,0 144.0,80.0 Z" fill="#c9a86a" stroke="#c9a86a" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="180" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 180.0,80.0 A 8.0,8.0 0 0,1 180.0,96.0 A 0.35,8.0 0 0,0 180.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="216" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 216.0,80.0 A 8.0,8.0 0 0,1 216.0,96.0 A 0.84,8.0 0 0,1 216.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="252" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 252.0,80.0 A 8.0,8.0 0 0,1 252.0,96.0 A 2.04,8.0 0 0,1 252.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="288" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 288.0,80.0 A 8.0,8.0 0 0,1 288.0,96.0 A 3.23,8.0 0 0,1 288.0,80.0 Z" fill="#a87956" stroke="#a87956" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="324" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 324.0,80.0 A 8.0,8.0 0 0,1 324.0,96.0 A 4.42,8.0 0 0,1 324.0,80.0 Z" fill="#ad4343" stroke="#ad4343" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="360" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 360.0,80.0 A 8.0,8.0 0 0,1 360.0,96.0 A 5.61,8.0 0 0,1 360.0,80.0 Z" fill="#ad4343" stroke="#ad4343" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="396" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <path d="M 396.0,80.0 A 8.0,8.0 0 0,1 396.0,96.0 A 6.81,8.0 0 0,1 396.0,80.0 Z" fill="#ad4343" stroke="#ad4343" stroke-width="0.8" stroke-linejoin="round"/>
+    <circle cx="432" cy="88" r="8.0" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>
+    <circle cx="432" cy="88" r="8.0" fill="#ad4343" stroke="#ad4343" stroke-width="0.8"/>
   </g>
-  <g filter="url(#ink-glow)" fill="var(--ink-glow, #fff5d6)" stroke="var(--ink-glow, #fff5d6)" stroke-width="1.2" stroke-linecap="round">
-    <use xlink:href="#streak-sun-icon" x="36" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0761;0.1674;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="72" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0935;0.1848;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="108" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1109;0.2022;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="144" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1283;0.2196;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="180" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1457;0.2370;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="216" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1630;0.2543;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="252" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1804;0.2717;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="288" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1978;0.2891;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="324" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2152;0.3065;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="360" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2326;0.3239;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="396" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2500;0.3413;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="432" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2674;0.3587;0.6196;0.7609;1" dur="4.6s" repeatCount="indefinite"/></use>
+  <g filter="url(#ink-glow)" fill="var(--ink-glow, #fff5d6)" stroke="var(--ink-glow, #fff5d6)" stroke-width="0.8" stroke-linejoin="round">
+    <path d="M 36.0,80.0 A 8.0,8.0 0 0,1 36.0,96.0 A 5.12,8.0 0 0,0 36.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2400;0.3000;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 72.0,80.0 A 8.0,8.0 0 0,1 72.0,96.0 A 3.93,8.0 0 0,0 72.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2514;0.3114;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 108.0,80.0 A 8.0,8.0 0 0,1 108.0,96.0 A 2.73,8.0 0 0,0 108.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2629;0.3229;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 144.0,80.0 A 8.0,8.0 0 0,1 144.0,96.0 A 1.54,8.0 0 0,0 144.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2743;0.3343;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 180.0,80.0 A 8.0,8.0 0 0,1 180.0,96.0 A 0.35,8.0 0 0,0 180.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2857;0.3457;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 216.0,80.0 A 8.0,8.0 0 0,1 216.0,96.0 A 0.84,8.0 0 0,1 216.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2971;0.3571;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 252.0,80.0 A 8.0,8.0 0 0,1 252.0,96.0 A 2.04,8.0 0 0,1 252.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3086;0.3686;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 288.0,80.0 A 8.0,8.0 0 0,1 288.0,96.0 A 3.23,8.0 0 0,1 288.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3200;0.3800;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 324.0,80.0 A 8.0,8.0 0 0,1 324.0,96.0 A 4.42,8.0 0 0,1 324.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3314;0.3914;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 360.0,80.0 A 8.0,8.0 0 0,1 360.0,96.0 A 5.61,8.0 0 0,1 360.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3429;0.4029;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <path d="M 396.0,80.0 A 8.0,8.0 0 0,1 396.0,96.0 A 6.81,8.0 0 0,1 396.0,80.0 Z" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3543;0.4143;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></path>
+    <circle cx="432" cy="88" r="8.0" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3657;0.4257;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></circle>
   </g>
 
   <!-- 右端ベスト到達マーカー -->
@@ -138,5 +142,5 @@
   <circle cx="246" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="448" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/>
   <text x="347" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #7c7160)" text-anchor="middle">Best: Nov 23 - Dec 01</text>
   <text x="347" y="164" class="font-scribe-head" font-size="18.5" font-weight="bold" fill="var(--rubric, #ad4343)" text-anchor="middle">New Record!</text>
-  <text x="347" y="164" class="font-scribe-head" font-size="19" font-weight="bold" fill="var(--rubric-glow, #ff7070)" text-anchor="middle" filter="url(#ink-glow)" opacity="0">New Record!<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.35;0.50;0.65;1" dur="7.0s" begin="0.8s" repeatCount="indefinite"/></text>
+  <text x="347" y="164" class="font-scribe-head" font-size="19" font-weight="bold" fill="var(--rubric-glow, #ff7070)" text-anchor="middle" filter="url(#ink-glow)" opacity="0">New Record!<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
 </svg>

@@ -215,11 +215,22 @@ def build_stats_svg(stats: dict[str, int], theme_key: str) -> str:
     axes_block = "\n".join(radial_axes)
     markers_block = "\n".join(vertex_markers)
     labels_block = "\n".join(vertex_labels)
+    seal_path_d = (
+        "M 366,68 Q 379,66 387,74 Q 400,76 404,88 Q 411,99 406,112 "
+        "Q 409,125 399,133 Q 393,146 380,147 Q 368,153 356,147 "
+        "Q 343,146 335,134 Q 324,126 327,112 Q 322,99 329,88 "
+        "Q 333,75 345,74 Q 354,67 366,68 Z"
+    )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
   <defs>
 {common_defs}
 {frame_defs}
+    <!-- 封蝋の内側に重なるリボン上部を切り抜き、封蝋から透けないようにするマスク（矩形要素不使用） -->
+    <mask id="stats-ribbon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="{width}" height="{height}">
+      <polygon points="0,0 {width},0 {width},{height} 0,{height}" fill="white"/>
+      <path d="{seal_path_d}" fill="black"/>
+    </mask>
   </defs>
 
 {frame_body}
@@ -253,12 +264,14 @@ def build_stats_svg(stats: dict[str, int], theme_key: str) -> str:
   <!-- 右側区切り縦線と封蝋（ワックスシール）ランク印章 -->
   <line x1="278" y1="54" x2="278" y2="202" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.6" stroke-dasharray="2,3" stroke-opacity="0.45"/>
 
-  <!-- 印章から垂れ下がる2本の写本リボン -->
-  <polygon points="354,132 364,132 361,182 354,173 347,182" fill="var(--ink, {theme.ink})" fill-opacity="0.22" stroke="var(--ink, {theme.ink})" stroke-width="0.9"/>
-  <polygon points="370,132 380,132 385,186 376,176 368,186" fill="var(--rubric, {theme.rubric})" fill-opacity="0.28" stroke="var(--rubric, {theme.rubric})" stroke-width="0.9"/>
+  <!-- 印章から垂れ下がる2本の写本リボン（封蝋内側をマスクで抜いて透けを防止） -->
+  <g mask="url(#stats-ribbon-mask)">
+    <polygon points="354,132 364,132 361,182 354,173 347,182" fill="var(--ink, {theme.ink})" fill-opacity="0.22" stroke="var(--ink, {theme.ink})" stroke-width="0.9"/>
+    <polygon points="370,132 380,132 385,186 376,176 368,186" fill="var(--rubric, {theme.rubric})" fill-opacity="0.28" stroke="var(--rubric, {theme.rubric})" stroke-width="0.9"/>
+  </g>
 
   <!-- 有機的に波打つ封蝋外縁と二重刻印輪 -->
-  <path d="M 366,68 Q 379,66 387,74 Q 400,76 404,88 Q 411,99 406,112 Q 409,125 399,133 Q 393,146 380,147 Q 368,153 356,147 Q 343,146 335,134 Q 324,126 327,112 Q 322,99 329,88 Q 333,75 345,74 Q 354,67 366,68 Z" fill="var(--rubric, {theme.rubric})" fill-opacity="0.78" stroke="var(--ink, {theme.ink})" stroke-width="1.0"/>
+  <path d="{seal_path_d}" fill="var(--rubric, {theme.rubric})" fill-opacity="0.78" stroke="var(--ink, {theme.ink})" stroke-width="1.0"/>
   <circle cx="366" cy="108" r="29" fill="none" stroke="var(--ink-glow, {theme.ink_glow})" stroke-width="1.1" stroke-opacity="0.65"/>
   <circle cx="366" cy="108" r="25" fill="none" stroke="var(--ink, {theme.ink})" stroke-width="0.7" stroke-dasharray="2,2" stroke-opacity="0.75"/>
 

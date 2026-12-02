@@ -180,6 +180,23 @@ def _unit_days(count: int) -> str:
     return "Day" if count == 1 else "Days"
 
 
+def _build_streak_moon_shape(sx: float, sy: float, illum: float, r: float = 8.0) -> tuple[str, str]:
+    """輝面割合 illum (0..1) に応じた右側点灯月相の要素種別('circle'|'path')と d 属性を返す。"""
+    if illum >= 0.995:
+        return "circle", ""
+
+    rx = r * abs(1.0 - 2.0 * illum)
+    top_y = sy - r
+    bot_y = sy + r
+    arc1 = f"M {sx:.1f},{top_y:.1f} A {r:.1f},{r:.1f} 0 0,1 {sx:.1f},{bot_y:.1f}"
+    if rx < 0.15:
+        d = f"{arc1} L {sx:.1f},{top_y:.1f} Z"
+    else:
+        sweep2 = 0 if illum < 0.5 else 1
+        d = f"{arc1} A {rx:.2f},{r:.1f} 0 0,{sweep2} {sx:.1f},{top_y:.1f} Z"
+    return "path", d
+
+
 def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
     """時祷書の12連太陽紋章（日輪の暦）を備えた魔導書風 GitHub Streak SVG を生成する。"""
     theme = get_theme(theme_key)
@@ -210,48 +227,124 @@ def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
         status_glow = f"var(--ink-glow, {theme.ink_glow})"
         status_text = "Standby"
 
-    # 12連太陽紋章（達成済み分を左→右へ波状に順次クリーム＆琥珀発光→まとめ消灯）
-    start_sec = 0.35
-    step_sec = 0.08
-    ramp_sec = 0.42
-    hold_sec = 1.20
-    fade_sec = 0.65
-    sun_dur = round(
-        max(4.6, start_sec + max(lit_count - 1, 0) * step_sec + ramp_sec + hold_sec + fade_sec + 0.8),
-        1,
-    )
-    all_on_sec = start_sec + max(lit_count - 1, 0) * step_sec + ramp_sec
-    s_hold = f"{(all_on_sec + hold_sec) / sun_dur:.4f}"
-    s_fade = f"{(all_on_sec + hold_sec + fade_sec) / sun_dur:.4f}"
+    # 共通サイクル同期（GitHub Streak → 左から順に太陽 → Current ＆ New Record! → 全点灯保持 → 一斉消灯）
+    cycle_begin = 0.4
+    title_text = "GitHub Streak"
+    title_start_sec = 0.30
+    title_step_sec = 0.08
+    title_ramp_sec = 0.42
+    title_non_space = sum(1 for ch in title_text if ch != " ")
+    title_done_sec = title_start_sec + (title_non_space - 1) * title_step_sec + title_ramp_sec
 
+    sun_step_sec = 0.08
+    sun_ramp_sec = 0.42
+    if lit_count > 0:
+        sun_start_sec = title_done_sec + 0.08
+        sun_done_sec = sun_start_sec + (lit_count - 1) * sun_step_sec + sun_ramp_sec
+    else:
+        sun_start_sec = title_done_sec
+        sun_done_sec = title_done_sec
+
+    curr_start_sec = sun_done_sec + 0.10
+    curr_ramp_sec = 0.55
+    curr_done_sec = curr_start_sec + curr_ramp_sec
+    hold_sec = 1.40
+    fade_sec = 0.65
+    hold_end_sec = curr_done_sec + hold_sec
+    fade_end_sec = hold_end_sec + fade_sec
+    cycle_dur = round(fade_end_sec + 1.32, 1)
+
+    title_spans = build_seq_glow_spans(
+        title_text,
+        dur=cycle_dur,
+        begin=cycle_begin,
+        start_sec=title_start_sec,
+        char_step_sec=title_step_sec,
+        ramp_sec=title_ramp_sec,
+        hold_sec=hold_end_sec - title_done_sec,
+        fade_sec=fade_sec,
+    )
+    # 全要素が一斉消灯するよう、タイトル文字列と同一の丸め済み消灯比率を共有する
+    s_hold = title_spans["hold_end_str"]
+    s_fade = title_spans["fade_end_str"]
+    s_curr_pre = f"{curr_start_sec / cycle_dur:.4f}"
+    s_curr_on = f"{curr_done_sec / cycle_dur:.4f}"
+
+    is_dark = theme_key == "dark"
+    moon_r = 8.0
     suns_base: list[str] = []
     suns_glow: list[str] = []
     for i in range(N_SUNS):
         sx = 36 + i * 36
         sy = 88
-        if i < lit_count:
-            if i < 4:
-                col = theme.pigments[1]
-            elif i < 8:
-                col = theme.pigments[5]
+        if is_dark:
+            # 左端(i=0)を三日月(0.18)、右端(i=11)を満月(1.00)として輝面割合を均等補間する
+            illum = 0.18 + 0.82 * (i / (N_SUNS - 1))
+            kind, payload = _build_streak_moon_shape(float(sx), float(sy), illum, r=moon_r)
+            suns_base.append(
+                f'    <circle cx="{sx}" cy="{sy}" r="{moon_r:.1f}" fill="none" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.6" stroke-dasharray="1.6 1.8" stroke-opacity="0.42"/>'
+            )
+            if i < lit_count:
+                if i < 4:
+                    col = theme.pigments[1]
+                elif i < 8:
+                    col = theme.pigments[5]
+                else:
+                    col = theme.rubric
+                if kind == "circle":
+                    suns_base.append(
+                        f'    <circle cx="{sx}" cy="{sy}" r="{moon_r:.1f}" fill="{col}" stroke="{col}" stroke-width="0.8"/>'
+                    )
+                else:
+                    suns_base.append(
+                        f'    <path d="{payload}" fill="{col}" stroke="{col}" stroke-width="0.8" stroke-linejoin="round"/>'
+                    )
+                t_pre = (sun_start_sec + i * sun_step_sec) / cycle_dur
+                t_on = (sun_start_sec + i * sun_step_sec + sun_ramp_sec) / cycle_dur
+                s_pre = f"{t_pre:.4f}"
+                s_on = f"{t_on:.4f}"
+                anim = (
+                    f'<animate attributeName="opacity" values="0;0;1;1;0;0" '
+                    f'keyTimes="0;{s_pre};{s_on};{s_hold};{s_fade};1" '
+                    f'dur="{cycle_dur:.1f}s" begin="{cycle_begin:.1f}s" repeatCount="indefinite"/>'
+                )
+                if kind == "circle":
+                    suns_glow.append(f'    <circle cx="{sx}" cy="{sy}" r="{moon_r:.1f}" opacity="0">{anim}</circle>')
+                else:
+                    suns_glow.append(f'    <path d="{payload}" opacity="0">{anim}</path>')
             else:
-                col = theme.rubric
-            suns_base.append(
-                f'    <use xlink:href="#streak-sun-icon" x="{sx}" y="{sy}" fill="{col}" stroke="{col}" stroke-width="1.2"/>'
-            )
-            t_pre = (start_sec + i * step_sec) / sun_dur
-            t_on = t_pre + ramp_sec / sun_dur
-            s_pre = f"{t_pre:.4f}"
-            s_on = f"{t_on:.4f}"
-            suns_glow.append(
-                f'    <use xlink:href="#streak-sun-icon" x="{sx}" y="{sy}" opacity="0">'
-                f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{s_pre};{s_on};{s_hold};{s_fade};1" dur="{sun_dur:.1f}s" repeatCount="indefinite"/>'
-                f"</use>"
-            )
+                if kind == "circle":
+                    suns_base.append(
+                        f'    <circle cx="{sx}" cy="{sy}" r="{moon_r:.1f}" fill="none" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.85" stroke-opacity="0.48"/>'
+                    )
+                else:
+                    suns_base.append(
+                        f'    <path d="{payload}" fill="none" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.85" stroke-opacity="0.48" stroke-linejoin="round"/>'
+                    )
         else:
-            suns_base.append(
-                f'    <use xlink:href="#streak-sun-icon" x="{sx}" y="{sy}" fill="none" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.9" stroke-opacity="0.45"/>'
-            )
+            if i < lit_count:
+                if i < 4:
+                    col = theme.pigments[1]
+                elif i < 8:
+                    col = theme.pigments[5]
+                else:
+                    col = theme.rubric
+                suns_base.append(
+                    f'    <use xlink:href="#streak-sun-icon" x="{sx}" y="{sy}" fill="{col}" stroke="{col}" stroke-width="1.2"/>'
+                )
+                t_pre = (sun_start_sec + i * sun_step_sec) / cycle_dur
+                t_on = (sun_start_sec + i * sun_step_sec + sun_ramp_sec) / cycle_dur
+                s_pre = f"{t_pre:.4f}"
+                s_on = f"{t_on:.4f}"
+                suns_glow.append(
+                    f'    <use xlink:href="#streak-sun-icon" x="{sx}" y="{sy}" opacity="0">'
+                    f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{s_pre};{s_on};{s_hold};{s_fade};1" dur="{cycle_dur:.1f}s" begin="{cycle_begin:.1f}s" repeatCount="indefinite"/>'
+                    f"</use>"
+                )
+            else:
+                suns_base.append(
+                    f'    <use xlink:href="#streak-sun-icon" x="{sx}" y="{sy}" fill="none" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.9" stroke-opacity="0.45"/>'
+                )
 
     if current > 0 and current >= longest:
         right_value = "New Record!"
@@ -259,7 +352,7 @@ def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
         right_glow = (
             f'  <text x="347" y="164" class="font-scribe-head" font-size="19" font-weight="bold" '
             f'fill="var(--rubric-glow, {theme.rubric_glow})" text-anchor="middle" filter="url(#ink-glow)" opacity="0">'
-            f'New Record!<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.35;0.50;0.65;1" dur="7.0s" begin="0.8s" repeatCount="indefinite"/></text>'
+            f'New Record!<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{s_curr_pre};{s_curr_on};{s_hold};{s_fade};1" dur="{cycle_dur:.1f}s" begin="{cycle_begin:.1f}s" repeatCount="indefinite"/></text>'
         )
     else:
         remain = max(0, longest - current)
@@ -269,16 +362,14 @@ def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
 
     common_defs = build_common_defs(theme_key)
     frame_defs, frame_body = build_manuscript_frame(width, height, theme, "streak")
-    title_spans = build_seq_glow_spans("GitHub Streak", dur=9.0, begin=0.5)
 
     star_x = round(444.0 - len(status_text) * 7.2 - 12.0, 1)
     suns_base_block = "\n".join(suns_base)
     suns_glow_block = "\n".join(suns_glow)
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-  <defs>
-{common_defs}
-{frame_defs}
+    sun_def_block = (
+        ""
+        if is_dark
+        else """
     <!-- 日輪（8本光線の太陽紋章）共通シンボル -->
     <g id="streak-sun-icon">
       <circle cx="0" cy="0" r="5"/>
@@ -286,7 +377,15 @@ def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
       <line x1="-9" y1="0" x2="-6.5" y2="0"/><line x1="6.5" y1="0" x2="9" y2="0"/>
       <line x1="-6.4" y1="-6.4" x2="-4.6" y2="-4.6"/><line x1="4.6" y1="4.6" x2="6.4" y2="6.4"/>
       <line x1="-6.4" y1="6.4" x2="-4.6" y2="4.6"/><line x1="4.6" y1="-4.6" x2="6.4" y2="-6.4"/>
-    </g>
+    </g>"""
+    )
+    celestial_comment = "<!-- 12連月相（三日月→満月）の暦と波状オーラ発光 -->" if is_dark else "<!-- 12連日輪の暦と波状オーラ発光 -->"
+    glow_group_stroke = 'stroke-width="0.8" stroke-linejoin="round"' if is_dark else 'stroke-width="1.2" stroke-linecap="round"'
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+  <defs>
+{common_defs}
+{frame_defs}{sun_def_block}
   </defs>
 
 {frame_body}
@@ -302,15 +401,15 @@ def build_streak_svg(info: dict[str, str | int], theme_key: str) -> str:
 
   <!-- メイン指標 -->
   <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, {theme.rubric})">Current: {current} {_unit_days(current)}</text>
-  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, {theme.rubric_glow})" filter="url(#ink-glow)" opacity="0">Current: {current} {_unit_days(current)}<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.35;0.50;0.65;1" dur="7.2s" begin="0.5s" repeatCount="indefinite"/></text>
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, {theme.rubric_glow})" filter="url(#ink-glow)" opacity="0">Current: {current} {_unit_days(current)}<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{s_curr_pre};{s_curr_on};{s_hold};{s_fade};1" dur="{cycle_dur:.1f}s" begin="{cycle_begin:.1f}s" repeatCount="indefinite"/></text>
   <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, {theme.ink})" text-anchor="end">Best Record: {longest} {_unit_days(longest)} ({pct:.0f}%)</text>
 
-  <!-- 12連日輪の暦と波状オーラ発光 -->
+  {celestial_comment}
   <line x1="24" y1="88" x2="446" y2="88" stroke="var(--ink-dim, {theme.ink_dim})" stroke-width="0.6" stroke-opacity="0.35"/>
   <g stroke-linecap="round">
 {suns_base_block}
   </g>
-  <g filter="url(#ink-glow)" fill="var(--ink-glow, {theme.ink_glow})" stroke="var(--ink-glow, {theme.ink_glow})" stroke-width="1.2" stroke-linecap="round">
+  <g filter="url(#ink-glow)" fill="var(--ink-glow, {theme.ink_glow})" stroke="var(--ink-glow, {theme.ink_glow})" {glow_group_stroke}>
 {suns_glow_block}
   </g>
 
