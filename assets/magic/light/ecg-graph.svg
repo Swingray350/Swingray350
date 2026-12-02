@@ -96,8 +96,8 @@
   <text x="750.0" y="169.5" class="font-scribe-num" font-size="11" font-weight="bold" fill="var(--rubric, #8c2626)" text-anchor="middle">Today</text>
 
   <!-- 星座の軌跡線（ベース薄金線＋左から右へ光りながら結ばれるクリーム発光線） -->
-  <path d="M 62.0,152.0 L 635.3,152.0 L 646.8,137.6 L 658.3,128.0 L 669.7,147.2 L 681.2,60.8 L 692.7,147.2 L 704.1,128.0 L 715.6,118.4 L 727.1,113.6 L 738.5,108.8 L 750.0,104.0" fill="none" stroke="#9a7428" stroke-width="1.2" stroke-opacity="0.38"/>
-  <path d="M 62.0,152.0 L 635.3,152.0 L 646.8,137.6 L 658.3,128.0 L 669.7,147.2 L 681.2,60.8 L 692.7,147.2 L 704.1,128.0 L 715.6,118.4 L 727.1,113.6 L 738.5,108.8 L 750.0,104.0" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
+  <path d="M 62.0,152.0 L 635.3,152.0 L 646.8,137.6 L 658.3,128.0 L 669.7,147.2 L 681.2,60.8 L 692.7,147.2 L 704.1,128.0 L 715.6,118.4 L 727.1,113.6 L 738.5,108.8 L 750.0,70.4" fill="none" stroke="#9a7428" stroke-width="1.2" stroke-opacity="0.38"/>
+  <path d="M 62.0,152.0 L 635.3,152.0 L 646.8,137.6 L 658.3,128.0 L 669.7,147.2 L 681.2,60.8 L 692.7,147.2 L 704.1,128.0 L 715.6,118.4 L 727.1,113.6 L 738.5,108.8 L 750.0,70.4" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
     <animate attributeName="stroke-dashoffset" values="101;0;0" keyTimes="0;0.58;1" dur="5.2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.95;0.95;0;0" keyTimes="0;0.75;0.92;1" dur="5.2s" repeatCount="indefinite"/>
   </path>
@@ -114,7 +114,7 @@
     <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(715.6,118.4)" fill="var(--rubric, #8c2626)"/>
     <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(727.1,113.6)" fill="var(--rubric, #8c2626)"/>
     <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(738.5,108.8)" fill="var(--rubric, #8c2626)"/>
-    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(750.0,104.0)" fill="var(--rubric, #8c2626)"/>
+    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(750.0,70.4)" fill="var(--rubric, #8c2626)"/>
   </g>
 
   <!-- 最高ピーク地点の一等星（二重八芒星＋クリーム発光脈動） -->
