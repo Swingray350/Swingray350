@@ -79,9 +79,9 @@
   <text x="444" y="31" class="font-scribe-body" font-size="14" font-weight="bold" fill="var(--rubric, #ad4343)" text-anchor="end">New Record</text>
 
   <!-- メイン指標 -->
-  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, #ad4343)">Current: 10 Days</text>
-  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, #ff7070)" filter="url(#ink-glow)" opacity="0">Current: 10 Days<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
-  <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, #a89c86)" text-anchor="end">Best Record: 10 Days (100%)</text>
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, #ad4343)">Current: 11 Days</text>
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, #ff7070)" filter="url(#ink-glow)" opacity="0">Current: 11 Days<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
+  <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, #a89c86)" text-anchor="end">Best Record: 11 Days (100%)</text>
 
   <!-- 12連月相（三日月→満月）の暦と波状オーラ発光 -->
   <line x1="24" y1="88" x2="446" y2="88" stroke="var(--ink-dim, #7c7160)" stroke-width="0.6" stroke-opacity="0.35"/>
@@ -135,12 +135,12 @@
   <circle cx="22" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="224" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/>
   <circle cx="22" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="224" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/>
   <text x="123" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #7c7160)" text-anchor="middle">Current Span</text>
-  <text x="123" y="164" class="font-scribe-body" font-size="17" font-weight="bold" fill="var(--ink, #a89c86)" text-anchor="middle">Nov 23 - Dec 02</text>
+  <text x="123" y="164" class="font-scribe-body" font-size="17" font-weight="bold" fill="var(--ink, #a89c86)" text-anchor="middle">Nov 23 - Dec 03</text>
 
   <polygon points="246,124 448,124 448,174 246,174" fill="none" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-opacity="0.55"/>
   <circle cx="246" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="448" cy="124" r="1.2" fill="var(--rubric, #ad4343)"/>
   <circle cx="246" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/><circle cx="448" cy="174" r="1.2" fill="var(--rubric, #ad4343)"/>
-  <text x="347" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #7c7160)" text-anchor="middle">Best: Nov 23 - Dec 02</text>
+  <text x="347" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #7c7160)" text-anchor="middle">Best: Nov 23 - Dec 03</text>
   <text x="347" y="164" class="font-scribe-head" font-size="18.5" font-weight="bold" fill="var(--rubric, #ad4343)" text-anchor="middle">New Record!</text>
   <text x="347" y="164" class="font-scribe-head" font-size="19" font-weight="bold" fill="var(--rubric-glow, #ff7070)" text-anchor="middle" filter="url(#ink-glow)" opacity="0">New Record!<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
 </svg>
