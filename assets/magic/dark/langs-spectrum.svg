@@ -86,28 +86,28 @@
   <!-- 公転する言語軌道弧と惑星群 -->
   <g>
     <animateTransform attributeName="transform" type="rotate" from="0 108 130" to="360 108 130" dur="18s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="30.0" fill="none" stroke="#ad4343" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="163.8 188.5" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="30.0" fill="none" stroke="#ad4343" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="164.1 188.5" transform="rotate(-90 108 130)"/>
     <circle cx="108" cy="100.0" r="4.2" fill="#ad4343" filter="url(#ink-glow)"/>
     <circle cx="108" cy="100.0" r="2.0" fill="var(--ink-glow, #fff5d6)"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="75 108 130" to="435 108 130" dur="25s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="39.0" fill="none" stroke="#c9a86a" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="11.6 245.0" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="39.0" fill="none" stroke="#c9a86a" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="11.4 245.0" transform="rotate(-90 108 130)"/>
     <circle cx="108" cy="91.0" r="3.8" fill="#c9a86a"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="150 108 130" to="510 108 130" dur="32s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="48.0" fill="none" stroke="#6e8ca8" stroke-width="2.1" stroke-linecap="butt" stroke-dasharray="12.7 301.6" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="48.0" fill="none" stroke="#6e8ca8" stroke-width="2.1" stroke-linecap="butt" stroke-dasharray="12.5 301.6" transform="rotate(-90 108 130)"/>
     <circle cx="108" cy="82.0" r="3.3" fill="#6e8ca8"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="225 108 130" to="585 108 130" dur="39s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="57.0" fill="none" stroke="#6d967c" stroke-width="1.9" stroke-linecap="butt" stroke-dasharray="13.8 358.1" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="57.0" fill="none" stroke="#6d967c" stroke-width="1.9" stroke-linecap="butt" stroke-dasharray="13.6 358.1" transform="rotate(-90 108 130)"/>
     <circle cx="108" cy="73.0" r="2.9" fill="#6d967c"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="300 108 130" to="660 108 130" dur="46s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="66.0" fill="none" stroke="#9576a1" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="1.5 414.7" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="66.0" fill="none" stroke="#9576a1" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="1.4 414.7" transform="rotate(-90 108 130)"/>
     <circle cx="108" cy="64.0" r="2.4" fill="#9576a1"/>
   </g>
 
@@ -120,7 +120,7 @@
   <polygon points="0,-4.5 1.3,-1.3 4.5,0 1.3,1.3 0,4.5 -1.3,1.3 -4.5,0 -1.3,-1.3" transform="translate(202, 78.0)" fill="#ad4343"/>
   <text x="213" y="83.0" class="font-scribe-body" font-size="17" fill="var(--ink, #a89c86)">Python</text>
   <line x1="262.8" y1="79.0" x2="328.0" y2="79.0" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-dasharray="1.5,3.5" stroke-opacity="0.55"/>
-  <text x="378" y="83.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#ad4343" text-anchor="end">86.9%</text>
+  <text x="378" y="83.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#ad4343" text-anchor="end">87.0%</text>
   <polygon points="0,-4.5 1.3,-1.3 4.5,0 1.3,1.3 0,4.5 -1.3,1.3 -4.5,0 -1.3,-1.3" transform="translate(202, 104.0)" fill="#c9a86a"/>
   <text x="213" y="109.0" class="font-scribe-body" font-size="17" fill="var(--ink, #a89c86)">JavaScript</text>
   <line x1="294.0" y1="105.0" x2="328.0" y2="105.0" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-dasharray="1.5,3.5" stroke-opacity="0.55"/>
@@ -128,13 +128,13 @@
   <polygon points="0,-4.5 1.3,-1.3 4.5,0 1.3,1.3 0,4.5 -1.3,1.3 -4.5,0 -1.3,-1.3" transform="translate(202, 130.0)" fill="#6e8ca8"/>
   <text x="213" y="135.0" class="font-scribe-body" font-size="17" fill="var(--ink, #a89c86)">C++</text>
   <line x1="239.4" y1="131.0" x2="328.0" y2="131.0" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-dasharray="1.5,3.5" stroke-opacity="0.55"/>
-  <text x="378" y="135.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#6e8ca8" text-anchor="end">4.2%</text>
+  <text x="378" y="135.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#6e8ca8" text-anchor="end">4.1%</text>
   <polygon points="0,-4.5 1.3,-1.3 4.5,0 1.3,1.3 0,4.5 -1.3,1.3 -4.5,0 -1.3,-1.3" transform="translate(202, 156.0)" fill="#6d967c"/>
   <text x="213" y="161.0" class="font-scribe-body" font-size="17" fill="var(--ink, #a89c86)">Processing</text>
   <line x1="294.0" y1="157.0" x2="328.0" y2="157.0" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-dasharray="1.5,3.5" stroke-opacity="0.55"/>
-  <text x="378" y="161.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#6d967c" text-anchor="end">3.9%</text>
+  <text x="378" y="161.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#6d967c" text-anchor="end">3.8%</text>
   <polygon points="0,-4.5 1.3,-1.3 4.5,0 1.3,1.3 0,4.5 -1.3,1.3 -4.5,0 -1.3,-1.3" transform="translate(202, 182.0)" fill="#9576a1"/>
   <text x="213" y="187.0" class="font-scribe-body" font-size="17" fill="var(--ink, #a89c86)">HTML</text>
   <line x1="247.2" y1="183.0" x2="328.0" y2="183.0" stroke="var(--ink-dim, #7c7160)" stroke-width="0.8" stroke-dasharray="1.5,3.5" stroke-opacity="0.55"/>
-  <text x="378" y="187.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#9576a1" text-anchor="end">0.4%</text>
+  <text x="378" y="187.0" class="font-scribe-num" font-size="15" font-weight="bold" fill="#9576a1" text-anchor="end">0.3%</text>
 </svg>
