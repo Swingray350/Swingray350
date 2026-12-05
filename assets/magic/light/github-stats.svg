@@ -87,12 +87,12 @@
   </g>
 
   <!-- 実績値に応じた五角形魔力結界と脈動する光輪 -->
-  <polygon points="144.0,112.5 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="var(--rubric, #8c2626)" fill-opacity="0.18" stroke="var(--rubric, #8c2626)" stroke-width="1.5" stroke-linejoin="round"/>
-  <polygon points="144.0,112.5 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.4" stroke-linejoin="round" filter="url(#ink-glow)" opacity="0.25">
+  <polygon points="144.0,112.4 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="var(--rubric, #8c2626)" fill-opacity="0.18" stroke="var(--rubric, #8c2626)" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="144.0,112.4 153.4,129.0 149.3,139.3 138.7,139.3 135.4,129.2" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.4" stroke-linejoin="round" filter="url(#ink-glow)" opacity="0.25">
     <animate attributeName="opacity" values="0.25;0.95;0.25" keyTimes="0;0.5;1" dur="5.2s" repeatCount="indefinite"/>
   </polygon>
   <g filter="url(#ink-glow)">
-    <polygon points="0,-3.2 3.2,0 0,3.2 -3.2,0" transform="translate(144.0,112.5)" fill="var(--ink-glow, #ffebb0)"/>
+    <polygon points="0,-3.2 3.2,0 0,3.2 -3.2,0" transform="translate(144.0,112.4)" fill="var(--ink-glow, #ffebb0)"/>
     <polygon points="0,-3.2 3.2,0 0,3.2 -3.2,0" transform="translate(153.4,129.0)" fill="var(--ink-glow, #ffebb0)"/>
     <circle cx="149.3" cy="139.3" r="1.6" fill="var(--ink-dim, #6b5b49)"/>
     <circle cx="138.7" cy="139.3" r="1.6" fill="var(--ink-dim, #6b5b49)"/>
@@ -100,7 +100,7 @@
   </g>
 
   <!-- 5頂点の指標ラベルと数値 -->
-  <text x="144.0" y="61.0" text-anchor="middle" class="font-scribe-body" font-size="14" fill="var(--ink, #3a2d21)">Commits <tspan class="font-scribe-num" font-weight="bold" fill="#8c2626">81</tspan></text>
+  <text x="144.0" y="61.0" text-anchor="middle" class="font-scribe-body" font-size="14" fill="var(--ink, #3a2d21)">Commits <tspan class="font-scribe-num" font-weight="bold" fill="#8c2626">82</tspan></text>
   <text x="206.0" y="109.0" text-anchor="start" class="font-scribe-body" font-size="14" fill="var(--ink, #3a2d21)">PRs <tspan class="font-scribe-num" font-weight="bold" fill="#355675">1</tspan></text>
   <text x="184.0" y="196.0" text-anchor="start" class="font-scribe-body" font-size="14" fill="var(--ink, #3a2d21)">Stars <tspan class="font-scribe-num" font-weight="bold" fill="#9a7428">0</tspan></text>
   <text x="104.0" y="196.0" text-anchor="end" class="font-scribe-body" font-size="14" fill="var(--ink, #3a2d21)">Issues <tspan class="font-scribe-num" font-weight="bold" fill="#35634b">0</tspan></text>
