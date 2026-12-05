@@ -81,33 +81,33 @@
   <!-- 公転する言語軌道弧と惑星群 -->
   <g>
     <animateTransform attributeName="transform" type="rotate" from="0 108 130" to="360 108 130" dur="18s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="30.0" fill="none" stroke="#8c2626" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="113.1 188.5" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="30.0" fill="none" stroke="#8c2626" stroke-width="2.6" stroke-linecap="butt" stroke-dasharray="113.1 188.5" transform="rotate(-306.00 108 130)"/>
     <circle cx="108" cy="100.0" r="4.2" fill="#8c2626" filter="url(#ink-glow)"/>
     <circle cx="108" cy="100.0" r="2.0" fill="var(--ink-glow, #ffebb0)"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="75 108 130" to="435 108 130" dur="25s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="37.2" fill="none" stroke="#9a7428" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="82.4 233.7" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="37.2" fill="none" stroke="#9a7428" stroke-width="2.4" stroke-linecap="butt" stroke-dasharray="82.4 233.7" transform="rotate(-216.93 108 130)"/>
     <circle cx="108" cy="92.8" r="3.8" fill="#9a7428"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="150 108 130" to="510 108 130" dur="32s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="44.4" fill="none" stroke="#355675" stroke-width="2.1" stroke-linecap="butt" stroke-dasharray="4.2 279.0" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="44.4" fill="none" stroke="#355675" stroke-width="2.1" stroke-linecap="butt" stroke-dasharray="4.2 279.0" transform="rotate(-95.42 108 130)"/>
     <circle cx="108" cy="85.6" r="3.3" fill="#355675"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="225 108 130" to="585 108 130" dur="39s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="51.6" fill="none" stroke="#35634b" stroke-width="1.9" stroke-linecap="butt" stroke-dasharray="4.4 324.2" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="51.6" fill="none" stroke="#35634b" stroke-width="1.9" stroke-linecap="butt" stroke-dasharray="4.4 324.2" transform="rotate(-94.89 108 130)"/>
     <circle cx="108" cy="78.4" r="2.9" fill="#35634b"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="300 108 130" to="660 108 130" dur="46s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="58.8" fill="none" stroke="#644473" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="4.6 369.5" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="58.8" fill="none" stroke="#644473" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="4.6 369.5" transform="rotate(-94.48 108 130)"/>
     <circle cx="108" cy="71.2" r="2.4" fill="#644473"/>
   </g>
   <g>
     <animateTransform attributeName="transform" type="rotate" from="15 108 130" to="375 108 130" dur="53s" repeatCount="indefinite"/>
-    <circle cx="108" cy="130" r="66.0" fill="none" stroke="#7d4f2a" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="2.7 414.7" transform="rotate(-90 108 130)"/>
+    <circle cx="108" cy="130" r="66.0" fill="none" stroke="#7d4f2a" stroke-width="1.6" stroke-linecap="butt" stroke-dasharray="2.7 414.7" transform="rotate(-92.34 108 130)"/>
     <circle cx="108" cy="64.0" r="2.1" fill="#7d4f2a"/>
   </g>
 

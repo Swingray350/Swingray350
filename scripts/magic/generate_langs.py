@@ -179,6 +179,8 @@ def build_spectrum_svg(lang_bytes: dict[str, int], theme_key: str) -> str:
         circ = 2.0 * math.pi * r
         # 各言語の弧長が割合(%)と厳密に一致し合計360°となるよう、最小長クランプを設けずに算出する
         arc_len = circ * (pct / 100.0)
+        # 時計回り公転で惑星ドットを先頭（弧の終端）にするため、12時位置から弧角ぶん戻した角度を始点にする
+        arc_start_deg = -90.0 - (pct * 3.6)
         is_outer = idx == m - 1
         dash_attr = ' stroke-dasharray="2,3"' if is_outer and pct < 5.0 else ""
         base_op = max(0.24, 0.36 - idx * 0.03)
@@ -207,7 +209,7 @@ def build_spectrum_svg(lang_bytes: dict[str, int], theme_key: str) -> str:
             f'    <animateTransform attributeName="transform" type="rotate" from="{start_deg} {cx} {cy}" '
             f'to="{start_deg + 360} {cx} {cy}" dur="{dur_sec}s" repeatCount="indefinite"/>\n'
             f'    <circle cx="{cx}" cy="{cy}" r="{r:.1f}" fill="none" stroke="{color}" stroke-width="{arc_width:.1f}" '
-            f'stroke-linecap="butt" stroke-dasharray="{arc_len:.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})"/>\n'
+            f'stroke-linecap="butt" stroke-dasharray="{arc_len:.1f} {circ:.1f}" transform="rotate({arc_start_deg:.2f} {cx} {cy})"/>\n'
             f'{planet_dot}\n'
             f'  </g>'
         )
