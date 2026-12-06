@@ -73,47 +73,36 @@
 
   <!-- カード見出しと右側ステータス印章 -->
   <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink, #3a2d21)" letter-spacing="0.8"><tspan>G</tspan><tspan>i</tspan><tspan>t</tspan><tspan>H</tspan><tspan>u</tspan><tspan>b</tspan> <tspan>S</tspan><tspan>t</tspan><tspan>r</tspan><tspan>e</tspan><tspan>a</tspan><tspan>k</tspan></text>
-  <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink-glow, #ffebb0)" letter-spacing="0.8" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0429;0.1029;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>G</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0543;0.1143;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0657;0.1257;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0771;0.1371;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>H</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0886;0.1486;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1000;0.1600;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>b</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1114;0.1714;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1229;0.1829;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1343;0.1943;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1457;0.2057;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1571;0.2171;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1686;0.2286;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/>k</tspan></text>
-  <polygon points="0,-4 4,0 0,4 -4,0" transform="translate(360.0, 27)" fill="var(--rubric, #8c2626)"/>
-  <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" transform="translate(360.0, 27)" fill="var(--rubric-glow, #ff6b6b)" filter="url(#ink-glow)" opacity="0">
+  <text x="22" y="32" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--ink-glow, #ffebb0)" letter-spacing="0.8" filter="url(#ink-glow)"><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0492;0.1180;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>G</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0623;0.1311;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>i</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0754;0.1443;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.0885;0.1574;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>H</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1016;0.1705;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>u</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1148;0.1836;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>b</tspan> <tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1279;0.1967;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>S</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1410;0.2098;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>t</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1541;0.2230;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>r</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1672;0.2361;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>e</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1803;0.2492;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>a</tspan><tspan fill-opacity="0"><animate attributeName="fill-opacity" values="0;0;1;1;0;0" keyTimes="0;0.1934;0.2623;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/>k</tspan></text>
+  <polygon points="0,-4 4,0 0,4 -4,0" transform="translate(338.4, 27)" fill="#9a7428"/>
+  <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" transform="translate(338.4, 27)" fill="var(--ink-glow, #ffebb0)" filter="url(#ink-glow)" opacity="0">
     <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="2.2s" repeatCount="indefinite"/>
   </polygon>
-  <text x="444" y="31" class="font-scribe-body" font-size="14" font-weight="bold" fill="var(--rubric, #8c2626)" text-anchor="end">New Record</text>
+  <text x="444" y="31" class="font-scribe-body" font-size="14" font-weight="bold" fill="#9a7428" text-anchor="end">Active Streak</text>
 
   <!-- メイン指標 -->
-  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, #8c2626)">Current: 12 Days</text>
-  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, #ff6b6b)" filter="url(#ink-glow)" opacity="0">Current: 12 Days<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
-  <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, #3a2d21)" text-anchor="end">Best Record: 12 Days (100%)</text>
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric, #8c2626)">Current: 1 Day</text>
+  <text x="22" y="59" class="font-scribe-head" font-size="21" font-weight="bold" fill="var(--rubric-glow, #ff6b6b)" filter="url(#ink-glow)" opacity="0">Current: 1 Day<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3607;0.4508;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/></text>
+  <text x="446" y="58" class="font-scribe-body" font-size="15" font-style="italic" fill="var(--ink, #3a2d21)" text-anchor="end">Best Record: 12 Days (8%)</text>
 
   <!-- 12連日輪の暦と波状オーラ発光 -->
   <line x1="24" y1="88" x2="446" y2="88" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.6" stroke-opacity="0.35"/>
   <g stroke-linecap="round">
     <use xlink:href="#streak-sun-icon" x="36" y="88" fill="#9a7428" stroke="#9a7428" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="72" y="88" fill="#9a7428" stroke="#9a7428" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="108" y="88" fill="#9a7428" stroke="#9a7428" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="144" y="88" fill="#9a7428" stroke="#9a7428" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="180" y="88" fill="#7d4f2a" stroke="#7d4f2a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="216" y="88" fill="#7d4f2a" stroke="#7d4f2a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="252" y="88" fill="#7d4f2a" stroke="#7d4f2a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="288" y="88" fill="#7d4f2a" stroke="#7d4f2a" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="324" y="88" fill="#8c2626" stroke="#8c2626" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="360" y="88" fill="#8c2626" stroke="#8c2626" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="396" y="88" fill="#8c2626" stroke="#8c2626" stroke-width="1.2"/>
-    <use xlink:href="#streak-sun-icon" x="432" y="88" fill="#8c2626" stroke="#8c2626" stroke-width="1.2"/>
+    <use xlink:href="#streak-sun-icon" x="72" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="108" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="144" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="180" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="216" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="252" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="288" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="324" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="360" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="396" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
+    <use xlink:href="#streak-sun-icon" x="432" y="88" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.9" stroke-opacity="0.45"/>
   </g>
   <g filter="url(#ink-glow)" fill="var(--ink-glow, #ffebb0)" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.2" stroke-linecap="round">
-    <use xlink:href="#streak-sun-icon" x="36" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2400;0.3000;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="72" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2514;0.3114;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="108" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2629;0.3229;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="144" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2743;0.3343;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="180" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2857;0.3457;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="216" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2971;0.3571;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="252" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3086;0.3686;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="288" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3200;0.3800;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="324" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3314;0.3914;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="360" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3429;0.4029;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="396" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3543;0.4143;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
-    <use xlink:href="#streak-sun-icon" x="432" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3657;0.4257;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></use>
+    <use xlink:href="#streak-sun-icon" x="36" y="88" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2754;0.3443;0.6803;0.7869;1" dur="6.1s" begin="0.4s" repeatCount="indefinite"/></use>
   </g>
 
   <!-- 右端ベスト到達マーカー -->
@@ -125,12 +114,12 @@
   <circle cx="22" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="224" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/>
   <circle cx="22" cy="174" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="224" cy="174" r="1.2" fill="var(--rubric, #8c2626)"/>
   <text x="123" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #6b5b49)" text-anchor="middle">Current Span</text>
-  <text x="123" y="164" class="font-scribe-body" font-size="17" font-weight="bold" fill="var(--ink, #3a2d21)" text-anchor="middle">Nov 23 - Dec 04</text>
+  <text x="123" y="164" class="font-scribe-body" font-size="17" font-weight="bold" fill="var(--ink, #3a2d21)" text-anchor="middle">Dec 06</text>
 
   <polygon points="246,124 448,124 448,174 246,174" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.8" stroke-opacity="0.55"/>
   <circle cx="246" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="448" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/>
   <circle cx="246" cy="174" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="448" cy="174" r="1.2" fill="var(--rubric, #8c2626)"/>
   <text x="347" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #6b5b49)" text-anchor="middle">Best: Nov 23 - Dec 04</text>
-  <text x="347" y="164" class="font-scribe-head" font-size="18.5" font-weight="bold" fill="var(--rubric, #8c2626)" text-anchor="middle">New Record!</text>
-  <text x="347" y="164" class="font-scribe-head" font-size="19" font-weight="bold" fill="var(--rubric-glow, #ff6b6b)" text-anchor="middle" filter="url(#ink-glow)" opacity="0">New Record!<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4400;0.5186;0.7186;0.8114;1" dur="7.0s" begin="0.4s" repeatCount="indefinite"/></text>
+  <text x="347" y="164" class="font-scribe-head" font-size="18.5" font-weight="bold" fill="var(--ink, #3a2d21)" text-anchor="middle">11 Days to Record</text>
+
 </svg>
