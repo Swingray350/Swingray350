@@ -114,7 +114,7 @@
   <circle cx="22" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="224" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/>
   <circle cx="22" cy="174" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="224" cy="174" r="1.2" fill="var(--rubric, #8c2626)"/>
   <text x="123" y="142" class="font-scribe-body" font-size="13.5" font-style="italic" fill="var(--ink-dim, #6b5b49)" text-anchor="middle">Current Span</text>
-  <text x="123" y="164" class="font-scribe-body" font-size="17" font-weight="bold" fill="var(--ink, #3a2d21)" text-anchor="middle">Dec 06</text>
+  <text x="123" y="164" class="font-scribe-body" font-size="17" font-weight="bold" fill="var(--ink, #3a2d21)" text-anchor="middle">Dec 08</text>
 
   <polygon points="246,124 448,124 448,174 246,174" fill="none" stroke="var(--ink-dim, #6b5b49)" stroke-width="0.8" stroke-opacity="0.55"/>
   <circle cx="246" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/><circle cx="448" cy="124" r="1.2" fill="var(--rubric, #8c2626)"/>

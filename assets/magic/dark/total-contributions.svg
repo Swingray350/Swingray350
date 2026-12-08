@@ -94,21 +94,21 @@
   </g>
 
   <!-- 累積総数（左上＋彗星到達時の発光演出） -->
-  <text x="48" y="88" class="font-scribe-head" font-size="36" font-weight="bold" fill="var(--rubric, #ad4343)">91</text>
-  <text x="48" y="88" class="font-scribe-head" font-size="36" font-weight="bold" fill="var(--ink-glow, #fff5d6)" opacity="0" filter="url(#ink-glow)">91<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.44;0.49;0.68;1" dur="6.0s" repeatCount="indefinite"/></text>
+  <text x="48" y="88" class="font-scribe-head" font-size="36" font-weight="bold" fill="var(--rubric, #ad4343)">93</text>
+  <text x="48" y="88" class="font-scribe-head" font-size="36" font-weight="bold" fill="var(--ink-glow, #fff5d6)" opacity="0" filter="url(#ink-glow)">93<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.44;0.49;0.68;1" dur="6.0s" repeatCount="indefinite"/></text>
 
   <!-- 北極星（Polaris Goal）表示 -->
   <polygon points="0,-6 1.7,-1.7 6,0 1.7,1.7 0,6 -1.7,1.7 -6,0 -1.7,-1.7" transform="translate(276, 48)" fill="none" stroke="#c9a86a" stroke-width="1.2">
     <animate attributeName="opacity" values="0.5;1;0.5" keyTimes="0;0.5;1" dur="2.0s" repeatCount="indefinite"/>
   </polygon>
-  <text x="264" y="43" text-anchor="end" class="font-scribe-body" font-size="12.5" font-weight="bold" fill="#c9a86a">Goal 100 · 9 left</text>
+  <text x="264" y="43" text-anchor="end" class="font-scribe-body" font-size="12.5" font-weight="bold" fill="#c9a86a">Goal 100 · 7 left</text>
 
   <!-- 彗星軌道レイヤー -->
   <g>
     <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.82;0.95;1" calcMode="spline" keySplines="0 0 1 1;0.42 0 0.58 1;0 0 1 1" dur="6.0s" repeatCount="indefinite"/>
 
     <!-- 光りながら描く彗星軌道（彗星ヘッドの mpath 参照先を兼ねる） -->
-    <path id="curve-line" d="M 40.0 164.0 C 45.2 160.9, 50.5 155.2, 55.7 154.7 C 61.0 154.2, 66.2 154.6, 71.5 153.6 C 76.7 152.5, 82.0 132.6, 87.2 131.5 C 92.4 130.4, 97.7 130.7, 102.9 130.4 C 108.2 130.0, 113.4 126.9, 118.7 124.6 C 123.9 122.2, 129.2 119.3, 134.4 116.4 C 139.6 113.5, 144.9 107.2, 150.1 107.2 C 155.4 107.2, 160.6 107.2, 165.9 107.2 C 171.1 107.2, 176.4 101.7, 181.6 96.7 C 186.8 91.7, 192.1 82.4, 197.3 77.0 C 202.6 71.6, 207.8 66.9, 213.1 64.2 C 218.3 61.5, 223.6 60.8, 228.8 60.8 C 234.0 60.8, 239.3 60.8, 244.5 60.8 C 249.8 60.8, 255.0 58.4, 260.3 58.4 C 265.5 58.4, 270.8 58.4, 276.0 58.4" fill="none" stroke="var(--ink-glow, #fff5d6)" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
+    <path id="curve-line" d="M 40.0 164.0 C 44.9 160.9, 49.8 155.2, 54.8 154.7 C 59.7 154.2, 64.6 154.6, 69.5 153.6 C 74.4 152.5, 79.3 132.6, 84.2 131.5 C 89.2 130.4, 94.1 130.7, 99.0 130.4 C 103.9 130.0, 108.8 126.9, 113.8 124.6 C 118.7 122.2, 123.6 119.3, 128.5 116.4 C 133.4 113.5, 138.3 110.4, 143.2 107.2 C 148.2 103.9, 153.1 96.7, 158.0 96.7 C 162.9 96.7, 167.8 96.7, 172.8 96.7 C 177.7 96.7, 182.6 82.4, 187.5 77.0 C 192.4 71.6, 197.3 66.9, 202.2 64.2 C 207.2 61.5, 212.1 60.8, 217.0 60.8 C 221.9 60.8, 226.8 60.8, 231.8 60.8 C 236.7 60.8, 241.6 58.4, 246.5 58.4 C 251.4 58.4, 256.3 58.4, 261.2 58.4 C 266.2 58.4, 271.1 56.9, 276.0 56.1" fill="none" stroke="var(--ink-glow, #fff5d6)" stroke-width="1.8" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
       <animate attributeName="stroke-dashoffset" values="101;101;0;0" keyTimes="0;0.05;0.46;1" calcMode="spline" keySplines="0 0 1 1;0.45 0 0.25 1;0 0 1 1" dur="6.0s" repeatCount="indefinite"/>
     </path>
 
@@ -116,13 +116,13 @@
 
 
     <!-- 到達波紋と終点の輝き -->
-    <circle cx="276" cy="58.4" r="3.5" fill="none" stroke="var(--rubric-glow, #ff7070)" stroke-width="1.4" filter="url(#ink-glow)" opacity="0">
+    <circle cx="276" cy="56.1" r="3.5" fill="none" stroke="var(--rubric-glow, #ff7070)" stroke-width="1.4" filter="url(#ink-glow)" opacity="0">
       <animate attributeName="r" values="3.5;3.5;14;14" keyTimes="0;0.45;0.66;1" calcMode="spline" keySplines="0 0 1 1;0.2 0.6 0.35 1;0 0 1 1" dur="6.0s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0;0.9;0;0" keyTimes="0;0.44;0.46;0.66;1" dur="6.0s" repeatCount="indefinite"/>
     </circle>
     <g opacity="0">
       <animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.44;0.47;1" dur="6.0s" repeatCount="indefinite"/>
-      <polygon points="0,-5 1.4,-1.4 5,0 1.4,1.4 0,5 -1.4,1.4 -5,0 -1.4,-1.4" transform="translate(276, 58.4)" fill="var(--ink-glow, #fff5d6)" filter="url(#ink-glow)"/>
+      <polygon points="0,-5 1.4,-1.4 5,0 1.4,1.4 0,5 -1.4,1.4 -5,0 -1.4,-1.4" transform="translate(276, 56.1)" fill="var(--ink-glow, #fff5d6)" filter="url(#ink-glow)"/>
     </g>
   </g>
 
