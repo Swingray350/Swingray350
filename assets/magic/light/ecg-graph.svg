@@ -96,8 +96,8 @@
   <text x="750.0" y="169.5" class="font-scribe-num" font-size="11" font-weight="bold" fill="var(--rubric, #8c2626)" text-anchor="middle">Today</text>
 
   <!-- 星座の軌跡線（ベース薄金線＋左から右へ光りながら結ばれるクリーム発光線） -->
-  <path d="M 62.0,152.0 L 532.1,152.0 L 543.6,137.6 L 555.1,128.0 L 566.5,147.2 L 578.0,60.8 L 589.5,147.2 L 600.9,128.0 L 612.4,118.4 L 623.9,113.6 L 635.3,108.8 L 646.8,70.4 L 658.3,99.2 L 669.7,137.6 L 681.2,152.0 L 692.7,142.4 L 704.1,152.0 L 715.6,142.4 L 727.1,152.0 L 750.0,152.0" fill="none" stroke="#9a7428" stroke-width="1.2" stroke-opacity="0.38"/>
-  <path d="M 62.0,152.0 L 532.1,152.0 L 543.6,137.6 L 555.1,128.0 L 566.5,147.2 L 578.0,60.8 L 589.5,147.2 L 600.9,128.0 L 612.4,118.4 L 623.9,113.6 L 635.3,108.8 L 646.8,70.4 L 658.3,99.2 L 669.7,137.6 L 681.2,152.0 L 692.7,142.4 L 704.1,152.0 L 715.6,142.4 L 727.1,152.0 L 750.0,152.0" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
+  <path d="M 62.0,152.0 L 520.7,152.0 L 532.1,137.6 L 543.6,128.0 L 555.1,147.2 L 566.5,60.8 L 578.0,147.2 L 589.5,128.0 L 600.9,118.4 L 612.4,113.6 L 623.9,108.8 L 635.3,70.4 L 646.8,99.2 L 658.3,137.6 L 669.7,152.0 L 681.2,142.4 L 692.7,152.0 L 704.1,142.4 L 715.6,152.0 L 750.0,152.0" fill="none" stroke="#9a7428" stroke-width="1.2" stroke-opacity="0.38"/>
+  <path d="M 62.0,152.0 L 520.7,152.0 L 532.1,137.6 L 543.6,128.0 L 555.1,147.2 L 566.5,60.8 L 578.0,147.2 L 589.5,128.0 L 600.9,118.4 L 612.4,113.6 L 623.9,108.8 L 635.3,70.4 L 646.8,99.2 L 658.3,137.6 L 669.7,152.0 L 681.2,142.4 L 692.7,152.0 L 704.1,142.4 L 715.6,152.0 L 750.0,152.0" fill="none" stroke="var(--ink-glow, #ffebb0)" stroke-width="1.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 120" stroke-dashoffset="101" filter="url(#ink-glow)">
     <animate attributeName="stroke-dashoffset" values="101;0;0" keyTimes="0;0.58;1" dur="5.2s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="0.95;0.95;0;0" keyTimes="0;0.75;0.92;1" dur="5.2s" repeatCount="indefinite"/>
   </path>
@@ -105,28 +105,28 @@
   <!-- 各活動日の星ノード -->
   <g>
     <circle cx="62.0" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
-    <circle cx="532.1" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(543.6,137.6)" fill="#9a7428"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(555.1,128.0)" fill="#9a7428"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(566.5,147.2)" fill="#9a7428"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(589.5,147.2)" fill="#9a7428"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(600.9,128.0)" fill="#9a7428"/>
-    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(612.4,118.4)" fill="var(--rubric, #8c2626)"/>
-    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(623.9,113.6)" fill="var(--rubric, #8c2626)"/>
-    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(635.3,108.8)" fill="var(--rubric, #8c2626)"/>
-    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(646.8,70.4)" fill="var(--rubric, #8c2626)"/>
-    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(658.3,99.2)" fill="var(--rubric, #8c2626)"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(669.7,137.6)" fill="#9a7428"/>
-    <circle cx="681.2" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(692.7,142.4)" fill="#9a7428"/>
-    <circle cx="704.1" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
-    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(715.6,142.4)" fill="#9a7428"/>
-    <circle cx="727.1" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
+    <circle cx="520.7" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(532.1,137.6)" fill="#9a7428"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(543.6,128.0)" fill="#9a7428"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(555.1,147.2)" fill="#9a7428"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(578.0,147.2)" fill="#9a7428"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(589.5,128.0)" fill="#9a7428"/>
+    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(600.9,118.4)" fill="var(--rubric, #8c2626)"/>
+    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(612.4,113.6)" fill="var(--rubric, #8c2626)"/>
+    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(623.9,108.8)" fill="var(--rubric, #8c2626)"/>
+    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(635.3,70.4)" fill="var(--rubric, #8c2626)"/>
+    <polygon points="0,-5.5 1.5,-1.5 5.5,0 1.5,1.5 0,5.5 -1.5,1.5 -5.5,0 -1.5,-1.5" transform="translate(646.8,99.2)" fill="var(--rubric, #8c2626)"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(658.3,137.6)" fill="#9a7428"/>
+    <circle cx="669.7" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(681.2,142.4)" fill="#9a7428"/>
+    <circle cx="692.7" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
+    <polygon points="0,-4.0 1.1,-1.1 4.0,0 1.1,1.1 0,4.0 -1.1,1.1 -4.0,0 -1.1,-1.1" transform="translate(704.1,142.4)" fill="#9a7428"/>
+    <circle cx="715.6" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
     <circle cx="750.0" cy="152.0" r="2.0" fill="var(--ink-dim, #6b5b49)" opacity="0.65"/>
   </g>
 
   <!-- 最高ピーク地点の一等星（二重八芒星＋クリーム発光脈動） -->
-  <g transform="translate(578.0,60.8)" filter="url(#ink-glow)">
+  <g transform="translate(566.5,60.8)" filter="url(#ink-glow)">
     <polygon points="0,-8 2,-2 8,0 2,2 0,8 -2,2 -8,0 -2,-2" fill="var(--ink-glow, #ffebb0)"/>
     <polygon points="0,-5.5 1.4,-1.4 5.5,0 1.4,1.4 0,5.5 -1.4,1.4 -5.5,0 -1.4,-1.4" transform="rotate(45)" fill="var(--rubric-glow, #ff6b6b)"/>
     <animate attributeName="opacity" values="0.65;1;0.65" keyTimes="0;0.5;1" dur="2.6s" repeatCount="indefinite"/>
